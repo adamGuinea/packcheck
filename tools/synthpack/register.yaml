@@ -210,19 +210,19 @@ documents:
     approver: Priya Raman
     format: docx
     file: SWMS-002 Hydraulic Isolation.docx
-    status: todo
+    status: draft
 
   - id: swms-confined-space
     number: IVH-HSE-SWMS-003
     title: "SWMS: Confined Space Entry – Hydraulic Tank Inspection and Cleaning"
     rev: A
-    issued: 2026-09-07
-    review: 2027-09-07
+    issued: 2026-02-23
+    review: 2027-02-23
     owner: Rachel Okafor
     approver: Priya Raman
     format: docx
     file: SWMS-003 Confined Space.docx
-    status: todo
+    status: draft
     planned_defect: removed from the pack entirely (training matrix still shows confined space work)
 
   - id: swms-hot-work
@@ -235,7 +235,7 @@ documents:
     approver: Priya Raman
     format: docx
     file: SWMS 004 hot work.docx
-    status: todo
+    status: draft
 
   - id: swms-crane
     number: IVH-HSE-SWMS-005
@@ -247,7 +247,7 @@ documents:
     approver: Priya Raman
     format: docx
     file: SWMS-005 Crane Truck Lifting.docx
-    status: todo
+    status: draft
 
   - id: swms-hose
     number: IVH-HSE-SWMS-006
@@ -259,7 +259,7 @@ documents:
     approver: Priya Raman
     format: docx
     file: Hose SWMS.docx
-    status: todo
+    status: draft
 
   - id: swms-changeout
     number: IVH-HSE-SWMS-007
@@ -271,7 +271,7 @@ documents:
     approver: Priya Raman
     format: docx
     file: SWMS-007 Component Changeout.docx
-    status: todo
+    status: draft
 
   - id: swms-mobile-plant
     number: IVH-HSE-SWMS-008
@@ -283,7 +283,7 @@ documents:
     approver: Priya Raman
     format: docx
     file: SWMS-008 Near Mobile Plant.docx
-    status: todo
+    status: draft
 
   # --- Job hazard analyses ----------------------------------------------
   - id: jha-overhaul
@@ -330,19 +330,19 @@ documents:
     approver: Rachel Okafor
     format: xlsx
     file: Incident Register.xlsx
-    status: todo
+    status: draft
     planned_defect: two incidents with no closed-out corrective action
 
   - id: plant-register
     number: IVH-HSE-REG-003
     title: Plant and Equipment Register
     rev: "-"
-    issued: 2026-09-14
+    issued: 2027-01-18
     owner: Tomasz Nowak
     approver: Priya Raman
     format: xlsx
     file: plant register.xlsx
-    status: todo
+    status: draft
 
   - id: chemical-register
     number: IVH-HSE-REG-004

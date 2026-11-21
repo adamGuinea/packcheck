@@ -1,0 +1,39 @@
+# Incident and Hazard Register (IVH-HSE-REG-002). Clean baseline: every
+# corrective action is closed out. #7 reopens two of them as a defect.
+# Entries must match the people and sites in docs/supplier-profile.md and
+# the events referred to in the SWMS review records.
+
+sheets:
+  - name: Register
+    note: "All incidents, near misses and hazards. Record within 24 hours. Corrective actions need an owner, due date and close-out evidence."
+    freeze_cols: 1
+    widths: [10, 11, 16, 12, 46, 16, 11, 16, 40, 40, 14, 11, 10, 11]
+    columns:
+      - Ref
+      - Date
+      - Site
+      - Type
+      - Description
+      - People involved
+      - Potential severity
+      - Actual outcome
+      - Immediate action
+      - Corrective action
+      - Action owner
+      - Due date
+      - Status
+      - Closed date
+    rows:
+      - [IR-25-011, 2025-09-16, Moranbah workshop, Hazard, "Gas detector failed its bump test during the monthly equipment check in the workshop.", "W14 Tomasz Nowak", Major, "No injury", "Detector tagged out of service.", "Detector returned for repair. Spare detector purchased so confined space work planned for 2026 always has a tested backup.", Rachel Okafor, 2025-10-17, Closed, 2025-10-09]
+      - [IR-25-012, 2025-10-28, Ironbark Creek, Incident, "Hose truck 2 reversed into a bollard at the site workshop. Minor damage to rear tray.", "W11 Jared Pike", Moderate, "Property damage", "Vehicle checked, safe to drive. Reported to client.", "Reversing camera fitted to both hose trucks. Toolbox talk on reversing with a spotter.", Josh Albrecht, 2025-12-12, Closed, 2025-12-03]
+      - [IR-25-013, 2025-11-20, Moranbah workshop, Incident, "Laceration to left hand while removing a cylinder gland with a seal pick.", "W15 Liam Fraser", Minor, "First aid", "First aid by T. Nowak. Wound cleaned and dressed.", "Cut-resistant gloves made mandatory for seal work. Apprentice re-trained on seal removal tooling.", Tomasz Nowak, 2025-12-19, Closed, 2025-12-08]
+      - [IR-26-001, 2026-01-14, Mount Varro, Near miss, "Fitter felt a pinhole leak on a pressurised hose while tracing a leak on DZ-03. No injection.", "W06 Craig Mulholland", Catastrophic, "No injury", "Work stopped. Machine isolated and depressurised before continuing.", "Toolbox talk on fluid injection risk across all crews. Hose SWMS reviewed (Rev B) with whip restraints and leak-finding rule.", Rachel Okafor, 2026-05-29, Closed, 2026-05-11]
+      - [IR-26-002, 2026-02-03, Mount Varro, Incident, "Approx. 40 L hydraulic oil spilled to ground when a boom hose failed on EX-04.", "W04 Ben Sorensen; W05 Aisha Rahman", Moderate, "Environmental – contained", "Machine stopped and isolated. Spill contained with spill kit and contaminated soil removed.", "Client notified within shift. Spill kit restocked. Hose age added to the field service checklist.", Luke Brennan, 2026-03-06, Closed, 2026-02-27]
+      - [IR-26-003, 2026-03-11, Ironbark Creek, Hazard, "Damaged anchor point found on the client's field workshop walkway.", "W03 Josh Albrecht", Major, "No injury", "Anchor point tagged out. Alternative anchor point used.", "Reported to client, who replaced the anchor point. Anchor points added to IVH heights pre-start check.", Josh Albrecht, 2026-04-10, Closed, 2026-04-02]
+      - [IR-26-004, 2026-04-08, Mount Varro, Near miss, "IVH light vehicle entered the go-line without radio call-up and came within 15 m of a reversing haul truck.", "W07 Nguyen Van Thanh", Catastrophic, "No injury", "Vehicle moved to designated parking. Haul truck operator and area supervisor informed.", "Investigation completed. New SWMS for working near operating mobile plant (IVH-HSE-SWMS-008). Driver re-briefed on site traffic rules.", Priya Raman, 2026-07-03, Closed, 2026-06-22]
+      - [IR-26-005, 2026-05-19, Mount Varro, Incident, "Abandoned personal lock removed from EX-07 lockbox. Owner had left site at shift end.", "W02 Hemi Walker (owner); W01 Luke Brennan", Major, "No injury", "Lock removed under IVH-HSE-PRO-002 section 6 with Operations Manager and client approval. Owner contacted by phone and confirmed off site.", "Shift-end lock check added to supervisor handover. Owner counselled.", Priya Raman, 2026-06-19, Closed, 2026-06-05]
+      - [IR-26-006, 2026-06-25, Mount Varro, Near miss, "Spanner dropped from excavator boom walkway, landing 2 m from a trades assistant.", "W08 Ryan Teague; W13 Kaylee Barnes", Major, "No injury", "Work stopped. Exclusion zone below re-established and barricaded.", "Extra tool lanyards bought so every worker has a set; lanyard use checked at pre-start. Toolbox talk on dropped objects.", Luke Brennan, 2026-07-31, Closed, 2026-07-15]
+      - [IR-26-007, 2026-07-22, Moranbah workshop, Incident, "Strained lower back lifting a pump onto the test bench.", "W14 Tomasz Nowak", Moderate, "Medical treatment", "Seen by GP. Two days of suitable duties.", "Workshop jib crane relocated to cover the test bench. Manual handling refresher for workshop staff.", Darren Kowalczyk, 2026-09-30, Closed, 2026-09-18]
+      - [IR-26-008, 2026-08-19, Ironbark Creek, Hazard, "Sling found with missing inspection tag during crane truck pre-use check.", "W12 Daniel Esposito", Moderate, "No injury", "Sling quarantined and not used.", "All lifting gear re-inspected and tagged. Quarterly lifting gear inspection added to plant register.", Tomasz Nowak, 2026-09-18, Closed, 2026-08-28]
+      - [IR-26-009, 2026-09-09, Mount Varro, Near miss, "Fatigue: fitter drove from Mount Varro to Moranbah after a 13-hour shift and reported micro-sleeps.", "W06 Craig Mulholland", Catastrophic, "No injury", "Worker stood down for the next shift.", "Fatigue procedure re-briefed. Bus or accommodation required after shifts over 12 hours.", Priya Raman, 2026-10-16, Closed, 2026-10-07]
+      - [IR-26-010, 2026-10-13, Mount Varro, Incident, "Hot spatter burn to forearm during field welding on a bucket.", "W08 Ryan Teague", Minor, "First aid", "First aid on site. Burn cooled and dressed.", "Welding jacket sleeves replaced. PPE inspection added to hot work pre-start.", Luke Brennan, 2026-10-30, Closed, 2026-10-22]

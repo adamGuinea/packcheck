@@ -1,0 +1,65 @@
+# Plant and Equipment Register (IVH-HSE-REG-003). Clean baseline: every
+# service, inspection and calibration is current at the check date.
+# The crane annual inspection must match cert-crane-inspection (20/05/2026).
+
+sheets:
+  - name: Plant
+    note: "Next due dates are set from the inspection interval. Items overdue must be tagged out of service."
+    freeze_cols: 2
+    widths: [9, 34, 26, 12, 20, 14, 12, 12, 26, 12]
+    columns:
+      - Plant ID
+      - Description
+      - Make / model
+      - Rego / serial
+      - Location
+      - Inspection type
+      - Last done
+      - Next due
+      - Interval
+      - Status
+    rows:
+      - [PL-01, Field service ute, Toyota LandCruiser 79 (mine spec), SMP-101, Mount Varro A, Service, 2026-12-08, 2027-03-08, "3 months / 10,000 km", In service]
+      - [PL-02, Field service ute, Toyota LandCruiser 79 (mine spec), SMP-102, Mount Varro A, Service, 2026-11-24, 2027-02-24, "3 months / 10,000 km", In service]
+      - [PL-03, Field service ute, Toyota LandCruiser 79 (mine spec), SMP-103, Mount Varro B, Service, 2026-12-15, 2027-03-15, "3 months / 10,000 km", In service]
+      - [PL-04, Field service ute, Toyota LandCruiser 79 (mine spec), SMP-104, Mount Varro B, Service, 2027-01-05, 2027-04-05, "3 months / 10,000 km", In service]
+      - [PL-05, Field service ute, Toyota LandCruiser 79 (mine spec), SMP-105, Ironbark Creek, Service, 2026-12-01, 2027-03-01, "3 months / 10,000 km", In service]
+      - [PL-06, Field service ute (welder fitted), Toyota LandCruiser 79 (mine spec), SMP-106, Mount Varro A, Service, 2026-11-30, 2027-02-28, "3 months / 10,000 km", In service]
+      - [PL-07, Field service ute, Toyota Hilux SR (mine spec), SMP-107, Moranbah workshop, Service, 2026-12-21, 2027-03-21, "3 months / 10,000 km", In service]
+      - [PL-08, Field service ute, Toyota Hilux SR (mine spec), SMP-108, Spare, Service, 2026-11-10, 2027-05-10, "6 months (low use)", In service]
+      - [PL-09, Mobile hose truck 1, Isuzu NPS 75-155 with hose body, SMP-201, Hose truck 1, Service, 2026-12-11, 2027-03-11, "3 months / 10,000 km", In service]
+      - [PL-10, Mobile hose truck 2, Isuzu NPS 75-155 with hose body, SMP-202, Hose truck 2, Service, 2027-01-08, 2027-04-08, "3 months / 10,000 km", In service]
+      - [PL-11, Crane truck, Isuzu FVZ 260-300 with 15 m-t vehicle loading crane, SMP-301, Ironbark Creek, Service, 2026-12-04, 2027-03-04, "3 months / 10,000 km", In service]
+      - [PL-11, Crane truck – vehicle loading crane, "15 m-t knuckle boom crane, s/n SAMPLE-VLC-0091", SAMPLE-VLC-0091, Ironbark Creek, Annual inspection, 2026-05-20, 2027-05-20, 12 months (competent inspector), In service]
+      - [PL-12, Workshop overhead crane 5 t, Pendant-controlled single girder, SAMPLE-OHC-005, Moranbah workshop, Annual inspection, 2026-08-11, 2027-08-11, 12 months, In service]
+      - [PL-13, Forklift 2.5 t, LPG counterbalance, SAMPLE-FL-025, Moranbah workshop, Service, 2026-10-20, 2027-04-20, "6 months / 250 hours", In service]
+      - [PL-14, Portable work platforms (x2), Aluminium mobile platform 2.4 m, SAMPLE-PWP-01/02, Mount Varro A and B, Inspection, 2026-11-16, 2027-05-16, 6 months, In service]
+      - [PL-15, Workshop jib crane 500 kg, Pillar jib crane over pump test bench, SAMPLE-JIB-001, Moranbah workshop, Annual inspection, 2026-09-15, 2027-09-15, 12 months, In service]
+      - [PL-16, Hydraulic test bench, Pump and motor test bench to 35 MPa, SAMPLE-TB-001, Moranbah workshop, Gauge calibration, 2026-08-03, 2027-08-03, 12 months, In service]
+      - [PL-17, Engine-driven welder, 300 A diesel welder/generator, SAMPLE-WLD-300, On PL-06, Electrical test and tag, 2026-12-08, 2027-03-08, 3 months, In service]
+
+  - name: Safety equipment
+    note: "Safety-critical equipment with short inspection intervals."
+    freeze_cols: 2
+    widths: [9, 36, 30, 24, 14, 12, 12, 16, 12]
+    columns:
+      - Item ID
+      - Description
+      - Serial / tag
+      - Location
+      - Inspection type
+      - Last done
+      - Next due
+      - Interval
+      - Status
+    rows:
+      - [SE-01, 4-gas detector (O2 / LEL / CO / H2S), SAMPLE-GD-1101, Mount Varro A, Calibration, 2026-10-12, 2027-04-12, 6 months, In service]
+      - [SE-02, 4-gas detector (O2 / LEL / CO / H2S), SAMPLE-GD-1102, Mount Varro A, Calibration, 2026-10-12, 2027-04-12, 6 months, In service]
+      - [SE-03, 4-gas detector (spare), SAMPLE-GD-1103, Moranbah workshop, Calibration, 2026-10-12, 2027-04-12, 6 months, In service]
+      - [SE-04, Confined space tripod and winch rescue kit, SAMPLE-TRP-01, Mount Varro A, Inspection, 2026-11-02, 2027-05-02, 6 months, In service]
+      - [SE-05, Full body harness kits (x10), H01–H10, Field crews, Inspection, 2026-11-16, 2027-05-16, 6 months, In service]
+      - [SE-06, "Slings, chains and shackles (crane truck)", Tagged set LG-01 to LG-14, PL-11 Crane truck, Inspection, 2026-12-04, 2027-03-04, 3 months, In service]
+      - [SE-07, Fire extinguishers (vehicles and workshop x16), Various, All vehicles and workshop, Inspection, 2026-12-14, 2027-06-14, 6 months, In service]
+      - [SE-08, Portable electrical tools and leads, Tag colour Jan–Mar 2027, Workshop and vehicles, Test and tag, 2027-01-11, 2027-04-11, 3 months, In service]
+      - [SE-09, First aid kits (x12), Various, All vehicles and workshop, Contents check, 2027-01-11, 2027-04-11, 3 months, In service]
+      - [SE-10, Hose crimpers (x3), SAMPLE-CR-01/02/03, Hose trucks and workshop, Die calibration, 2026-09-21, 2027-09-21, 12 months, In service]
