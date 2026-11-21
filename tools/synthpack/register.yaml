@@ -75,7 +75,7 @@ documents:
     approver: Darren Kowalczyk
     format: docx
     file: Env Mgmt Plan.docx
-    status: todo
+    status: draft
 
   - id: org-chart
     number: IVH-ADM-FRM-001
@@ -86,7 +86,7 @@ documents:
     approver: Priya Raman
     format: pdf
     file: org chart sept 26.pdf
-    status: todo
+    status: draft
 
   # --- Procedures --------------------------------------------------------
   - id: pro-risk
@@ -99,7 +99,7 @@ documents:
     approver: Priya Raman
     format: docx
     file: IVH-HSE-PRO-001 Risk Mgmt.docx
-    status: todo
+    status: draft
 
   - id: pro-isolation
     number: IVH-HSE-PRO-002
@@ -124,7 +124,7 @@ documents:
     approver: Priya Raman
     format: docx
     file: fatigue procedure.docx
-    status: todo
+    status: draft
 
   - id: pro-journey
     number: IVH-HSE-PRO-004
@@ -136,7 +136,7 @@ documents:
     approver: Priya Raman
     format: docx
     file: Journey Management.docx
-    status: todo
+    status: draft
 
   - id: pro-incident
     number: IVH-HSE-PRO-005
@@ -148,7 +148,7 @@ documents:
     approver: Darren Kowalczyk
     format: docx
     file: IVH-HSE-PRO-005_Incident_Reporting.docx
-    status: todo
+    status: draft
 
   - id: pro-emergency
     number: IVH-HSE-PRO-006
@@ -160,7 +160,7 @@ documents:
     approver: Priya Raman
     format: docx
     file: Emergency Response.docx
-    status: todo
+    status: draft
 
   - id: pro-drug-alcohol
     number: IVH-HSE-PRO-007
@@ -172,7 +172,7 @@ documents:
     approver: Darren Kowalczyk
     format: pdf
     file: D&A Policy.pdf
-    status: todo
+    status: draft
 
   - id: pro-prestart
     number: IVH-HSE-PRO-008
@@ -184,7 +184,7 @@ documents:
     approver: Priya Raman
     format: docx
     file: prestart procedure v1.docx
-    status: todo
+    status: draft
 
   # --- Safe work method statements --------------------------------------
   - id: swms-heights
