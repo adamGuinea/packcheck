@@ -1,0 +1,45 @@
+# --- Data that must never be committed ---
+data/public/*
+!data/public/README.md
+data/private/
+data/cache/
+*.parsed.json
+
+# --- Secrets and local config ---
+.env
+.env.*
+!.env.example
+*.local.bicepparam
+appsettings.Development.json
+local.settings.json
+
+# --- .NET ---
+bin/
+obj/
+*.user
+*.suo
+.vs/
+TestResults/
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# --- Node / React ---
+node_modules/
+dist/
+.vite/
+coverage/
+
+# --- Editors and OS ---
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
