@@ -1,0 +1,482 @@
+# Document register for the synthetic supplier pack (#6).
+#
+# SAMPLE – fictional company. See docs/supplier-profile.md for the people,
+# numbers and formats every document must agree with.
+#
+# This is the CLEAN BASELINE. Seeded defects (#7) are applied afterwards and
+# recorded in eval/defects.csv; `planned_defect` notes where each one will go.
+#
+# Fields
+#   id          short key, also the source file name in content/
+#   number      document number (IVH-<area>-<type>-<nnn>)
+#   title       document title as printed on it
+#   rev         revision letter
+#   issued      issue date (YYYY-MM-DD)
+#   review      next review date, where the document has one
+#   owner       person responsible (from the supplier profile)
+#   approver    person who signs it off
+#   format      docx | pdf | xlsx  (output format)
+#   file        output file name in data/synthetic/ (deliberately inconsistent)
+#   status      todo | draft | reviewed  (build skips todo)
+#   superseded  true for an old revision kept in the pack
+
+meta:
+  supplier: Isaac Valley Hydraulics Pty Ltd
+  check_date: 2027-02-01   # provisional; #7 fixes it. Expiries are relative to this.
+  footer: "SAMPLE – fictional company"
+
+documents:
+  # --- Management system -------------------------------------------------
+  - id: hse-policy
+    number: IVH-HSE-POL-001
+    title: Health, Safety and Environment Policy
+    rev: C
+    issued: 2026-03-02
+    review: 2027-03-02
+    owner: Rachel Okafor
+    approver: Darren Kowalczyk
+    format: pdf
+    file: HSE Policy signed.pdf
+    status: draft
+
+  - id: smp-rev-a
+    number: IVH-HSE-PLN-001
+    title: Safety Management Plan
+    rev: A
+    issued: 2024-03-11
+    review: 2025-03-11
+    owner: Rachel Okafor
+    approver: Darren Kowalczyk
+    format: docx
+    file: Safety Management Plan 2024.docx
+    superseded: true
+    status: todo
+
+  - id: smp-rev-b
+    number: IVH-HSE-PLN-001
+    title: Safety Management Plan
+    rev: B
+    issued: 2026-03-02
+    review: 2027-03-02
+    owner: Rachel Okafor
+    approver: Darren Kowalczyk
+    format: docx
+    file: IVH SMP Rev B FINAL.docx
+    status: draft
+    planned_defect: still cites superseded AS/NZS 4801 instead of ISO 45001
+
+  - id: emp
+    number: IVH-ENV-PLN-001
+    title: Environmental Management Plan
+    rev: A
+    issued: 2025-06-16
+    review: 2027-06-16
+    owner: Rachel Okafor
+    approver: Darren Kowalczyk
+    format: docx
+    file: Env Mgmt Plan.docx
+    status: todo
+
+  - id: org-chart
+    number: IVH-ADM-FRM-001
+    title: Organisation Chart and Key Contacts
+    rev: D
+    issued: 2026-09-01
+    owner: Karen Doyle
+    approver: Priya Raman
+    format: pdf
+    file: org chart sept 26.pdf
+    status: todo
+
+  # --- Procedures --------------------------------------------------------
+  - id: pro-risk
+    number: IVH-HSE-PRO-001
+    title: Hazard Identification and Risk Management Procedure
+    rev: B
+    issued: 2025-08-04
+    review: 2027-08-04
+    owner: Rachel Okafor
+    approver: Priya Raman
+    format: docx
+    file: IVH-HSE-PRO-001 Risk Mgmt.docx
+    status: todo
+
+  - id: pro-isolation
+    number: IVH-HSE-PRO-002
+    title: Isolation and Stored Energy Procedure
+    rev: C
+    issued: 2026-02-09
+    review: 2027-02-09
+    owner: Rachel Okafor
+    approver: Priya Raman
+    format: docx
+    file: Isolation Procedure RevC.docx
+    status: draft
+    planned_defect: contradicts SWMS-002 on who applies personal locks
+
+  - id: pro-fatigue
+    number: IVH-HSE-PRO-003
+    title: Fatigue Management Procedure
+    rev: A
+    issued: 2025-05-19
+    review: 2027-05-19
+    owner: Rachel Okafor
+    approver: Priya Raman
+    format: docx
+    file: fatigue procedure.docx
+    status: todo
+
+  - id: pro-journey
+    number: IVH-HSE-PRO-004
+    title: Journey Management Procedure
+    rev: A
+    issued: 2025-05-19
+    review: 2027-05-19
+    owner: Rachel Okafor
+    approver: Priya Raman
+    format: docx
+    file: Journey Management.docx
+    status: todo
+
+  - id: pro-incident
+    number: IVH-HSE-PRO-005
+    title: Incident Reporting and Investigation Procedure
+    rev: B
+    issued: 2025-10-06
+    review: 2027-10-06
+    owner: Rachel Okafor
+    approver: Darren Kowalczyk
+    format: docx
+    file: IVH-HSE-PRO-005_Incident_Reporting.docx
+    status: todo
+
+  - id: pro-emergency
+    number: IVH-HSE-PRO-006
+    title: Emergency Response Procedure
+    rev: A
+    issued: 2025-04-14
+    review: 2027-04-14
+    owner: Rachel Okafor
+    approver: Priya Raman
+    format: docx
+    file: Emergency Response.docx
+    status: todo
+
+  - id: pro-drug-alcohol
+    number: IVH-HSE-PRO-007
+    title: Drug and Alcohol Procedure
+    rev: B
+    issued: 2025-07-21
+    review: 2027-07-21
+    owner: Karen Doyle
+    approver: Darren Kowalczyk
+    format: pdf
+    file: D&A Policy.pdf
+    status: todo
+
+  - id: pro-prestart
+    number: IVH-HSE-PRO-008
+    title: Vehicle and Plant Pre-start Procedure
+    rev: A
+    issued: 2025-02-03
+    review: 2027-02-03
+    owner: Priya Raman
+    approver: Priya Raman
+    format: docx
+    file: prestart procedure v1.docx
+    status: todo
+
+  # --- Safe work method statements --------------------------------------
+  - id: swms-heights
+    number: IVH-HSE-SWMS-001
+    title: "SWMS: Working at Heights on Mobile Plant"
+    rev: C
+    issued: 2026-04-13
+    review: 2027-04-13
+    owner: Rachel Okafor
+    approver: Priya Raman
+    format: docx
+    file: SWMS - Heights v3 FINAL (2).docx
+    status: draft
+    planned_defect: no review date or worker sign-off
+
+  - id: swms-isolation
+    number: IVH-HSE-SWMS-002
+    title: "SWMS: Hydraulic System Isolation and Depressurisation"
+    rev: B
+    issued: 2026-02-09
+    review: 2027-02-09
+    owner: Rachel Okafor
+    approver: Priya Raman
+    format: docx
+    file: SWMS-002 Hydraulic Isolation.docx
+    status: todo
+
+  - id: swms-confined-space
+    number: IVH-HSE-SWMS-003
+    title: "SWMS: Confined Space Entry – Hydraulic Tank Inspection and Cleaning"
+    rev: A
+    issued: 2026-09-07
+    review: 2027-09-07
+    owner: Rachel Okafor
+    approver: Priya Raman
+    format: docx
+    file: SWMS-003 Confined Space.docx
+    status: todo
+    planned_defect: removed from the pack entirely (training matrix still shows confined space work)
+
+  - id: swms-hot-work
+    number: IVH-HSE-SWMS-004
+    title: "SWMS: Hot Work – Field Welding and Cutting"
+    rev: B
+    issued: 2026-07-20
+    review: 2027-07-20
+    owner: Rachel Okafor
+    approver: Priya Raman
+    format: docx
+    file: SWMS 004 hot work.docx
+    status: todo
+
+  - id: swms-crane
+    number: IVH-HSE-SWMS-005
+    title: "SWMS: Lifting with the Vehicle Loading Crane"
+    rev: A
+    issued: 2026-11-02
+    review: 2027-11-02
+    owner: Rachel Okafor
+    approver: Priya Raman
+    format: docx
+    file: SWMS-005 Crane Truck Lifting.docx
+    status: todo
+
+  - id: swms-hose
+    number: IVH-HSE-SWMS-006
+    title: "SWMS: Field Hose Replacement (High-pressure Fluid)"
+    rev: B
+    issued: 2026-05-11
+    review: 2027-05-11
+    owner: Rachel Okafor
+    approver: Priya Raman
+    format: docx
+    file: Hose SWMS.docx
+    status: todo
+
+  - id: swms-changeout
+    number: IVH-HSE-SWMS-007
+    title: "SWMS: Component Change-out – Cylinders and Final Drives"
+    rev: A
+    issued: 2026-12-01
+    review: 2027-12-01
+    owner: Rachel Okafor
+    approver: Priya Raman
+    format: docx
+    file: SWMS-007 Component Changeout.docx
+    status: todo
+
+  - id: swms-mobile-plant
+    number: IVH-HSE-SWMS-008
+    title: "SWMS: Working Near Operating Mobile Plant"
+    rev: A
+    issued: 2026-06-22
+    review: 2027-06-22
+    owner: Rachel Okafor
+    approver: Priya Raman
+    format: docx
+    file: SWMS-008 Near Mobile Plant.docx
+    status: todo
+
+  # --- Job hazard analyses ----------------------------------------------
+  - id: jha-overhaul
+    number: IVH-HSE-JHA-001
+    title: "JHA: Workshop Cylinder Overhaul"
+    rev: A
+    issued: 2025-03-17
+    owner: Tomasz Nowak
+    approver: Rachel Okafor
+    format: pdf
+    file: JHA cylinder overhaul.pdf
+    status: todo
+
+  - id: jha-flushing
+    number: IVH-HSE-JHA-002
+    title: "JHA: Hydraulic System Flushing"
+    rev: A
+    issued: 2025-08-25
+    owner: Luke Brennan
+    approver: Rachel Okafor
+    format: pdf
+    file: JHA - flushing.pdf
+    status: todo
+
+  # --- Registers and records --------------------------------------------
+  - id: training-matrix
+    number: IVH-HSE-REG-001
+    title: Training and Competency Matrix
+    rev: F
+    issued: 2026-10-05
+    owner: Rachel Okafor
+    approver: Priya Raman
+    format: xlsx
+    file: Training Matrix 2026 (current).xlsx
+    status: draft
+    planned_defect: one fitter assigned to isolation work without a current isolation competency
+
+  - id: incident-register
+    number: IVH-HSE-REG-002
+    title: Incident and Hazard Register
+    rev: "-"
+    issued: 2026-10-30
+    owner: Rachel Okafor
+    approver: Rachel Okafor
+    format: xlsx
+    file: Incident Register.xlsx
+    status: todo
+    planned_defect: two incidents with no closed-out corrective action
+
+  - id: plant-register
+    number: IVH-HSE-REG-003
+    title: Plant and Equipment Register
+    rev: "-"
+    issued: 2026-09-14
+    owner: Tomasz Nowak
+    approver: Priya Raman
+    format: xlsx
+    file: plant register.xlsx
+    status: todo
+
+  - id: chemical-register
+    number: IVH-HSE-REG-004
+    title: Hazardous Chemicals Register
+    rev: "-"
+    issued: 2026-06-08
+    owner: Tomasz Nowak
+    approver: Rachel Okafor
+    format: xlsx
+    file: Chem register + SDS list.xlsx
+    status: todo
+
+  - id: prestart-records
+    number: IVH-HSE-FRM-002
+    title: Vehicle and Plant Pre-start Checklists (completed)
+    rev: "-"
+    issued: 2026-12-21
+    owner: Josh Albrecht
+    approver: Priya Raman
+    format: pdf
+    file: prestarts scanned.pdf
+    status: todo
+    planned_defect: last completed form is 3 months old
+
+  - id: toolbox-records
+    number: IVH-HSE-FRM-003
+    title: Toolbox Talk Records
+    rev: "-"
+    issued: 2026-12-14
+    owner: Rachel Okafor
+    approver: Rachel Okafor
+    format: pdf
+    file: Toolbox talks Q4.pdf
+    status: todo
+
+  - id: hse-audit
+    number: IVH-HSE-RPT-001
+    title: Internal HSE Audit Report 2026
+    rev: A
+    issued: 2026-08-17
+    owner: Rachel Okafor
+    approver: Darren Kowalczyk
+    format: docx
+    file: Internal Audit Report Aug 2026.docx
+    status: todo
+
+  - id: hse-minutes
+    number: IVH-HSE-MIN-004
+    title: HSE Committee Meeting Minutes – Q4 2026
+    rev: "-"
+    issued: 2026-11-10
+    owner: Rachel Okafor
+    approver: Darren Kowalczyk
+    format: docx
+    file: HSE committee minutes Nov.docx
+    status: todo
+
+  # --- Certificates and licences ----------------------------------------
+  - id: cert-public-liability
+    number: SAMPLE-PL-2026-00417
+    title: Certificate of Currency – Public and Products Liability
+    rev: "-"
+    issued: 2026-07-01
+    owner: Karen Doyle
+    approver: Sample Mutual Insurance Ltd
+    format: pdf
+    file: COC Public Liability 26-27.pdf
+    status: draft
+    planned_defect: expired two weeks before the check date
+
+  - id: cert-workcover
+    number: SAMPLE-WC-0012345
+    title: WorkCover Queensland Certificate of Currency
+    rev: "-"
+    issued: 2026-07-01
+    owner: Karen Doyle
+    approver: WorkCover Queensland
+    format: pdf
+    file: WorkCover COC.pdf
+    status: draft
+    planned_defect: current, but in the wrong entity name
+
+  - id: cert-motor
+    number: SAMPLE-MV-2026-00981
+    title: Certificate of Currency – Motor Vehicle and Mobile Plant
+    rev: "-"
+    issued: 2026-04-01
+    owner: Karen Doyle
+    approver: Sample Mutual Insurance Ltd
+    format: pdf
+    file: Motor Vehicle Insurance COC.pdf
+    status: todo
+
+  - id: cert-crane-inspection
+    number: IVH-PLT-CERT-012
+    title: Vehicle Loading Crane – Annual Inspection Certificate
+    rev: "-"
+    issued: 2026-05-20
+    owner: Tomasz Nowak
+    approver: Sample Lifting Inspections Pty Ltd
+    format: pdf
+    file: crane truck annual inspection 2026.pdf
+    status: todo
+
+  - id: cert-hrwl-esposito
+    number: SAMPLE-HRW-004512
+    title: High Risk Work Licence – Daniel Esposito
+    rev: "-"
+    issued: 2023-08-14
+    owner: Karen Doyle
+    approver: Sample Licensing Authority
+    format: pdf
+    file: Dan E HRWL.pdf
+    status: todo
+    planned_defect: expiry date only legible in the scanned image (#8 scans it)
+
+  - id: cert-confined-space
+    number: IVH-HSE-CERT-CS
+    title: Confined Space Entry Training Certificates
+    rev: "-"
+    issued: 2025-08-29
+    owner: Karen Doyle
+    approver: Sample Training RTO
+    format: pdf
+    file: CSE certs.pdf
+    status: todo
+
+  - id: cert-first-aid
+    number: IVH-HSE-CERT-FA
+    title: First Aid Certificates (HLTAID011)
+    rev: "-"
+    issued: 2025-11-12
+    owner: Karen Doyle
+    approver: Sample Training RTO
+    format: pdf
+    file: First aid certs - all.pdf
+    status: todo

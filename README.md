@@ -35,6 +35,7 @@ Being built in three two-week phases, tracked in [Issues](../../issues) and [Mil
 | `data/synthetic/` | Fictional supplier document pack (committed) |
 | `data/public/` | Third-party public documents, downloaded by script (not committed) |
 | `docs/` | Notes, diagrams, write-ups |
+| `tools/synthpack/` | Generator for the synthetic pack: document register, Markdown/YAML sources, build script |
 
 ## Data
 

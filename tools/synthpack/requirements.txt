@@ -1,0 +1,4 @@
+openpyxl==3.1.5
+python-docx==1.2.0
+PyYAML==6.0.4
+reportlab==5.1.0

@@ -1,0 +1,67 @@
+# Training and Competency Matrix (IVH-HSE-REG-001). Clean baseline: every
+# ticket is current at the check date. Dates are EXPIRY dates unless the
+# column says otherwise. Must agree with docs/supplier-profile.md.
+
+sheets:
+  - name: Matrix
+    note: "Expiry dates shown. '—' = not held / not required for role. Reviewed monthly by K. Doyle; expiries within 60 days highlighted to Operations Manager."
+    freeze_cols: 2
+    widths: [7, 20, 30, 16, 14, 14, 14, 14, 14, 13, 14, 14, 11]
+    columns:
+      - ID
+      - Name
+      - Role
+      - Crew / base
+      - Std 11 induction refresher due
+      - Working at heights
+      - Confined space entry
+      - Gas test atmospheres
+      - Isolation competency
+      - HRWL class(es)
+      - HRWL expiry
+      - First aid HLTAID011
+      - Driver licence
+    rows:
+      - [W01, Luke Brennan, Field Supervisor / hydraulic fitter, Mount Varro A, 2027-05-16, 2028-03-09, 2027-08-29, 2027-08-29, 2027-11-10, "—", "—", 2028-11-12, HR]
+      - [W02, Hemi Walker, Field Supervisor / diesel fitter, Mount Varro B, 2028-02-21, 2028-03-09, "—", "—", 2027-11-10, "—", "—", 2028-11-12, HR]
+      - [W03, Josh Albrecht, Field Supervisor / hydraulic fitter, Ironbark Creek, 2027-09-04, 2027-06-15, "—", "—", 2028-04-20, "—", "—", 2028-11-12, HR]
+      - [W04, Ben Sorensen, Hydraulic fitter, Mount Varro A, 2028-07-03, 2028-03-09, 2027-08-29, 2027-08-29, 2027-11-10, "—", "—", "—", C]
+      - [W05, Aisha Rahman, Hydraulic fitter, Mount Varro A, 2029-01-22, 2028-03-09, 2027-08-29, 2027-08-29, 2027-11-10, "—", "—", "—", C]
+      - [W06, Craig Mulholland, Diesel fitter (heavy plant), Mount Varro B, 2027-10-11, 2027-06-15, "—", "—", 2028-04-20, "—", "—", "—", MR]
+      - [W07, Nguyen Van Thanh, Diesel fitter (heavy plant), Mount Varro B, 2028-05-30, 2027-06-15, "—", "—", 2028-04-20, "—", "—", "—", C]
+      - [W08, Ryan Teague, Boilermaker / welder, Mount Varro A, 2027-12-06, 2028-03-09, 2027-08-29, "—", 2027-11-10, "—", "—", "—", HR]
+      - [W09, Sophie Lindqvist, Auto electrician, Mount Varro B, 2029-03-18, 2027-06-15, "—", "—", 2028-04-20, "—", "—", 2028-11-12, C]
+      - [W10, Matt O'Halloran, Hose technician, Hose truck 1, 2028-08-14, "—", "—", "—", 2027-11-10, "—", "—", "—", MR]
+      - [W11, Jared Pike, Hose technician, Hose truck 2, 2029-06-02, "—", "—", "—", 2028-04-20, "—", "—", "—", MR]
+      - [W12, Daniel Esposito, Crane truck operator / rigger, Ironbark Creek, 2027-07-19, 2027-06-15, "—", "—", 2028-04-20, "VC, DG, RB", 2028-08-14, "—", HR]
+      - [W13, Kaylee Barnes, Trades assistant, Mount Varro A, 2029-09-09, 2028-03-09, 2027-08-29, "—", 2027-11-10, "—", "—", "—", C]
+      - [W14, Tomasz Nowak, Workshop Manager / fitter and machinist, Moranbah workshop, 2027-04-26, "—", "—", "—", 2028-04-20, LF, 2029-03-05, 2028-11-12, C]
+      - [W15, Liam Fraser, Apprentice hydraulic fitter (3rd year), Moranbah workshop, 2029-02-11, "—", "—", "—", 2028-04-20, "—", "—", "—", C]
+
+  - name: Task assignments
+    note: "Who is assigned to each high-risk task, and the SWMS that covers it. Supervisors check the Matrix sheet before assigning."
+    widths: [44, 36, 40, 20]
+    columns: [Task, Required competencies, Assigned workers, SWMS]
+    rows:
+      - ["Confined space entry – hydraulic tank inspection and cleaning", "Confined space entry; gas test atmospheres (at least one per entry); isolation", "W01, W04, W05, W08, W13 (Mount Varro A)", IVH-HSE-SWMS-003]
+      - ["Hydraulic system isolation and depressurisation", "Isolation competency", "All field and workshop staff", IVH-HSE-SWMS-002]
+      - ["Working at heights on mobile plant", "Working at heights; isolation", "W01–W09, W12, W13", IVH-HSE-SWMS-001]
+      - ["Hot work – field welding and cutting", "Working at heights (field); site hot work permit", "W08", IVH-HSE-SWMS-004]
+      - ["Lifting with the vehicle loading crane", "HRWL VC; HRWL DG or RB for slinging", "W12 (operator and dogger)", IVH-HSE-SWMS-005]
+      - ["Field hose replacement", "Isolation competency", "W03, W10, W11", IVH-HSE-SWMS-006]
+      - ["Component change-out – cylinders and final drives", "Isolation; working at heights", "W01, W02, W04, W05, W06, W07", IVH-HSE-SWMS-007]
+      - ["Working near operating mobile plant", "Site induction", "All field staff", IVH-HSE-SWMS-008]
+      - ["Workshop forklift", "HRWL LF", "W14", "—"]
+
+  - name: Competency rules
+    note: "Validity periods used to set expiry dates."
+    widths: [34, 40, 18]
+    columns: [Competency, Provider / evidence, Valid for]
+    rows:
+      - ["Std 11 coal mining generic induction", "RTO statement of attainment", "5 years"]
+      - ["Working at heights", "RTO statement of attainment", "2 years"]
+      - ["Confined space entry", "RTO statement of attainment", "2 years"]
+      - ["Gas test atmospheres", "RTO statement of attainment", "2 years"]
+      - ["Isolation competency", "IVH assessment against client isolation standards", "2 years"]
+      - ["High risk work licence", "Licence card", "5 years"]
+      - ["First aid (HLTAID011)", "RTO statement of attainment", "3 years"]
