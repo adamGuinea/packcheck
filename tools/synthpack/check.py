@@ -15,6 +15,13 @@ planted defects to an allow-list once they exist.
 - No "last done" / "closed" date falls after the check date.
 - SWMS sign-on dates are on or after the document's issue date.
 - Every worker ID used in the sources exists in the supplier profile.
+
+And for the seeded defects in defects.yaml (#7):
+
+- IDs are unique and sequential; kinds and expected statuses are valid.
+- Every patch targets a real document and applies exactly as written.
+- Every evidence string appears in the seeded document's text.
+- The check date matches the register.
 """
 
 from __future__ import annotations
@@ -80,10 +87,69 @@ def main() -> int:
                 if signed > check:
                     problems.append(f"{did}: {m[1]} signed on {m[2]}, after the check date")
 
+    problems += check_defects(reg)
+
     for p in problems:
         print(p)
     print(f"{len(problems)} problem(s)" if problems else "No consistency problems")
     return 1 if problems else 0
+
+
+KINDS = {"defect", "expiring", "extraction", "decoy"}
+STATUSES = {"Met", "Partial", "Missing", "Expired"}
+
+
+def check_defects(reg: dict) -> list[str]:
+    sys.path.insert(0, str(HERE))
+    import build  # noqa: E402  (same folder)
+
+    spec = yaml.safe_load((HERE / "defects.yaml").read_text())
+    docs = {d["id"]: d for d in reg["documents"]}
+    meta = reg["meta"]
+    problems: list[str] = []
+
+    if spec["check_date"] != meta["check_date"]:
+        problems.append(f"defects.yaml check_date {spec['check_date']} != register {meta['check_date']}")
+
+    for n, d in enumerate(spec["defects"], 1):
+        did = d.get("id", f"#{n}")
+        if did != f"D{n:02d}":
+            problems.append(f"{did}: expected id D{n:02d} (ids must be sequential)")
+        if d.get("doc") not in docs:
+            problems.append(f"{did}: unknown doc {d.get('doc')!r}")
+            continue
+        if d.get("kind") not in KINDS:
+            problems.append(f"{did}: kind {d.get('kind')!r} not in {sorted(KINDS)}")
+        if d.get("expected_status") not in STATUSES:
+            problems.append(f"{did}: expected_status {d.get('expected_status')!r} not in {sorted(STATUSES)}")
+        for field in ("area", "location", "note"):
+            if not d.get(field):
+                problems.append(f"{did}: missing {field}")
+        if d.get("kind") == "defect" and not d.get("patches"):
+            problems.append(f"{did}: a defect needs patches")
+        for p in d.get("patches", []):
+            if p.get("doc", d["doc"]) not in docs:
+                problems.append(f"{did}: patch targets unknown doc {p.get('doc')!r}")
+
+    # Apply every document's patches to its clean source, as the build would.
+    seeded_text: dict[str, str] = {}
+    for doc in reg["documents"]:
+        patches = build.patches_for(doc["id"], spec["defects"])
+        patched = build.apply_register(doc, patches)
+        if patched is None:
+            continue
+        try:
+            seeded_text[doc["id"]] = build.fill(build.render_source(patched, meta, patches), patched, meta)
+        except (ValueError, KeyError) as e:
+            problems.append(str(e))
+
+    for d in spec["defects"]:
+        ev = d.get("evidence")
+        if ev and d["doc"] in seeded_text:
+            flat = re.sub(r"\s+", " ", seeded_text[d["doc"]])
+            if re.sub(r"\s+", " ", ev) not in flat:
+                problems.append(f"{d['id']}: evidence {ev!r} not in seeded {d['doc']}")
+    return problems
 
 
 if __name__ == "__main__":

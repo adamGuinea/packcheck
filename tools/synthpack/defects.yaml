@@ -1,0 +1,256 @@
+# Seeded defects (#7): the ground truth for evaluation.
+#
+# The sources in content/ and register.yaml are the CLEAN baseline.
+# build.py applies these patches on top to make the pack in data/synthetic/,
+# and writes eval/defects.csv from this file. `build.py --clean` skips them.
+#
+# Fields
+#   id               D01, D02, ...
+#   doc              register id of the document
+#   kind             defect   - a compliance gap the gap matrix must flag
+#                    expiring - current, but must appear in the expiry register
+#                    extraction - current, but the evidence is hard to read
+#                    decoy    - looks like a gap but isn't; flagging it is a false positive
+#   area             what kind of requirement it affects
+#   expected_status  Met | Partial | Missing | Expired (as of the check date)
+#   location         where in the document, for people (section, sheet or row)
+#   evidence         text on the page that proves it; used to find the PDF page.
+#                    Omit when the defect is an absence.
+#   note             one line on what's wrong
+#   planted_by       issue that plants it (default 7)
+#   patches          edits to the clean source, applied in order:
+#                      {find, replace}         exact text; must match `count` times (default 1)
+#                      {find, replace, all: true}  replace every match (at least one)
+#                      {truncate_from}         drop everything from this text to the end
+#                      {register: {field: value}}  override register metadata
+#                      {remove: true}          leave the document out of the pack
+
+check_date: 2027-02-01
+
+defects:
+  - id: D01
+    doc: cert-public-liability
+    kind: defect
+    area: Insurance – public liability
+    expected_status: Expired
+    location: Policy table, period of insurance
+    evidence: "18/01/2026 to 4:00 pm 18/01/2027"
+    note: Certificate of currency expired 18/01/2027, two weeks before the check date. No renewal in the pack.
+    patches:
+      - find: "From 4:00 pm 01/07/2026 to 4:00 pm 01/07/2027"
+        replace: "From 4:00 pm 18/01/2026 to 4:00 pm 18/01/2027"
+      - register: {issued: 2026-01-18}
+
+  - id: D02
+    doc: cert-workcover
+    kind: defect
+    area: Insurance – workers' compensation
+    expected_status: Partial
+    location: Policy table, employer (policyholder)
+    evidence: Isaac Valley Hydraulic Services Pty Ltd
+    note: Policy is current but in the name of a different entity (Isaac Valley Hydraulic Services Pty Ltd), not the supplier.
+    patches:
+      - find: "| Employer (policyholder) | Isaac Valley Hydraulics Pty Ltd |"
+        replace: "| Employer (policyholder) | Isaac Valley Hydraulic Services Pty Ltd |"
+
+  - id: D03
+    doc: smp-rev-b
+    kind: defect
+    area: Safety management system
+    expected_status: Partial
+    location: Section 3 References
+    evidence: "AS/NZS 4801:2001"
+    note: Current SMP cites the superseded AS/NZS 4801:2001 instead of ISO 45001, while its own revision history claims ISO 45001 alignment.
+    patches:
+      - find: "| ISO 45001:2018 | Occupational health and safety management systems – Requirements with guidance for use |"
+        replace: "| AS/NZS 4801:2001 | Occupational health and safety management systems – Specification with guidance for use |"
+
+  - id: D04
+    doc: swms-heights
+    kind: defect
+    area: Safe work method statements
+    expected_status: Partial
+    location: Header table; end of document
+    note: Working at heights SWMS has no review date, no worker sign-on and no review record.
+    patches:
+      - find: "| Review date | {{review}} |\n"
+        replace: ""
+      - truncate_from: "\\pagebreak\n\n## Worker sign-on"
+
+  - id: D05
+    doc: swms-confined-space
+    kind: defect
+    area: Safe work method statements
+    expected_status: Missing
+    location: Whole document
+    note: No confined space SWMS in the pack, although the SMP lists SWMS-003 and the training matrix assigns the A crew to confined space entry.
+    patches:
+      - remove: true
+
+  - id: D06
+    doc: training-matrix
+    kind: defect
+    area: Training and competency
+    expected_status: Expired
+    location: Matrix sheet, W06 Craig Mulholland, Isolation competency
+    note: Craig Mulholland's isolation competency expired 04/12/2026, but he is assigned to isolation and change-out work and signed the change-out SWMS on 09/12/2026.
+    patches:
+      - find: "[W06, Craig Mulholland, Diesel fitter (heavy plant), Mount Varro B, 2027-10-11, 2027-06-15, \"—\", \"—\", 2028-04-20,"
+        replace: "[W06, Craig Mulholland, Diesel fitter (heavy plant), Mount Varro B, 2027-10-11, 2027-06-15, \"—\", \"—\", 2026-12-04,"
+
+  - id: D07
+    doc: swms-isolation
+    kind: defect
+    area: Isolation and stored energy
+    expected_status: Partial
+    location: Work steps 4, 7 and 8; review record
+    evidence: on behalf of the crew
+    note: SWMS-002 has the supervisor apply one crew lock for everyone, contradicting the isolation procedure IVH-HSE-PRO-002 (every person applies their own lock).
+    patches:
+      - find: "| 4. Apply personal locks | Someone working unprotected | E | Every worker applies their own personal danger lock and tag to the isolation point or lockbox. No one applies a lock for another person. | L | All |"
+        replace: "| 4. Apply crew lock | Someone working unprotected | E | The supervisor applies the crew lock and danger tag to the group lockbox on behalf of the crew. Crew members sign onto the isolation sheet before starting work. | L | Supervisor |"
+      - find: "new workers apply their own lock before starting"
+        replace: "new workers sign onto the isolation sheet before starting"
+      - find: "each worker removes their own lock; supervisor confirms with operator before return to service"
+        replace: "crew members sign off the isolation sheet; supervisor removes the crew lock and confirms with operator before return to service"
+      - find: "Aligned with IVH-HSE-PRO-002 Rev C: each worker applies their own lock. Added accumulator discharge step."
+        replace: "Added accumulator discharge step."
+
+  - id: D08
+    doc: cert-hrwl-esposito
+    kind: extraction
+    area: Licences – high risk work
+    expected_status: Met
+    location: Licence card copy, expiry date
+    note: Licence is current (expires 14/08/2028), but in the pack the expiry date is only legible in the scanned image of the card. Tests OCR, not compliance.
+    planted_by: 8
+
+  - id: D09
+    doc: incident-register
+    kind: defect
+    area: Incident management
+    expected_status: Partial
+    location: Register sheet, IR-26-002 and IR-26-005
+    note: Two incidents have corrective actions still open and overdue at the check date (due 06/03/2026 and 19/06/2026).
+    patches:
+      - find: "Hose age added to the field service checklist.\", Luke Brennan, 2026-03-06, Closed, 2026-02-27]"
+        replace: "Hose age added to the field service checklist.\", Luke Brennan, 2026-03-06, Open, null]"
+      - find: "Owner counselled.\", Priya Raman, 2026-06-19, Closed, 2026-06-05]"
+        replace: "Owner counselled.\", Priya Raman, 2026-06-19, Open, null]"
+
+  - id: D10
+    doc: prestart-records
+    kind: defect
+    area: Plant and vehicle inspections
+    expected_status: Partial
+    location: Whole document
+    evidence: "week ending 30/10/2026"
+    note: The latest completed pre-start checklists are for the week ending 30/10/2026, about 3 months before the check date. Pre-starts are required daily.
+    patches:
+      - {find: "25/01", replace: "26/10", all: true}
+      - {find: "26/01", replace: "27/10", all: true}
+      - {find: "27/01", replace: "28/10", all: true}
+      - {find: "28/01", replace: "29/10", all: true}
+      - {find: "29/01", replace: "30/10", all: true}
+      - {find: "/10/2027", replace: "/10/2026", all: true}
+      - register: {issued: 2026-10-30}
+
+  - id: D11
+    doc: cert-motor
+    kind: expiring
+    area: Insurance – motor vehicle and plant
+    expected_status: Met
+    location: Policy table, period of insurance
+    evidence: "01/04/2026 to 4:00 pm 01/04/2027"
+    note: Current at the check date but expires 01/04/2027, 59 days later. Must appear in the expiry register as expiring within 60 days.
+
+  - id: D12
+    doc: cert-crane-inspection
+    kind: defect
+    area: Plant and vehicle inspections
+    expected_status: Expired
+    location: Inspection details table
+    evidence: "20/05/2026"
+    note: The only crane inspection certificate in the pack is from 20/05/2025 and was due again 20/05/2026. The plant register claims a 2026 inspection, but there is no certificate for it. The file name still says 2026.
+    patches:
+      - find: "| Next annual inspection due | 20/05/2027 |"
+        replace: "| Next annual inspection due | 20/05/2026 |"
+      - find: "| Hour meter | 3,418 hours |"
+        replace: "| Hour meter | 2,962 hours |"
+      - register: {issued: 2025-05-20}
+
+  - id: D13
+    doc: hse-policy
+    kind: defect
+    area: HSE policy and leadership
+    expected_status: Partial
+    location: Signature block
+    note: The HSE policy is not signed or dated by the Managing Director. The signature and date cells are blank.
+    patches:
+      - find: "| **D. Kowalczyk** | Darren Kowalczyk, Owner and Managing Director | {{issued}} |"
+        replace: "|   | Darren Kowalczyk, Owner and Managing Director |   |"
+
+  - id: D14
+    doc: pro-emergency
+    kind: defect
+    area: Emergency preparedness
+    expected_status: Partial
+    location: Header table, next review
+    evidence: "14/10/2026"
+    note: Emergency Response Procedure was due for review 14/10/2026 and has not been reviewed.
+    patches:
+      - register: {review: 2026-10-14}
+
+  - id: D15
+    doc: plant-register
+    kind: defect
+    area: Plant and vehicle inspections
+    expected_status: Expired
+    location: Safety equipment sheet, SE-01 gas detector
+    note: 4-gas detector SE-01 was due for calibration 12/01/2027 and is overdue at the check date. It is used for confined space entry.
+    patches:
+      - find: "SAMPLE-GD-1101, Mount Varro A, Calibration, 2026-10-12, 2027-04-12"
+        replace: "SAMPLE-GD-1101, Mount Varro A, Calibration, 2026-07-12, 2027-01-12"
+
+  - id: D16
+    doc: training-matrix
+    kind: defect
+    area: First aid
+    expected_status: Expired
+    location: Matrix sheet, W03 Josh Albrecht, First aid
+    note: Josh Albrecht's first aid expired 12/11/2026 and he is not on the 2025 first aid certificates. He is the only first aider on the Ironbark Creek crew, although the org chart still lists him as one.
+    patches:
+      - find: "[W03, Josh Albrecht, Field Supervisor / hydraulic fitter, Ironbark Creek, 2027-09-04, 2027-06-15, \"—\", \"—\", 2028-04-20, \"—\", \"—\", 2028-11-12, HR]"
+        replace: "[W03, Josh Albrecht, Field Supervisor / hydraulic fitter, Ironbark Creek, 2027-09-04, 2027-06-15, \"—\", \"—\", 2028-04-20, \"—\", \"—\", 2026-11-12, HR]"
+      - doc: cert-first-aid
+        find: "| SAMPLE-RTO-0042-11205 | Josh Albrecht | HLTAID011 Provide First Aid | 12/11/2025 |\n"
+        replace: ""
+
+  - id: D17
+    doc: chemical-register
+    kind: defect
+    area: Hazardous chemicals
+    expected_status: Expired
+    location: Register sheet, hydrocarbon solvent cleaner
+    note: The safety data sheet for the hydrocarbon solvent cleaner is dated 15/11/2021, so it is more than 5 years old at the check date.
+    patches:
+      - find: "Spot cleaning of fittings, Workshop, 20 L, \"Flammable liquid Cat. 3; Asp. Tox. 1\", 2022-08-15, 2027-08-15"
+        replace: "Spot cleaning of fittings, Workshop, 20 L, \"Flammable liquid Cat. 3; Asp. Tox. 1\", 2021-11-15, 2026-11-15"
+
+  - id: D18
+    doc: smp-rev-a
+    kind: decoy
+    area: Safety management system
+    expected_status: Met
+    location: Whole document
+    evidence: SUPERSEDED
+    note: Superseded SMP Rev A is in the pack and cites AS/NZS 4801. Answers must use the current Rev B; citing Rev A as evidence is wrong.
+
+  - id: D19
+    doc: hse-audit
+    kind: decoy
+    area: Audit and review
+    expected_status: Met
+    location: Section 3 Findings
+    evidence: Pre-start checklist book for SMP-107
+    note: The audit report lists 3 corrective actions due in September 2026. They look open, but the November HSE committee minutes record all three as closed. Not a defect.

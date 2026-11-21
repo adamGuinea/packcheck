@@ -1,10 +1,12 @@
-"""Build the synthetic supplier pack (#6).
+"""Build the synthetic supplier pack (#6, #7).
 
-Reads register.yaml and the sources in content/, and writes Word, PDF and
-Excel files to data/synthetic/. Every page carries the SAMPLE footer, and
-certificates also carry a diagonal SAMPLE watermark.
+Reads register.yaml and the sources in content/, applies the seeded defects
+in defects.yaml, and writes Word, PDF and Excel files to data/synthetic/.
+Every page carries the SAMPLE footer, and certificates also carry a
+diagonal SAMPLE watermark. A full build also writes eval/defects.csv.
 
-    .venv/bin/python tools/synthpack/build.py            # build all non-todo docs
+    .venv/bin/python tools/synthpack/build.py            # seeded pack + eval/defects.csv
+    .venv/bin/python tools/synthpack/build.py --clean    # clean baseline to data/cache/clean-pack/
     .venv/bin/python tools/synthpack/build.py swms-heights hse-policy
 
 Sources
@@ -33,6 +35,8 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 CONTENT = HERE / "content"
 OUT = ROOT / "data" / "synthetic"
+CLEAN_OUT = ROOT / "data" / "cache" / "clean-pack"
+DEFECTS_CSV = ROOT / "eval" / "defects.csv"
 
 
 # --------------------------------------------------------------------------
@@ -42,6 +46,96 @@ OUT = ROOT / "data" / "synthetic"
 def load_register() -> tuple[dict, list[dict]]:
     reg = yaml.safe_load((HERE / "register.yaml").read_text())
     return reg["meta"], reg["documents"]
+
+
+# --------------------------------------------------------------------------
+# Seeded defects
+# --------------------------------------------------------------------------
+
+def load_defects() -> dict:
+    return yaml.safe_load((HERE / "defects.yaml").read_text())
+
+
+def patches_for(doc_id: str, defects: list[dict]) -> list[tuple[str, dict]]:
+    """All patches that touch a document, as (defect id, patch), in file order."""
+    out = []
+    for d in defects:
+        for p in d.get("patches", []):
+            if p.get("doc", d["doc"]) == doc_id:
+                out.append((d["id"], p))
+    return out
+
+
+def apply_register(doc: dict, patches: list[tuple[str, dict]]) -> dict | None:
+    """Register overrides; None means the document is removed from the pack."""
+    doc = dict(doc)
+    for _, p in patches:
+        if p.get("remove"):
+            return None
+        doc.update(p.get("register", {}))
+    return doc
+
+
+def apply_text(text: str, patches: list[tuple[str, dict]], where: str) -> str:
+    for did, p in patches:
+        if "truncate_from" in p:
+            i = text.find(p["truncate_from"])
+            if i < 0:
+                raise ValueError(f"{did} on {where}: truncate_from text not found")
+            text = text[:i].rstrip() + "\n"
+        elif "find" in p:
+            n = text.count(p["find"])
+            if p.get("all"):
+                if n < 1:
+                    raise ValueError(f"{did} on {where}: no match for {p['find']!r}")
+            elif n != p.get("count", 1):
+                raise ValueError(f"{did} on {where}: {n} matches for {p['find']!r}, expected {p.get('count', 1)}")
+            text = text.replace(p["find"], p["replace"])
+    return text
+
+
+def render_source(doc: dict, meta: dict, patches: list[tuple[str, dict]]) -> str:
+    """Patched source text for a document (placeholders not yet filled)."""
+    src = CONTENT / f"{doc['id']}.{'yaml' if doc['format'] == 'xlsx' else 'md'}"
+    return apply_text(src.read_text(), patches, doc["id"])
+
+
+def pdf_page(path: Path, evidence: str) -> int | None:
+    """First page of a built PDF whose text contains the evidence (whitespace-insensitive)."""
+    from pypdf import PdfReader
+
+    want = re.sub(r"\s+", "", evidence)
+    for n, page in enumerate(PdfReader(str(path)).pages, 1):
+        if want in re.sub(r"\s+", "", page.extract_text() or ""):
+            return n
+    return None
+
+
+def write_defects_csv(docs: dict[str, dict], spec: dict) -> None:
+    import csv
+
+    DEFECTS_CSV.parent.mkdir(parents=True, exist_ok=True)
+    cols = ["id", "kind", "document_number", "title", "file", "page", "location", "area",
+            "expected_status", "evidence", "note", "planted_by"]
+    with DEFECTS_CSV.open("w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=cols)
+        w.writeheader()
+        for d in spec["defects"]:
+            doc = docs[d["doc"]]
+            page = ""
+            path = OUT / doc["file"]
+            if doc["format"] == "pdf" and d.get("evidence") and path.exists():
+                found = pdf_page(path, d["evidence"])
+                if found is None:
+                    raise ValueError(f"{d['id']}: evidence {d['evidence']!r} not found in {doc['file']}")
+                page = found
+            w.writerow({
+                "id": d["id"], "kind": d["kind"], "document_number": doc["number"],
+                "title": doc["title"], "file": doc["file"], "page": page,
+                "location": d["location"], "area": d["area"],
+                "expected_status": d["expected_status"], "evidence": d.get("evidence", ""),
+                "note": d["note"], "planted_by": d.get("planted_by", 7),
+            })
 
 
 def fmt_date(d: dt.date) -> str:
@@ -470,33 +564,79 @@ def build_xlsx(doc: dict, meta: dict, spec: dict, path: Path) -> None:
 
 # --------------------------------------------------------------------------
 
+def normalise_zip(path: Path) -> None:
+    """Rewrite a docx/xlsx with fixed zip timestamps so rebuilds are byte-identical."""
+    import zipfile
+
+    with zipfile.ZipFile(path) as z:
+        entries = [(i.filename, z.read(i.filename)) for i in z.infolist()]
+    with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
+        for name, data in entries:
+            if name == "docProps/core.xml":
+                # openpyxl stamps "modified" with the current time on save; pin it to "created".
+                xml = data.decode()
+                created = re.search(r"<dcterms:created[^>]*>([^<]*)<", xml)
+                if created:
+                    xml = re.sub(r"(<dcterms:modified[^>]*>)[^<]*(<)", rf"\g<1>{created.group(1)}\g<2>", xml)
+                data = xml.encode()
+            z.writestr(zipfile.ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0)), data,
+                       compress_type=zipfile.ZIP_DEFLATED)
+
+
+def build_one(doc: dict, meta: dict, patches: list[tuple[str, dict]], out: Path) -> None:
+    from reportlab import rl_config
+
+    rl_config.invariant = 1  # fixed PDF creation date and ID, so rebuilds are byte-identical
+    text = render_source(doc, meta, patches)
+    if doc["format"] == "xlsx":
+        build_xlsx(doc, meta, yaml.safe_load(text), out)
+    else:
+        blocks = parse_md(fill(text, doc, meta))
+        (build_docx if doc["format"] == "docx" else build_pdf)(doc, meta, blocks, out)
+    if doc["format"] in ("docx", "xlsx"):
+        normalise_zip(out)
+
+
 def main(argv: list[str]) -> int:
+    clean = "--clean" in argv
+    wanted = {a for a in argv if not a.startswith("--")}
     meta, docs = load_register()
-    wanted = set(argv)
+    spec = {"defects": []} if clean else load_defects()
+    if not clean and spec["check_date"] != meta["check_date"]:
+        print(f"check_date differs: register {meta['check_date']}, defects {spec['check_date']}")
+        return 1
     unknown = wanted - {d["id"] for d in docs}
     if unknown:
         print(f"Unknown ids: {', '.join(sorted(unknown))}")
         return 1
-    OUT.mkdir(parents=True, exist_ok=True)
-    built = skipped = 0
+
+    out_dir = CLEAN_OUT if clean else OUT
+    out_dir.mkdir(parents=True, exist_ok=True)
+    rel = out_dir.relative_to(ROOT)
+    built = removed = 0
+    final: dict[str, dict] = {}
     for doc in docs:
         if wanted and doc["id"] not in wanted:
             continue
-        if doc["status"] == "todo" and not wanted:
-            skipped += 1
+        patches = patches_for(doc["id"], spec["defects"])
+        patched = apply_register(doc, patches)
+        out = out_dir / doc["file"]
+        final[doc["id"]] = patched or doc
+        if patched is None:
+            if out.exists():
+                out.unlink()
+            removed += 1
+            print(f"  removed {doc['id']:<23} (seeded defect)")
             continue
-        out = OUT / doc["file"]
-        if doc["format"] == "xlsx":
-            src = CONTENT / f"{doc['id']}.yaml"
-            spec = yaml.safe_load(src.read_text())
-            build_xlsx(doc, meta, spec, out)
-        else:
-            src = CONTENT / f"{doc['id']}.md"
-            blocks = parse_md(fill(src.read_text(), doc, meta))
-            (build_docx if doc["format"] == "docx" else build_pdf)(doc, meta, blocks, out)
+        build_one(patched, meta, patches, out)
         built += 1
-        print(f"  built  {doc['id']:<24} -> data/synthetic/{doc['file']}")
-    print(f"{built} built, {skipped} still todo")
+        tag = f"  [{', '.join(sorted({d for d, _ in patches}))}]" if patches else ""
+        print(f"  built  {doc['id']:<24} -> {rel}/{doc['file']}{tag}")
+
+    if not clean and not wanted:
+        write_defects_csv(final, spec)
+        print(f"  wrote  {DEFECTS_CSV.relative_to(ROOT)} ({len(spec['defects'])} rows)")
+    print(f"{built} built, {removed} removed")
     return 0
 
 

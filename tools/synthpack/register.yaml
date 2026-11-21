@@ -3,8 +3,8 @@
 # SAMPLE – fictional company. See docs/supplier-profile.md for the people,
 # numbers and formats every document must agree with.
 #
-# This is the CLEAN BASELINE. Seeded defects (#7) are applied afterwards and
-# recorded in eval/defects.csv; `planned_defect` notes where each one will go.
+# This is the CLEAN BASELINE. Seeded defects (#7) live in defects.yaml; build.py
+# applies them on top and writes eval/defects.csv.
 #
 # Fields
 #   id          short key, also the source file name in content/
@@ -17,12 +17,12 @@
 #   approver    person who signs it off
 #   format      docx | pdf | xlsx  (output format)
 #   file        output file name in data/synthetic/ (deliberately inconsistent)
-#   status      todo | draft | reviewed  (build skips todo)
+#   status      draft | reviewed
 #   superseded  true for an old revision kept in the pack
 
 meta:
   supplier: Isaac Valley Hydraulics Pty Ltd
-  check_date: 2027-02-01   # provisional; #7 fixes it. Expiries are relative to this.
+  check_date: 2027-02-01   # the 'as of' date for every check; must match defects.yaml
   footer: "SAMPLE – fictional company"
 
 documents:
@@ -63,7 +63,6 @@ documents:
     format: docx
     file: IVH SMP Rev B FINAL.docx
     status: draft
-    planned_defect: still cites superseded AS/NZS 4801 instead of ISO 45001
 
   - id: emp
     number: IVH-ENV-PLN-001
@@ -112,7 +111,6 @@ documents:
     format: docx
     file: Isolation Procedure RevC.docx
     status: draft
-    planned_defect: contradicts SWMS-002 on who applies personal locks
 
   - id: pro-fatigue
     number: IVH-HSE-PRO-003
@@ -198,7 +196,6 @@ documents:
     format: docx
     file: SWMS - Heights v3 FINAL (2).docx
     status: draft
-    planned_defect: no review date or worker sign-off
 
   - id: swms-isolation
     number: IVH-HSE-SWMS-002
@@ -223,7 +220,6 @@ documents:
     format: docx
     file: SWMS-003 Confined Space.docx
     status: draft
-    planned_defect: removed from the pack entirely (training matrix still shows confined space work)
 
   - id: swms-hot-work
     number: IVH-HSE-SWMS-004
@@ -319,7 +315,6 @@ documents:
     format: xlsx
     file: Training Matrix 2026 (current).xlsx
     status: draft
-    planned_defect: one fitter assigned to isolation work without a current isolation competency
 
   - id: incident-register
     number: IVH-HSE-REG-002
@@ -331,7 +326,6 @@ documents:
     format: xlsx
     file: Incident Register.xlsx
     status: draft
-    planned_defect: two incidents with no closed-out corrective action
 
   - id: plant-register
     number: IVH-HSE-REG-003
@@ -365,7 +359,6 @@ documents:
     format: pdf
     file: prestarts scanned.pdf
     status: draft
-    planned_defect: last completed form is 3 months old
 
   - id: toolbox-records
     number: IVH-HSE-FRM-003
@@ -411,7 +404,6 @@ documents:
     format: pdf
     file: COC Public Liability 26-27.pdf
     status: draft
-    planned_defect: expired two weeks before the check date
 
   - id: cert-workcover
     number: SAMPLE-WC-0012345
@@ -423,7 +415,6 @@ documents:
     format: pdf
     file: WorkCover COC.pdf
     status: draft
-    planned_defect: current, but in the wrong entity name
 
   - id: cert-motor
     number: SAMPLE-MV-2026-00981
@@ -457,7 +448,6 @@ documents:
     format: pdf
     file: Dan E HRWL.pdf
     status: draft
-    planned_defect: expiry date only legible in the scanned image (#8 scans it)
 
   - id: cert-confined-space
     number: IVH-HSE-CERT-CS
