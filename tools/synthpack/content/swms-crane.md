@@ -58,4 +58,5 @@ Using IVH's crane truck (vehicle loading crane, 15 metre-tonnes) to lift hydraul
 
 | Rev | Date | Reviewed by | Changes |
 | --- | --- | --- | --- |
-| A | {{issued}} | R. Okafor, D. Esposito | Initial issue, replacing the general lifting JHA. Next review due {{review}}. |
+| A | 03/11/2025 | R. Okafor, D. Esposito | Initial issue, replacing the general lifting JHA. |
+| B | {{issued}} | R. Okafor, D. Esposito | Added written lift plan for lifts over 75% of chart capacity, and sling tag check after IR-26-008. Next review due {{review}}. |

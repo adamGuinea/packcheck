@@ -50,7 +50,7 @@ documents:
     format: docx
     file: Safety Management Plan 2024.docx
     superseded: true
-    status: todo
+    status: draft
 
   - id: smp-rev-b
     number: IVH-HSE-PLN-001
@@ -240,7 +240,7 @@ documents:
   - id: swms-crane
     number: IVH-HSE-SWMS-005
     title: "SWMS: Lifting with the Vehicle Loading Crane"
-    rev: A
+    rev: B
     issued: 2026-11-02
     review: 2027-11-02
     owner: Rachel Okafor
@@ -264,7 +264,7 @@ documents:
   - id: swms-changeout
     number: IVH-HSE-SWMS-007
     title: "SWMS: Component Change-out – Cylinders and Final Drives"
-    rev: A
+    rev: B
     issued: 2026-12-01
     review: 2027-12-01
     owner: Rachel Okafor
@@ -276,7 +276,7 @@ documents:
   - id: swms-mobile-plant
     number: IVH-HSE-SWMS-008
     title: "SWMS: Working Near Operating Mobile Plant"
-    rev: A
+    rev: B
     issued: 2026-06-22
     review: 2027-06-22
     owner: Rachel Okafor
@@ -295,7 +295,7 @@ documents:
     approver: Rachel Okafor
     format: pdf
     file: JHA cylinder overhaul.pdf
-    status: todo
+    status: draft
 
   - id: jha-flushing
     number: IVH-HSE-JHA-002
@@ -306,7 +306,7 @@ documents:
     approver: Rachel Okafor
     format: pdf
     file: JHA - flushing.pdf
-    status: todo
+    status: draft
 
   # --- Registers and records --------------------------------------------
   - id: training-matrix
@@ -348,23 +348,23 @@ documents:
     number: IVH-HSE-REG-004
     title: Hazardous Chemicals Register
     rev: "-"
-    issued: 2026-06-08
+    issued: 2026-09-11
     owner: Tomasz Nowak
     approver: Rachel Okafor
     format: xlsx
     file: Chem register + SDS list.xlsx
-    status: todo
+    status: draft
 
   - id: prestart-records
     number: IVH-HSE-FRM-002
     title: Vehicle and Plant Pre-start Checklists (completed)
     rev: "-"
-    issued: 2026-12-21
+    issued: 2027-01-29
     owner: Josh Albrecht
     approver: Priya Raman
     format: pdf
     file: prestarts scanned.pdf
-    status: todo
+    status: draft
     planned_defect: last completed form is 3 months old
 
   - id: toolbox-records
@@ -376,7 +376,7 @@ documents:
     approver: Rachel Okafor
     format: pdf
     file: Toolbox talks Q4.pdf
-    status: todo
+    status: draft
 
   - id: hse-audit
     number: IVH-HSE-RPT-001
@@ -387,7 +387,7 @@ documents:
     approver: Darren Kowalczyk
     format: docx
     file: Internal Audit Report Aug 2026.docx
-    status: todo
+    status: draft
 
   - id: hse-minutes
     number: IVH-HSE-MIN-004
@@ -398,7 +398,7 @@ documents:
     approver: Darren Kowalczyk
     format: docx
     file: HSE committee minutes Nov.docx
-    status: todo
+    status: draft
 
   # --- Certificates and licences ----------------------------------------
   - id: cert-public-liability
@@ -434,7 +434,7 @@ documents:
     approver: Sample Mutual Insurance Ltd
     format: pdf
     file: Motor Vehicle Insurance COC.pdf
-    status: todo
+    status: draft
 
   - id: cert-crane-inspection
     number: IVH-PLT-CERT-012
@@ -445,7 +445,7 @@ documents:
     approver: Sample Lifting Inspections Pty Ltd
     format: pdf
     file: crane truck annual inspection 2026.pdf
-    status: todo
+    status: draft
 
   - id: cert-hrwl-esposito
     number: SAMPLE-HRW-004512
@@ -456,7 +456,7 @@ documents:
     approver: Sample Licensing Authority
     format: pdf
     file: Dan E HRWL.pdf
-    status: todo
+    status: draft
     planned_defect: expiry date only legible in the scanned image (#8 scans it)
 
   - id: cert-confined-space
@@ -468,7 +468,7 @@ documents:
     approver: Sample Training RTO
     format: pdf
     file: CSE certs.pdf
-    status: todo
+    status: draft
 
   - id: cert-first-aid
     number: IVH-HSE-CERT-FA
@@ -479,4 +479,4 @@ documents:
     approver: Sample Training RTO
     format: pdf
     file: First aid certs - all.pdf
-    status: todo
+    status: draft

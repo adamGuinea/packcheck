@@ -67,4 +67,5 @@ Driving IVH vehicles on mine roads, and working on or beside mobile plant in act
 
 | Rev | Date | Reviewed by | Changes |
 | --- | --- | --- | --- |
-| A | {{issued}} | R. Okafor, L. Brennan, H. Walker, J. Albrecht | Initial issue after a light vehicle near miss with a haul truck at Mount Varro (see incident register). Next review due {{review}}. |
+| A | 16/06/2025 | R. Okafor, L. Brennan, H. Walker | Initial issue |
+| B | {{issued}} | R. Okafor, L. Brennan, H. Walker, J. Albrecht | Reviewed after a light vehicle near miss with a haul truck at Mount Varro (IR-26-004). Added radio call-up before entering any area and parking rules for go-lines. Next review due {{review}}. |

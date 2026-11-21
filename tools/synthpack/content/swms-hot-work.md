@@ -59,5 +59,5 @@ Field welding, gouging and oxy-acetylene cutting on mobile plant, using the engi
 
 | Rev | Date | Reviewed by | Changes |
 | --- | --- | --- | --- |
-| A | 08/07/2024 | R. Okafor, R. Teague | Initial issue |
+| A | 10/07/2023 | R. Okafor, R. Teague | Initial issue |
 | B | {{issued}} | R. Okafor, R. Teague | Added 30-minute fire watch after hot work and ECU disconnection. Next review due {{review}}. |

@@ -1,0 +1,32 @@
+# Hazardous Chemicals Register (IVH-HSE-REG-004). Clean baseline: every
+# SDS is less than 5 years old at the check date. The degreaser and thread
+# locker SDS were replaced in Sept 2026 after audit finding F2.
+
+sheets:
+  - name: Register
+    note: "Safety data sheets must be less than 5 years old. Copies kept in the workshop SDS folder and in each vehicle."
+    freeze_cols: 1
+    widths: [30, 26, 30, 22, 16, 18, 12, 12, 30]
+    columns:
+      - Product
+      - Supplier
+      - Use
+      - Location
+      - Max quantity held
+      - Hazard (GHS)
+      - SDS issue date
+      - SDS review due
+      - Storage
+    rows:
+      - [Hydraulic oil ISO VG 46 (mineral), Sample Lubricants Pty Ltd, Hydraulic systems top-up and refill, Workshop and hose trucks, "2 x 205 L, 20 L drums", Not classified as hazardous, 2023-05-12, 2028-05-12, Bunded oil store]
+      - [Engine oil 15W-40, Sample Lubricants Pty Ltd, Engine servicing, Workshop, 205 L, Not classified as hazardous, 2023-05-12, 2028-05-12, Bunded oil store]
+      - [Grease EP2 lithium, Sample Lubricants Pty Ltd, Pin and bush lubrication, Workshop and all vehicles, 20 kg, Not classified as hazardous, 2024-02-20, 2029-02-20, Shelf in oil store; vehicle trays]
+      - [Diesel, Fuel supplied on site by client, Welder and generator fuel, PL-06 jerry can, 20 L, "Flammable liquid Cat. 3; Carc. 2", 2022-11-03, 2027-11-03, Approved jerry can in vehicle rack]
+      - [Water-based parts washer degreaser, Sample Chemicals Pty Ltd, Cleaning components, Workshop parts washer, 60 L, Eye irritant Cat. 2, 2026-09-04, 2031-09-04, Parts washer and flammables cabinet]
+      - [Hydrocarbon solvent cleaner, Sample Chemicals Pty Ltd, Spot cleaning of fittings, Workshop, 20 L, "Flammable liquid Cat. 3; Asp. Tox. 1", 2022-08-15, 2027-08-15, Flammables cabinet]
+      - [Brake and parts cleaner (aerosol), Sample Chemicals Pty Ltd, Degreasing in the field, All vehicles, 12 cans, "Aerosol Cat. 1; STOT SE 3", 2023-10-30, 2028-10-30, Vehicle aerosol rack]
+      - [Thread locker (medium strength), Sample Adhesives Ltd, Fasteners, Workshop and all vehicles, 10 x 50 mL, Skin sens. Cat. 1, 2026-09-08, 2031-09-08, Shelf]
+      - [Engine coolant (ethylene glycol), Sample Lubricants Pty Ltd, Cooling system top-up, Workshop, 20 L, "Acute Tox. 4; STOT RE 2", 2024-06-17, 2029-06-17, Bunded oil store]
+      - [Acetylene (dissolved), Sample Gases Pty Ltd, Oxy-acetylene cutting, PL-06 and workshop, "2 x G size cylinders", "Flammable gas Cat. 1; Gas under pressure", 2023-03-01, 2028-03-01, Gas cage; upright and chained]
+      - [Oxygen (compressed), Sample Gases Pty Ltd, Oxy-acetylene cutting, PL-06 and workshop, "2 x G size cylinders", "Oxidising gas Cat. 1; Gas under pressure", 2023-03-01, 2028-03-01, "Gas cage, 3 m from acetylene"]
+      - [LPG (forklift cylinder), Sample Gases Pty Ltd, Forklift fuel, Workshop, "2 x 18 kg cylinders", "Flammable gas Cat. 1; Gas under pressure", 2023-03-01, 2028-03-01, Gas cage]

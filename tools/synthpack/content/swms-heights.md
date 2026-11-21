@@ -74,6 +74,6 @@ By signing below, I confirm I have read and understood this SWMS, I hold the com
 
 | Rev | Date | Reviewed by | Changes |
 | --- | --- | --- | --- |
-| A | 10/05/2024 | R. Okafor | Initial issue |
+| A | 10/05/2023 | R. Okafor | Initial issue |
 | B | 03/03/2025 | R. Okafor, L. Brennan | Added rescue plan and tool lanyards |
 | C | {{issued}} | R. Okafor, Mount Varro A crew | Added EWP licensing note and powerline clearance. Next review due {{review}}. |

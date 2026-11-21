@@ -62,4 +62,5 @@ Removing and replacing hydraulic cylinders (boom, stick, bucket, lift and tilt) 
 
 | Rev | Date | Reviewed by | Changes |
 | --- | --- | --- | --- |
-| A | {{issued}} | R. Okafor, L. Brennan, H. Walker | Initial issue, replacing separate cylinder and final drive JHAs. Next review due {{review}}. |
+| A | 01/12/2025 | R. Okafor, L. Brennan, H. Walker | Initial issue, replacing separate cylinder and final drive JHAs. |
+| B | {{issued}} | R. Okafor, L. Brennan, H. Walker | Added second-person torque check and alignment bars for pin fitting. Next review due {{review}}. |
