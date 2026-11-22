@@ -40,8 +40,35 @@ Several defects need more than one document to spot. For example, D07 (the isola
 
 `build.py --clean` builds the same pack with no defects into `data/cache/clean-pack/` (not committed). A gap check on it should flag none of the seeded defects, which gives a false-positive baseline.
 
+## qa.jsonl
+
+The golden Q&A set: 79 questions about the seeded pack, each with its expected answer and sources. **Generated** by `eval/build_qa.py` from `eval/qa.yaml`. Edit the YAML, never the JSONL.
+
+```bash
+.venv/bin/python eval/build_qa.py
+```
+
+The build reads the **built** pack in `data/synthetic/` roughly the way a parser would, so rebuild the pack first if its sources changed. It refuses to write `qa.jsonl` unless:
+
+- every evidence string appears in its source file (PDF page numbers are worked out from it)
+- every `absent` term of an unanswerable question appears nowhere in the pack, so "not found" really is the right answer
+- the Gate 1 subset has exactly 20 questions, 3 of them unanswerable
+
+| Category | Count | What it tests |
+| --- | --- | --- |
+| lookup | 34 | A fact from one document: limits, rules, thresholds, numbers |
+| people | 13 | Who holds which ticket, who is assigned or signed on |
+| date | 11 | Expiry and review dates, judged against the check date |
+| cross_doc | 11 | Answers that need two or more documents, including contradictions |
+| unanswerable | 10 | Expected answer: "Not found in this pack." |
+
+Each row has `id`, `category`, `question`, `answer`, `answerable`, `sources` (file, document number, page for PDFs, location, evidence), `defects` (the seeded defects it touches; 24 questions touch all 19), and `gate1`.
+
+**Scoring.** `answer` holds the facts a correct answer must contain; an LLM judge compares against it. `evidence` supports retrieval recall@5: a retrieved chunk counts as correct if it contains the evidence text. Pages for Word and Excel sources are blank until ingestion (#10) settles them, as in `defects.csv`.
+
+**Gate 1** (#15) uses the 20 questions marked `"gate1": true`. The subset is fixed so the gate means the same thing on every run.
+
 ## Still to come
 
-- `qa.jsonl`: the golden question set (#9)
 - `requirements/`: hand-checked requirements from the two principal documents (#17)
 - `results/`: scored runs, one per commit and model configuration (#26, #36)
