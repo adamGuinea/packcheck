@@ -1,6 +1,6 @@
 """Consistency checks for the synthetic pack sources (#6).
 
-    .venv/bin/python tools/synthpack/check.py
+    uv run python tools/synthpack/check.py
 
 Checks the clean baseline against the register's check date, so no
 unrecorded defects slip in. Run it before every build; #7 will add its
@@ -72,7 +72,7 @@ def main() -> int:
                         problems.append(f"{where}: {len(row)} cells for {len(cols)} columns (unquoted comma?)")
                         continue
                     closed = "Closed" in row
-                    for col, v in zip(cols, row):
+                    for col, v in zip(cols, row, strict=True):
                         if not isinstance(v, dt.date):
                             continue
                         if ("next due" in col or col == "due date") and v < check and not closed:
@@ -101,7 +101,7 @@ STATUSES = {"Met", "Partial", "Missing", "Expired"}
 
 def check_defects(reg: dict) -> list[str]:
     sys.path.insert(0, str(HERE))
-    import build  # noqa: E402  (same folder)
+    import build
 
     spec = yaml.safe_load((HERE / "defects.yaml").read_text())
     docs = {d["id"]: d for d in reg["documents"]}

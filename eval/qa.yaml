@@ -1,5 +1,5 @@
 # Golden Q&A test set (#9). Source of truth: edit this file, then run
-#     .venv/bin/python eval/build_qa.py
+#     uv run python eval/build_qa.py
 # which checks every question against the built pack and writes eval/qa.jsonl.
 #
 # Answers are as of the check date, 2027-02-01, against the SEEDED pack in

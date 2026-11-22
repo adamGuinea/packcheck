@@ -29,13 +29,54 @@ Being built in three two-week phases, tracked in [Issues](../../issues) and [Mil
 | --- | --- |
 | `infra/` | Bicep templates and parameter files |
 | `ingestion/` | Parsing, chunking and indexing (Python) |
-| `src/api/` | .NET API |
+| `src/api/` | .NET API (`PackCheck.slnx`: `PackCheck.Api` and `PackCheck.Api.Tests`) |
 | `src/web/` | React front end |
 | `eval/` | Test set, seeded defects, evaluation harness and results |
+| `tests/` | Python tests |
 | `data/synthetic/` | Fictional supplier document pack (committed) |
 | `data/public/` | Third-party public documents, downloaded by script (not committed) |
 | `docs/` | Notes, diagrams, write-ups |
 | `tools/synthpack/` | Generator for the synthetic pack: document register, Markdown/YAML sources, build script |
+
+## Running locally
+
+### Prerequisites
+
+| Tool | Version | Install on macOS |
+| --- | --- | --- |
+| .NET SDK | 11.0.100 or a later 11.0 feature band (pinned in `global.json`) | `brew install --cask dotnet-sdk` |
+| uv | any recent | `brew install uv` |
+| Python | 3.14 (`.python-version`) | uv installs it for you |
+| Azure CLI | any recent, from ingestion (#10) onwards | `brew install azure-cli` |
+
+### Settings
+
+Copy `.env.example` to `.env` and fill in the endpoints once the Azure resources exist (#3). Nothing secret goes in it: services sign in with your `az login` session locally, and with managed identities in Azure.
+
+### Python: tools, evaluation, ingestion
+
+```bash
+uv sync                                    # create .venv from uv.lock
+uv run pytest                              # tests
+uv run ruff check . && uv run ruff format --check .
+uv run python tools/synthpack/check.py     # check the synthetic pack sources
+uv run python tools/synthpack/build.py     # rebuild data/synthetic/ and eval/defects.csv
+uv run python eval/build_qa.py             # validate the Q&A set, rebuild eval/qa.jsonl
+```
+
+### .NET: API
+
+```bash
+cd src/api
+dotnet test                                # build and run the tests
+dotnet run --project PackCheck.Api         # http://localhost:5080/health
+```
+
+In Development, the OpenAPI document is at `/openapi/v1.json`. `PackCheck.Api/PackCheck.Api.http` has requests you can send from VS Code.
+
+### CI
+
+GitHub Actions runs both on every push to `main` and every pull request: lint, format and tests for each side, plus a check that `eval/` is up to date with its sources.
 
 ## Data
 

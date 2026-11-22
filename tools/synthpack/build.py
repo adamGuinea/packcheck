@@ -5,9 +5,9 @@ in defects.yaml, and writes Word, PDF and Excel files to data/synthetic/.
 Every page carries the SAMPLE footer, and certificates also carry a
 diagonal SAMPLE watermark. A full build also writes eval/defects.csv.
 
-    .venv/bin/python tools/synthpack/build.py            # seeded pack + eval/defects.csv
-    .venv/bin/python tools/synthpack/build.py --clean    # clean baseline to data/cache/clean-pack/
-    .venv/bin/python tools/synthpack/build.py swms-heights hse-policy
+    uv run python tools/synthpack/build.py            # seeded pack + eval/defects.csv
+    uv run python tools/synthpack/build.py --clean    # clean baseline to data/cache/clean-pack/
+    uv run python tools/synthpack/build.py swms-heights hse-policy
 
 Sources
     content/<id>.md    for docx and pdf documents (a small Markdown subset)
@@ -43,6 +43,7 @@ DEFECTS_CSV = ROOT / "eval" / "defects.csv"
 # Register and placeholders
 # --------------------------------------------------------------------------
 
+
 def load_register() -> tuple[dict, list[dict]]:
     reg = yaml.safe_load((HERE / "register.yaml").read_text())
     return reg["meta"], reg["documents"]
@@ -51,6 +52,7 @@ def load_register() -> tuple[dict, list[dict]]:
 # --------------------------------------------------------------------------
 # Seeded defects
 # --------------------------------------------------------------------------
+
 
 def load_defects() -> dict:
     return yaml.safe_load((HERE / "defects.yaml").read_text())
@@ -115,8 +117,20 @@ def write_defects_csv(docs: dict[str, dict], spec: dict) -> None:
     import csv
 
     DEFECTS_CSV.parent.mkdir(parents=True, exist_ok=True)
-    cols = ["id", "kind", "document_number", "title", "file", "page", "location", "area",
-            "expected_status", "evidence", "note", "planted_by"]
+    cols = [
+        "id",
+        "kind",
+        "document_number",
+        "title",
+        "file",
+        "page",
+        "location",
+        "area",
+        "expected_status",
+        "evidence",
+        "note",
+        "planted_by",
+    ]
     with DEFECTS_CSV.open("w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=cols)
         w.writeheader()
@@ -129,13 +143,22 @@ def write_defects_csv(docs: dict[str, dict], spec: dict) -> None:
                 if found is None:
                     raise ValueError(f"{d['id']}: evidence {d['evidence']!r} not found in {doc['file']}")
                 page = found
-            w.writerow({
-                "id": d["id"], "kind": d["kind"], "document_number": doc["number"],
-                "title": doc["title"], "file": doc["file"], "page": page,
-                "location": d["location"], "area": d["area"],
-                "expected_status": d["expected_status"], "evidence": d.get("evidence", ""),
-                "note": d["note"], "planted_by": d.get("planted_by", 7),
-            })
+            w.writerow(
+                {
+                    "id": d["id"],
+                    "kind": d["kind"],
+                    "document_number": doc["number"],
+                    "title": doc["title"],
+                    "file": doc["file"],
+                    "page": page,
+                    "location": d["location"],
+                    "area": d["area"],
+                    "expected_status": d["expected_status"],
+                    "evidence": d.get("evidence", ""),
+                    "note": d["note"],
+                    "planted_by": d.get("planted_by", 7),
+                }
+            )
 
 
 def fmt_date(d: dt.date) -> str:
@@ -172,6 +195,7 @@ def is_certificate(doc: dict) -> bool:
 # --------------------------------------------------------------------------
 # Markdown subset -> blocks
 # --------------------------------------------------------------------------
+
 
 def parse_md(text: str) -> list[tuple]:
     blocks: list[tuple] = []
@@ -240,6 +264,7 @@ def runs(text: str) -> list[tuple[str, bool]]:
 # --------------------------------------------------------------------------
 # DOCX
 # --------------------------------------------------------------------------
+
 
 def build_docx(doc: dict, meta: dict, blocks: list[tuple], path: Path) -> None:
     from docx import Document
@@ -387,6 +412,7 @@ def build_docx(doc: dict, meta: dict, blocks: list[tuple], path: Path) -> None:
 # PDF
 # --------------------------------------------------------------------------
 
+
 def build_pdf(doc: dict, meta: dict, blocks: list[tuple], path: Path) -> None:
     from reportlab.lib import colors
     from reportlab.lib.enums import TA_CENTER
@@ -395,7 +421,14 @@ def build_pdf(doc: dict, meta: dict, blocks: list[tuple], path: Path) -> None:
     from reportlab.lib.units import cm
     from reportlab.pdfgen import canvas as rl_canvas
     from reportlab.platypus import (
-        ListFlowable, ListItem, PageBreak, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle,
+        ListFlowable,
+        ListItem,
+        PageBreak,
+        Paragraph,
+        SimpleDocTemplate,
+        Spacer,
+        Table,
+        TableStyle,
     )
 
     cert = is_certificate(doc)
@@ -405,8 +438,14 @@ def build_pdf(doc: dict, meta: dict, blocks: list[tuple], path: Path) -> None:
     cellhd = ParagraphStyle("cellhd", parent=cellst, fontName="Helvetica-Bold")
     note = ParagraphStyle("note", parent=body, fontName="Helvetica-Oblique")
     heads = {
-        1: ParagraphStyle("h1", parent=ss["Heading1"], fontName="Helvetica-Bold", fontSize=15,
-                          alignment=TA_CENTER if cert else 0, spaceAfter=10),
+        1: ParagraphStyle(
+            "h1",
+            parent=ss["Heading1"],
+            fontName="Helvetica-Bold",
+            fontSize=15,
+            alignment=TA_CENTER if cert else 0,
+            spaceAfter=10,
+        ),
         2: ParagraphStyle("h2", parent=ss["Heading2"], fontName="Helvetica-Bold", fontSize=12),
         3: ParagraphStyle("h3", parent=ss["Heading3"], fontName="Helvetica-Bold", fontSize=10.5),
     }
@@ -430,18 +469,28 @@ def build_pdf(doc: dict, meta: dict, blocks: list[tuple], path: Path) -> None:
             story.append(Spacer(1, 4))
         elif kind in ("ul", "ol"):
             items = [ListItem(Paragraph(html(t), body), leftIndent=14) for t in b[1]]
-            story.append(ListFlowable(items, bulletType="bullet" if kind == "ul" else "1",
-                                      start=None if kind == "ul" else 1, leftIndent=14,
-                                      bulletFontSize=8 if kind == "ul" else 10))
+            story.append(
+                ListFlowable(
+                    items,
+                    bulletType="bullet" if kind == "ul" else "1",
+                    start=None if kind == "ul" else 1,
+                    leftIndent=14,
+                    bulletFontSize=8 if kind == "ul" else 10,
+                )
+            )
             story.append(Spacer(1, 4))
         elif kind == "table":
             rows = b[1]
             ncols = max(len(r) for r in rows)
-            data = [[Paragraph(html(r[c] if c < len(r) else ""), cellhd if ri == 0 and len(rows) > 1 else cellst)
-                     for c in range(ncols)] for ri, r in enumerate(rows)]
+            data = [
+                [
+                    Paragraph(html(r[c] if c < len(r) else ""), cellhd if ri == 0 and len(rows) > 1 else cellst)
+                    for c in range(ncols)
+                ]
+                for ri, r in enumerate(rows)
+            ]
             t = Table(data, colWidths=[width / ncols] * ncols, repeatRows=1)
-            style = [("GRID", (0, 0), (-1, -1), 0.5, colors.grey),
-                     ("VALIGN", (0, 0), (-1, -1), "TOP")]
+            style = [("GRID", (0, 0), (-1, -1), 0.5, colors.grey), ("VALIGN", (0, 0), (-1, -1), "TOP")]
             if len(rows) > 1:
                 style.append(("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#D9D9D9")))
             t.setStyle(TableStyle(style))
@@ -481,8 +530,7 @@ def build_pdf(doc: dict, meta: dict, blocks: list[tuple], path: Path) -> None:
             self.setStrokeColor(colors.grey)
             self.line(2 * cm, h - 1.6 * cm, w - 2 * cm, h - 1.6 * cm)
             self.setFillColor(colors.HexColor("#800000"))
-            self.drawCentredString(w / 2, 1.2 * cm,
-                                   f"{meta['footer']}  ·  Page {self._pageNumber} of {total}")
+            self.drawCentredString(w / 2, 1.2 * cm, f"{meta['footer']}  ·  Page {self._pageNumber} of {total}")
             if cert:
                 self.setFillColor(colors.Color(0.8, 0.1, 0.1, alpha=0.12))
                 self.setFont("Helvetica-Bold", 90)
@@ -492,9 +540,17 @@ def build_pdf(doc: dict, meta: dict, blocks: list[tuple], path: Path) -> None:
             self.restoreState()
 
     pdf = SimpleDocTemplate(
-        str(path), pagesize=A4, leftMargin=2 * cm, rightMargin=2 * cm, topMargin=2.3 * cm,
-        bottomMargin=2 * cm, title=doc["title"], author=doc["owner"], subject=doc["number"],
-        keywords=meta["footer"], creator="IVH document control",
+        str(path),
+        pagesize=A4,
+        leftMargin=2 * cm,
+        rightMargin=2 * cm,
+        topMargin=2.3 * cm,
+        bottomMargin=2 * cm,
+        title=doc["title"],
+        author=doc["owner"],
+        subject=doc["number"],
+        keywords=meta["footer"],
+        creator="IVH document control",
     )
     pdf.build(story, canvasmaker=Numbered)
 
@@ -502,6 +558,7 @@ def build_pdf(doc: dict, meta: dict, blocks: list[tuple], path: Path) -> None:
 # --------------------------------------------------------------------------
 # XLSX
 # --------------------------------------------------------------------------
+
 
 def build_xlsx(doc: dict, meta: dict, spec: dict, path: Path) -> None:
     from openpyxl import Workbook
@@ -518,7 +575,9 @@ def build_xlsx(doc: dict, meta: dict, spec: dict, path: Path) -> None:
         ws = wb.create_sheet(sheet["name"])
         ws["A1"] = f"{meta['supplier']} – {doc['title']}"
         ws["A1"].font = Font(bold=True, size=13)
-        ws["A2"] = f"Doc No: {doc['number']}   Rev: {doc['rev']}   Updated: {fmt_date(doc['issued'])}   Owner: {doc['owner']}"
+        ws["A2"] = (
+            f"Doc No: {doc['number']}   Rev: {doc['rev']}   Updated: {fmt_date(doc['issued'])}   Owner: {doc['owner']}"
+        )
         ws["A3"] = meta["footer"]
         ws["A3"].font = Font(bold=True, color="800000")
         if sheet.get("note"):
@@ -564,6 +623,7 @@ def build_xlsx(doc: dict, meta: dict, spec: dict, path: Path) -> None:
 
 # --------------------------------------------------------------------------
 
+
 def normalise_zip(path: Path) -> None:
     """Rewrite a docx/xlsx with fixed zip timestamps so rebuilds are byte-identical."""
     import zipfile
@@ -579,8 +639,7 @@ def normalise_zip(path: Path) -> None:
                 if created:
                     xml = re.sub(r"(<dcterms:modified[^>]*>)[^<]*(<)", rf"\g<1>{created.group(1)}\g<2>", xml)
                 data = xml.encode()
-            z.writestr(zipfile.ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0)), data,
-                       compress_type=zipfile.ZIP_DEFLATED)
+            z.writestr(zipfile.ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0)), data, compress_type=zipfile.ZIP_DEFLATED)
 
 
 def build_one(doc: dict, meta: dict, patches: list[tuple[str, dict]], out: Path) -> None:

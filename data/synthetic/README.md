@@ -5,7 +5,7 @@ Every document in this folder belongs to a **fictional company** and is marked "
 The files here are generated. Don't edit them directly: change the sources in `tools/synthpack/content/` or `tools/synthpack/register.yaml`, then run:
 
 ```bash
-.venv/bin/python tools/synthpack/check.py && .venv/bin/python tools/synthpack/build.py
+uv run python tools/synthpack/check.py && uv run python tools/synthpack/build.py
 ```
 
 The people, numbers and formats every document follows are in `docs/supplier-profile.md`.

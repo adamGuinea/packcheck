@@ -1,6 +1,6 @@
 """Validate the golden Q&A set and write eval/qa.jsonl (#9).
 
-    .venv/bin/python eval/build_qa.py
+    uv run python eval/build_qa.py
 
 Reads eval/qa.yaml (the hand-written source of truth) and checks it against
 the BUILT pack in data/synthetic/, read roughly the way a parser would:
@@ -115,10 +115,15 @@ def main() -> int:
                         problems.append(f"{qid}: evidence {ev!r} not found in {name}")
                     elif name.endswith(".pdf") and page is None:
                         page = hits[0]
-                out_sources.append({
-                    "file": name, "document_number": numbers.get(name, ""),
-                    "page": page, "location": s.get("location", ""), "evidence": evidence,
-                })
+                out_sources.append(
+                    {
+                        "file": name,
+                        "document_number": numbers.get(name, ""),
+                        "page": page,
+                        "location": s.get("location", ""),
+                        "evidence": evidence,
+                    }
+                )
         else:
             if q.get("answer") != NOT_FOUND:
                 problems.append(f"{qid}: unanswerable answer must be {NOT_FOUND!r}")
@@ -128,11 +133,17 @@ def main() -> int:
                 if flat(term) in everything:
                     problems.append(f"{qid}: {term!r} DOES appear in the pack, so it may be answerable")
 
-        rows.append({
-            "id": qid, "category": cat, "question": q["question"].strip(),
-            "answer": q["answer"].strip(), "answerable": answerable,
-            "sources": out_sources, "defects": q.get("defects", []),
-        })
+        rows.append(
+            {
+                "id": qid,
+                "category": cat,
+                "question": q["question"].strip(),
+                "answer": q["answer"].strip(),
+                "answerable": answerable,
+                "sources": out_sources,
+                "defects": q.get("defects", []),
+            }
+        )
 
     gate1 = spec.get("gate1", [])
     by_id = {r["id"]: r for r in rows}
@@ -159,8 +170,8 @@ def main() -> int:
     with OUT.open("w") as f:
         for r in rows:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
-    print(f"wrote {OUT.relative_to(ROOT)}: {len(rows)} questions " +
-          ", ".join(f"{k} {v}" for k, v in sorted(counts.items())))
+    shown = OUT.relative_to(ROOT) if OUT.is_relative_to(ROOT) else OUT
+    print(f"wrote {shown}: {len(rows)} questions " + ", ".join(f"{k} {v}" for k, v in sorted(counts.items())))
     return 0
 
 

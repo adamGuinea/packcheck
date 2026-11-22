@@ -45,7 +45,7 @@ Several defects need more than one document to spot. For example, D07 (the isola
 The golden Q&A set: 79 questions about the seeded pack, each with its expected answer and sources. **Generated** by `eval/build_qa.py` from `eval/qa.yaml`. Edit the YAML, never the JSONL.
 
 ```bash
-.venv/bin/python eval/build_qa.py
+uv run python eval/build_qa.py
 ```
 
 The build reads the **built** pack in `data/synthetic/` roughly the way a parser would, so rebuild the pack first if its sources changed. It refuses to write `qa.jsonl` unless:
