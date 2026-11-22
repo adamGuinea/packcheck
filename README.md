@@ -62,6 +62,7 @@ uv run ruff check . && uv run ruff format --check .
 uv run python tools/synthpack/check.py     # check the synthetic pack sources
 uv run python tools/synthpack/build.py     # rebuild data/synthetic/ and eval/defects.csv
 uv run python eval/build_qa.py             # validate the Q&A set, rebuild eval/qa.jsonl
+uv run python tools/fetch_public.py        # download the public source documents into data/public/
 ```
 
 ### .NET: API
@@ -80,7 +81,7 @@ GitHub Actions runs both on every push to `main` and every pull request: lint, f
 
 ## Data
 
-All supplier documents in this repo belong to a **fictional company** and are marked as samples. Any resemblance to a real business is unintended. Regulatory and guidance documents are downloaded from their public sources rather than redistributed; see `data/public/` once the download script exists.
+All supplier documents in this repo belong to a **fictional company** and are marked as samples. Any resemblance to a real business is unintended. Regulatory, guidance and principal-contractor documents are downloaded from their public sources rather than redistributed; see [data/public/SOURCES.md](data/public/SOURCES.md) for each one's licence.
 
 ## Licence
 

@@ -1,6 +1,9 @@
 # --- Data that must never be committed ---
 data/public/*
 !data/public/README.md
+!data/public/SOURCES.md
+!data/public/sources.yaml
+!data/public/sources.lock.json
 data/private/
 data/cache/
 *.parsed.json

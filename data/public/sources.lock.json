@@ -1,0 +1,92 @@
+{
+  "minres-fitness-for-work": {
+    "file": "minres-fitness-for-work-procedure.pdf",
+    "sha256": "b0191534463a67ee8d23284457269df7cc863de4b32d73ceea96dedd0ac10ea8",
+    "bytes": 293561,
+    "retrieved": "2026-11-22"
+  },
+  "minres-hazard-risk": {
+    "file": "minres-hazard-and-risk-management-procedure.pdf",
+    "sha256": "094358787454cabf9517eabc20f837942105c83c115d8e1f10cfc38525521fa9",
+    "bytes": 666787,
+    "retrieved": "2026-11-22"
+  },
+  "minres-hs-requirements": {
+    "file": "minres-health-and-safety-requirements.html",
+    "sha256": "9ac1d86b52524d65ddaa01cb4202779248751b26abfe91831d59b9ce287b893c",
+    "bytes": 352188,
+    "retrieved": "2026-11-22"
+  },
+  "minres-incident": {
+    "file": "minres-incident-management-procedure.pdf",
+    "sha256": "128c8cf55bf32b8d33a39fa314591cc6c85745f3099954d9b98d5c5c7bd95d92",
+    "bytes": 1365018,
+    "retrieved": "2026-11-22"
+  },
+  "minres-isolation": {
+    "file": "minres-isolation-and-tagging-procedure.pdf",
+    "sha256": "737064a82fab4bed6dfddad43117701044b34a13253af5621dfd3345b90f735a",
+    "bytes": 1255938,
+    "retrieved": "2026-11-22"
+  },
+  "minres-journey": {
+    "file": "minres-journey-management-procedure.pdf",
+    "sha256": "d8b877abb2940a303491dd8b47d7d6e2918c75537c7f68575a3b1f640a20f19b",
+    "bytes": 257413,
+    "retrieved": "2026-11-22"
+  },
+  "minres-prestart": {
+    "file": "minres-mobile-plant-pre-start-inspection-procedure.pdf",
+    "sha256": "42daf4be36bcd78da6386bfd6f343f017cc89ce71141170c67038ed0d31d74d7",
+    "bytes": 401652,
+    "retrieved": "2026-11-22"
+  },
+  "qh-hs-gui-001": {
+    "file": "qh-hs-gui-001-safety-and-environment-prequalification.pdf",
+    "sha256": "877a6aad2ab20877761d2d2cbf2ce791f0a8bc77e955c6a98fe269ed15c006d1",
+    "bytes": 544674,
+    "retrieved": "2026-11-22"
+  },
+  "qh-hs-pro-0028": {
+    "file": "qh-hs-pro-0028-contractor-and-supplier-hse-management.pdf",
+    "sha256": "99fe57275aebbd8904ff1f14b96635db2886f4670de2221da1feebcfd4346222",
+    "bytes": 423304,
+    "retrieved": "2026-11-22"
+  },
+  "qld-cmsha-1999": {
+    "file": "qld-coal-mining-safety-and-health-act-1999.pdf",
+    "sha256": "63fe35f29256eaf461cf25786dba71ee8edcd1f5cea77f6aa5d80cf1fac4112b",
+    "bytes": 2078425,
+    "retrieved": "2026-11-22"
+  },
+  "qld-cmshr-2017": {
+    "file": "qld-coal-mining-safety-and-health-regulation-2017.pdf",
+    "sha256": "4930605023453f6736186d963a623da2675c1cd80fc4ee756cb44795d34a55c6",
+    "bytes": 3355863,
+    "retrieved": "2026-11-22"
+  },
+  "qld-whs-reg-2011": {
+    "file": "qld-whs-regulation-2011.pdf",
+    "sha256": "3e6c1d86a31d168b6ad75eff8f7a301e3ed0777d7460ecf36483e6d80c99b6d0",
+    "bytes": 5514551,
+    "retrieved": "2026-11-22"
+  },
+  "rshq-qgn02": {
+    "file": "rshq-qgn02-isolation-of-plant.pdf",
+    "sha256": "8f764092cc4a232fb1fefdd0fb2f4bb6f604fe79e2462a0639e05b0103262b71",
+    "bytes": 827757,
+    "retrieved": "2026-11-22"
+  },
+  "rshq-rs11": {
+    "file": "rshq-rs11-training-in-coal-mines.pdf",
+    "sha256": "e636d1638cd891c0dbf43977de3d8be7ae495cbb1b1fffbc7e8de5aa866da62f",
+    "bytes": 684094,
+    "retrieved": "2026-11-22"
+  },
+  "swa-swms-info-sheet": {
+    "file": "swa-swms-information-sheet.pdf",
+    "sha256": "2f6bec782f662132e46c4ff619ba4ff71b9ddedbd9d4bf2f96953974de17ca77",
+    "bytes": 126600,
+    "retrieved": "2026-11-22"
+  }
+}
