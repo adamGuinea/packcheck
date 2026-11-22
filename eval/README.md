@@ -22,6 +22,7 @@ The seeded defects in the synthetic pack (`data/synthetic/`), and the expected r
 | `area` | The kind of requirement affected, to map onto a principal's requirements once they are extracted (#16, #17). |
 | `expected_status` | Met, Partial, Missing or Expired, as of the check date. |
 | `evidence` | Text on the page that proves it, where there is some. |
+| `ocr` | `yes` when the file is an image-only scan (#8), so the evidence is only readable through OCR. |
 | `note` | What is wrong, in one line. |
 | `planted_by` | The issue that plants it. D08 is planted by #8 (scanning). |
 
@@ -62,9 +63,11 @@ The build reads the **built** pack in `data/synthetic/` roughly the way a parser
 | cross_doc | 11 | Answers that need two or more documents, including contradictions |
 | unanswerable | 10 | Expected answer: "Not found in this pack." |
 
-Each row has `id`, `category`, `question`, `answer`, `answerable`, `sources` (file, document number, page for PDFs, location, evidence), `defects` (the seeded defects it touches; 24 questions touch all 19), and `gate1`.
+Each row has `id`, `category`, `question`, `answer`, `answerable`, `sources` (file, document number, page for PDFs, location, evidence, and `ocr`: true when the file is an image-only scan), `defects` (the seeded defects it touches; 24 questions touch all 19), and `gate1`.
 
 **Scoring.** `answer` holds the facts a correct answer must contain; an LLM judge compares against it. `evidence` supports retrieval recall@5: a retrieved chunk counts as correct if it contains the evidence text. Pages for Word and Excel sources are blank until ingestion (#10) settles them, as in `defects.csv`.
+
+**Scanned files.** Seven PDFs in the pack are image-only scans (#8). The validator checks their evidence against the same document rendered digitally, which is what a perfect OCR pass would read, and marks those sources `"ocr": true`. If a question about a scan fails, look at OCR quality before blaming retrieval or the prompt. The phone photos and exact copies are duplicates, so they are never the only source of an answer; citing a duplicate instead of the original should count as correct.
 
 **Gate 1** (#15) uses the 20 questions marked `"gate1": true`. The subset is fixed so the gate means the same thing on every run.
 

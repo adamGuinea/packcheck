@@ -1,0 +1,31 @@
+# Messiness for the synthetic pack (#8): what a real supplier's pack looks like.
+# Applied by build.py after the digital documents (and their defects) are built.
+# Effects live in mess.py; every one is seeded, so rebuilds are reproducible.
+#
+# scans    Replace a PDF with an image-only "print and scan" (no text layer:
+#          its text is only reachable through OCR). Same file name.
+#            rotate    degrees, small: a slightly crooked feed
+#            darkness  0 (clean) to about 0.3 (dark, grainy copy)
+#            dpi       scan resolution (default 150)
+# photos   Add a phone photo (JPEG) of one page of a document, as a duplicate.
+#            page, tilt (degrees in plane), file (the phone's name for it)
+# copies   Add a byte-identical duplicate under another name.
+
+scans:
+  # D08: the licence expiry date is only in the scanned image.
+  - {doc: cert-hrwl-esposito, rotate: -2.2, darkness: 0.25, dpi: 130}
+  - {doc: prestart-records, rotate: 1.1, darkness: 0.1}
+  - {doc: hse-policy, rotate: -0.6}
+  - {doc: toolbox-records, rotate: 0.9, darkness: 0.05}
+  - {doc: jha-overhaul, rotate: 1.8}
+  - {doc: jha-flushing, rotate: -1.4, darkness: 0.15}
+  - {doc: cert-confined-space, rotate: 0.5}
+
+photos:
+  - {doc: cert-first-aid, page: 1, tilt: 4, file: IMG_20251114_162212.jpg}
+  - {doc: cert-public-liability, page: 1, tilt: -3, file: IMG_20260120_091547.jpg}
+  - {doc: cert-crane-inspection, page: 1, tilt: 6, file: IMG_20250521_073010.jpg}
+
+copies:
+  - {doc: cert-workcover, file: "WorkCover COC (1).pdf"}
+  - {doc: swms-hose, file: "Hose SWMS - Copy.docx"}

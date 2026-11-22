@@ -113,7 +113,7 @@ def pdf_page(path: Path, evidence: str) -> int | None:
     return None
 
 
-def write_defects_csv(docs: dict[str, dict], spec: dict) -> None:
+def write_defects_csv(docs: dict[str, dict], spec: dict, scanned: set[str]) -> None:
     import csv
 
     DEFECTS_CSV.parent.mkdir(parents=True, exist_ok=True)
@@ -128,6 +128,7 @@ def write_defects_csv(docs: dict[str, dict], spec: dict) -> None:
         "area",
         "expected_status",
         "evidence",
+        "ocr",
         "note",
         "planted_by",
     ]
@@ -155,6 +156,7 @@ def write_defects_csv(docs: dict[str, dict], spec: dict) -> None:
                     "area": d["area"],
                     "expected_status": d["expected_status"],
                     "evidence": d.get("evidence", ""),
+                    "ocr": "yes" if doc["file"] in scanned else "",
                     "note": d["note"],
                     "planted_by": d.get("planted_by", 7),
                 }
@@ -656,6 +658,55 @@ def build_one(doc: dict, meta: dict, patches: list[tuple[str, dict]], out: Path)
         normalise_zip(out)
 
 
+def load_mess() -> dict:
+    spec = yaml.safe_load((HERE / "mess.yaml").read_text())
+    return {k: spec.get(k) or [] for k in ("scans", "photos", "copies")}
+
+
+def scanned_files(docs: list[dict], mess: dict) -> set[str]:
+    """Pack file names that are image-only scans (no text layer)."""
+    by_id = {d["id"]: d for d in docs}
+    return {by_id[s["doc"]]["file"] for s in mess["scans"]}
+
+
+def digital_pdf(doc_id: str, out: Path, clean: bool = False) -> Path:
+    """Build the digital (pre-scan) PDF of one document, defects applied unless clean.
+
+    Used to read the text of scanned documents, which have no text layer."""
+    meta, docs = load_register()
+    doc = next(d for d in docs if d["id"] == doc_id)
+    patches = [] if clean else patches_for(doc_id, load_defects()["defects"])
+    patched = apply_register(doc, patches)
+    if patched is None:
+        raise ValueError(f"{doc_id} is removed from the pack by a seeded defect")
+    build_one(patched, meta, patches, out)
+    return out
+
+
+def apply_mess(out_dir: Path, docs: dict[str, dict], built: set[str], mess: dict) -> list[str]:
+    """Photos and copies from the digital files first, then turn scans image-only."""
+    import mess as effects
+
+    rel = out_dir.relative_to(ROOT)
+    made = []
+    for p in mess["photos"]:
+        if p["doc"] in built:
+            effects.photo_page(out_dir / docs[p["doc"]]["file"], p.get("page", 1), out_dir / p["file"], p["tilt"])
+            made.append(p["file"])
+            print(f"  photo  {p['doc']:<24} -> {rel}/{p['file']}")
+    for c in mess["copies"]:
+        if c["doc"] in built:
+            effects.copy_file(out_dir / docs[c["doc"]]["file"], out_dir / c["file"])
+            made.append(c["file"])
+            print(f"  copy   {c['doc']:<24} -> {rel}/{c['file']}")
+    for s in mess["scans"]:
+        if s["doc"] in built:
+            path = out_dir / docs[s["doc"]]["file"]
+            effects.scan_pdf(path, path, rotate=s["rotate"], darkness=s.get("darkness", 0.0), dpi=s.get("dpi", 150))
+            print(f"  scan   {s['doc']:<24} -> {rel}/{path.name} (image only)")
+    return made
+
+
 def main(argv: list[str]) -> int:
     clean = "--clean" in argv
     wanted = {a for a in argv if not a.startswith("--")}
@@ -692,10 +743,22 @@ def main(argv: list[str]) -> int:
         tag = f"  [{', '.join(sorted({d for d, _ in patches}))}]" if patches else ""
         print(f"  built  {doc['id']:<24} -> {rel}/{doc['file']}{tag}")
 
+    # defects.csv takes its page numbers from the digital PDFs, so write it before scanning.
+    mess = load_mess()
     if not clean and not wanted:
-        write_defects_csv(final, spec)
+        write_defects_csv(final, spec, scanned_files(docs, mess))
         print(f"  wrote  {DEFECTS_CSV.relative_to(ROOT)} ({len(spec['defects'])} rows)")
-    print(f"{built} built, {removed} removed")
+    built_ids = {d for d in final if (out_dir / final[d]["file"]).exists()}
+    extra = apply_mess(out_dir, final, built_ids, mess)
+
+    if not wanted:
+        # Remove generated files that are no longer expected (renamed or dropped).
+        expected = {d["file"] for d in final.values()} | set(extra) | {"README.md"}
+        for f in sorted(out_dir.iterdir()):
+            if f.is_file() and f.name not in expected:
+                f.unlink()
+                print(f"  stale  {rel}/{f.name} deleted")
+    print(f"{built} built, {removed} removed, {len(mess['scans'])} scanned, {len(extra)} duplicates added")
     return 0
 
 

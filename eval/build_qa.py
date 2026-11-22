@@ -14,6 +14,9 @@ For every question:
 - unanswerable: every string in `absent` appears nowhere in the pack, so
   the expected answer really is "not found in this pack".
 
+Scanned PDFs (#8) have no text layer, so they are checked against the
+same document rendered digitally, and their sources are marked "ocr": true.
+
 It also checks the fixed Gate 1 subset (20 ids, 3 unanswerable) and marks
 those rows with "gate1": true.
 """
@@ -31,6 +34,7 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools" / "synthpack"))  # build.py, to read scanned documents
 PACK = ROOT / "data" / "synthetic"
 SRC = ROOT / "eval" / "qa.yaml"
 OUT = ROOT / "eval" / "qa.jsonl"
@@ -48,36 +52,57 @@ def cell(v) -> str:
     return "" if v is None else str(v)
 
 
+def scanned_sources() -> dict[str, str]:
+    """Scanned pack file name -> register doc id. These PDFs have no text layer."""
+    import build
+
+    _, docs = build.load_register()
+    by_id = {d["id"]: d for d in docs}
+    return {by_id[s["doc"]]["file"]: s["doc"] for s in build.load_mess()["scans"]}
+
+
 def read_pack() -> dict[str, list[str]]:
-    """File name -> list of 'pages' of text. PDFs have real pages; other files have one."""
+    """File name -> list of 'pages' of text. PDFs have real pages; other files have one.
+
+    Scanned PDFs have no text layer, so their text comes from the same document
+    rendered digitally (defects included): what a perfect OCR pass would read."""
+    import tempfile
+
+    import build
     import docx
     import openpyxl
     from pypdf import PdfReader
 
+    scanned = scanned_sources()
     pack: dict[str, list[str]] = {}
-    for f in sorted(PACK.iterdir()):
-        if f.suffix == ".pdf":
-            pack[f.name] = [p.extract_text() or "" for p in PdfReader(str(f)).pages]
-        elif f.suffix == ".docx":
-            d = docx.Document(str(f))
-            parts = [p.text for p in d.paragraphs]
-            for t in d.tables:
-                for r in t.rows:
-                    parts.append(" | ".join(c.text for c in r.cells))
-            pack[f.name] = ["\n".join(parts)]
-        elif f.suffix == ".xlsx":
-            wb = openpyxl.load_workbook(str(f))
-            rows = []
-            for ws in wb:
-                for r in ws.iter_rows(values_only=True):
-                    rows.append(" | ".join(cell(v) for v in r if v is not None))
-            pack[f.name] = ["\n".join(rows)]
+    with tempfile.TemporaryDirectory() as tmp:
+        for f in sorted(PACK.iterdir()):
+            if f.suffix == ".pdf" and f.name in scanned:
+                digital = build.digital_pdf(scanned[f.name], Path(tmp) / "digital.pdf")
+                pack[f.name] = [p.extract_text() or "" for p in PdfReader(str(digital)).pages]
+            elif f.suffix == ".pdf":
+                pack[f.name] = [p.extract_text() or "" for p in PdfReader(str(f)).pages]
+            elif f.suffix == ".docx":
+                d = docx.Document(str(f))
+                parts = [p.text for p in d.paragraphs]
+                for t in d.tables:
+                    for r in t.rows:
+                        parts.append(" | ".join(c.text for c in r.cells))
+                pack[f.name] = ["\n".join(parts)]
+            elif f.suffix == ".xlsx":
+                wb = openpyxl.load_workbook(str(f))
+                rows = []
+                for ws in wb:
+                    for r in ws.iter_rows(values_only=True):
+                        rows.append(" | ".join(cell(v) for v in r if v is not None))
+                pack[f.name] = ["\n".join(rows)]
     return pack
 
 
 def main() -> int:
     spec = yaml.safe_load(SRC.read_text())
     pack = read_pack()
+    scanned = scanned_sources()
     pack_flat = {name: [flat(p) for p in pages] for name, pages in pack.items()}
     everything = "".join("".join(p) for p in pack_flat.values())
     reg = yaml.safe_load((ROOT / "tools" / "synthpack" / "register.yaml").read_text())
@@ -122,6 +147,7 @@ def main() -> int:
                         "page": page,
                         "location": s.get("location", ""),
                         "evidence": evidence,
+                        "ocr": name in scanned,
                     }
                 )
         else:

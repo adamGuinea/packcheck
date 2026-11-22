@@ -88,6 +88,7 @@ def main() -> int:
                     problems.append(f"{did}: {m[1]} signed on {m[2]}, after the check date")
 
     problems += check_defects(reg)
+    problems += check_mess(reg)
 
     for p in problems:
         print(p)
@@ -149,6 +150,37 @@ def check_defects(reg: dict) -> list[str]:
             flat = re.sub(r"\s+", " ", seeded_text[d["doc"]])
             if re.sub(r"\s+", " ", ev) not in flat:
                 problems.append(f"{d['id']}: evidence {ev!r} not in seeded {d['doc']}")
+    return problems
+
+
+def check_mess(reg: dict) -> list[str]:
+    """mess.yaml (#8): scans, photos and copies point at real, present documents."""
+    spec = yaml.safe_load((HERE / "mess.yaml").read_text())
+    defects = yaml.safe_load((HERE / "defects.yaml").read_text())["defects"]
+    removed = {p.get("doc", d["doc"]) for d in defects for p in d.get("patches", []) if p.get("remove")}
+    docs = {d["id"]: d for d in reg["documents"]}
+    files = {d["file"] for d in reg["documents"]}
+    problems: list[str] = []
+    seen: set[str] = set()
+
+    for kind in ("scans", "photos", "copies"):
+        for item in spec.get(kind) or []:
+            doc = docs.get(item.get("doc"))
+            if doc is None:
+                problems.append(f"mess {kind}: unknown doc {item.get('doc')!r}")
+                continue
+            if doc["id"] in removed:
+                problems.append(f"mess {kind}: {doc['id']} is removed from the pack by a seeded defect")
+            if kind == "scans" and doc["format"] != "pdf":
+                problems.append(f"mess scans: {doc['id']} is {doc['format']}; only PDFs are scanned")
+            if kind == "photos" and not item["file"].lower().endswith(".jpg"):
+                problems.append(f"mess photos: {item['file']} should be a .jpg")
+            if kind == "copies" and Path(item["file"]).suffix != Path(doc["file"]).suffix:
+                problems.append(f"mess copies: {item['file']} should keep the {doc['format']} extension")
+            if kind != "scans":
+                if item["file"] in files or item["file"] in seen:
+                    problems.append(f"mess {kind}: file name {item['file']!r} is already used")
+                seen.add(item["file"])
     return problems
 
 
