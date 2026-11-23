@@ -78,6 +78,7 @@ uv run python eval/build_qa.py             # validate the Q&A set, rebuild eval/
 uv run python tools/fetch_public.py        # download the public source documents into data/public/
 uv run python -m ingestion.upload          # copy the pack to blob storage (needs az login and .env)
 uv run python -m ingestion.parse           # parse with Document Intelligence; cached, so unchanged files aren't re-billed
+uv run python -m ingestion.chunk           # split the parsed pack into chunks: data/cache/chunks.jsonl
 ```
 
 ### .NET: API
