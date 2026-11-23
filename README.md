@@ -49,9 +49,22 @@ Being built in three two-week phases, tracked in [Issues](../../issues) and [Mil
 | Python | 3.14 (`.python-version`) | uv installs it for you |
 | Azure CLI | any recent, from ingestion (#10) onwards | `brew install azure-cli` |
 
+### Azure resources
+
+Bicep in `infra/` creates storage, Document Intelligence, AI Search (free tier) and an Azure AI Services (Foundry) resource with the model deployments, in `rg-packcheck-demo`. Everything uses Entra ID; keys are disabled.
+
+```bash
+az login
+export PACKCHECK_DEVELOPER_OBJECT_ID=$(az ad signed-in-user show --query id -o tsv)   # your data-plane roles
+az deployment group what-if -g rg-packcheck-demo --parameters infra/demo.bicepparam   # preview
+az deployment group create  -g rg-packcheck-demo --parameters infra/demo.bicepparam -n packcheck-core
+```
+
+Add `PACKCHECK_DEPLOY_MODELS=false` to deploy without the model deployments. Azure currently blocks OpenAI model deployments on this subscription (error 715-123420), so the demo environment runs that way for now.
+
 ### Settings
 
-Copy `.env.example` to `.env` and fill in the endpoints once the Azure resources exist (#3). Nothing secret goes in it: services sign in with your `az login` session locally, and with managed identities in Azure.
+Copy `.env.example` to `.env` and fill in the endpoints from the deployment outputs. Nothing secret goes in it: services sign in with your `az login` session locally, and with managed identities in Azure.
 
 ### Python: tools, evaluation, ingestion
 
