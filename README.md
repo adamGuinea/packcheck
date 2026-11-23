@@ -76,6 +76,8 @@ uv run python tools/synthpack/check.py     # check the synthetic pack sources
 uv run python tools/synthpack/build.py     # rebuild data/synthetic/ and eval/defects.csv
 uv run python eval/build_qa.py             # validate the Q&A set, rebuild eval/qa.jsonl
 uv run python tools/fetch_public.py        # download the public source documents into data/public/
+uv run python -m ingestion.upload          # copy the pack to blob storage (needs az login and .env)
+uv run python -m ingestion.parse           # parse with Document Intelligence; cached, so unchanged files aren't re-billed
 ```
 
 ### .NET: API

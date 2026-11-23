@@ -17,7 +17,7 @@ The seeded defects in the synthetic pack (`data/synthetic/`), and the expected r
 | `id` | D01, D02, ... |
 | `kind` | `defect`: a gap the gap matrix must flag. `expiring`: current, but must appear in the expiry register. `extraction`: current, but the evidence is hard to read (tests OCR). `decoy`: looks like a gap but isn't; flagging it is a false positive. |
 | `document_number`, `title`, `file` | The document in the pack. A `Missing` defect names the document that should be there. |
-| `page` | Page of the evidence, for PDFs. Blank for Word and Excel files, whose page numbers depend on how they are rendered, and for defects that are an absence. Fill these in once ingestion (#10) settles page numbers. |
+| `page` | Page of the evidence, for PDFs. Blank for Word and Excel files (Document Intelligence returns a Word file as one page and an Excel workbook as one page per sheet, so location is what matters there) and for defects that are an absence. |
 | `location` | Where in the document, in words: section, sheet and row. |
 | `area` | The kind of requirement affected, to map onto a principal's requirements once they are extracted (#16, #17). |
 | `expected_status` | Met, Partial, Missing or Expired, as of the check date. |
@@ -65,7 +65,7 @@ The build reads the **built** pack in `data/synthetic/` roughly the way a parser
 
 Each row has `id`, `category`, `question`, `answer`, `answerable`, `sources` (file, document number, page for PDFs, location, evidence, and `ocr`: true when the file is an image-only scan), `defects` (the seeded defects it touches; 24 questions touch all 19), and `gate1`.
 
-**Scoring.** `answer` holds the facts a correct answer must contain; an LLM judge compares against it. `evidence` supports retrieval recall@5: a retrieved chunk counts as correct if it contains the evidence text. Pages for Word and Excel sources are blank until ingestion (#10) settles them, as in `defects.csv`.
+**Scoring.** `answer` holds the facts a correct answer must contain; an LLM judge compares against it. `evidence` supports retrieval recall@5: a retrieved chunk counts as correct if it contains the evidence text. Pages for Word and Excel sources stay blank: Document Intelligence (#10) returns a Word file as a single page and an Excel workbook as one page per sheet, so citations into Word files point to a section heading instead.
 
 **Scanned files.** Seven PDFs in the pack are image-only scans (#8). The validator checks their evidence against the same document rendered digitally, which is what a perfect OCR pass would read, and marks those sources `"ocr": true`. If a question about a scan fails, look at OCR quality before blaming retrieval or the prompt. The phone photos and exact copies are duplicates, so they are never the only source of an answer; citing a duplicate instead of the original should count as correct.
 
