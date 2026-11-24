@@ -14,6 +14,12 @@ Being built in three two-week phases, tracked in [Issues](../../issues) and [Mil
 2. **Gap checking:** requirement extraction, gap matrix, expiry register, web app
 3. **Prove and ship:** evaluation harness, model comparison, deployment, demo video
 
+## Documentation
+
+- [How it works](docs/how-it-works.md): the pipeline in plain English, and a glossary
+- [Status and handover](docs/STATUS.md): what's done, what's blocked, what's next
+- Each area has a README (what it does, how to run it) and a DECISIONS file (why it's built that way): [ingestion](ingestion/README.md), [evaluation](eval/README.md), [infrastructure](infra/README.md), [synthetic pack](tools/synthpack/README.md), [API](src/api/README.md)
+
 ## Planned architecture
 
 - **Ingestion (Python):** Azure AI Document Intelligence → chunks with document, page and date metadata → Azure AI Search (hybrid keyword + vector)
@@ -79,6 +85,9 @@ uv run python tools/fetch_public.py        # download the public source document
 uv run python -m ingestion.upload          # copy the pack to blob storage (needs az login and .env)
 uv run python -m ingestion.parse           # parse with Document Intelligence; cached, so unchanged files aren't re-billed
 uv run python -m ingestion.chunk           # split the parsed pack into chunks: data/cache/chunks.jsonl
+uv run python -m ingestion.index           # create the AI Search index and load the chunks (keyword search for now)
+uv run python -m ingestion.search "Who holds a dogging licence?"   # eyeball the top 5 chunks for a question
+uv run python eval/retrieval.py            # retrieval recall@5 and hit@5 on the test set
 ```
 
 ### .NET: API

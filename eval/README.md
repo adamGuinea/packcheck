@@ -71,6 +71,24 @@ Each row has `id`, `category`, `question`, `answer`, `answerable`, `sources` (fi
 
 **Gate 1** (#15) uses the 20 questions marked `"gate1": true`. The subset is fixed so the gate means the same thing on every run.
 
+## retrieval.py
+
+Scores search on its own, before any model is involved (#12). Each answerable question goes through `ingestion.search`, and the top k chunks are checked against its evidence strings.
+
+```bash
+uv run python eval/retrieval.py                  # all 69 answerable questions, k=5
+uv run python eval/retrieval.py --gate1 --misses # the Gate 1 subset, listing what was missed
+uv run python eval/retrieval.py --current        # current revisions only
+uv run python eval/retrieval.py --k 10
+```
+
+- An evidence string counts as **found** when a retrieved chunk *from the right file* contains it. Whitespace, case and dash style are ignored.
+- The **right file** is the source file, a byte-identical copy of it (the chunk's `copies`), or a phone photo of it (`tools/synthpack/mess.yaml`).
+- **recall@k**: the share of a question's evidence strings found, averaged over questions. **hit@k**: the share of questions with at least one found.
+- Unanswerable questions have no evidence, so they're skipped. Declining them correctly is checked by answer scoring (#36).
+
+It needs the Search index to be loaded (`ingestion.index`). Latest scores are in [docs/STATUS.md](../docs/STATUS.md). Why it scores this way: [DECISIONS.md](DECISIONS.md).
+
 ## Still to come
 
 - `requirements/`: hand-checked requirements from the two principal documents (#17)
