@@ -21,6 +21,8 @@ How documents are split:
 Every chunk keeps the file name, document number, title, type and revision
 (read from the document itself, not from the pack's register), its page and
 section, every date found in its text, and whether its text came through OCR.
+A chunk is `superseded` when another document in the pack has the same number
+and a later revision.
 Byte-identical copies are chunked once, and the other file names are kept in
 `copies`.
 
@@ -521,6 +523,7 @@ def chunk_document(path: Path, result: dict | None = None, digest: str | None = 
                 "id": f"{digest[:16]}-{i:03d}",
                 **meta,
                 "copies": [],
+                "superseded": False,
                 "page": p.page,
                 "sheet": sheet,
                 "section": " > ".join(p.path) or None,
@@ -544,6 +547,23 @@ def embedding_text(chunk: dict) -> str:
 
 
 # --- The pack --------------------------------------------------------------
+
+
+def revision_key(rev: str) -> tuple[int, int, str]:
+    """Order revisions: 1 < 2 < 10, and A < B < Z < AA."""
+    return (0, int(rev), "") if rev.isdigit() else (1, len(rev), rev)
+
+
+def mark_superseded(chunks: list[dict]) -> None:
+    """Flag chunks of an older revision of a document that is in the pack at a later revision."""
+    latest: dict[str, str] = {}
+    for c in chunks:
+        n, rev = c["document_number"], c["revision"]
+        if n and rev and (n not in latest or revision_key(rev) > revision_key(latest[n])):
+            latest[n] = rev
+    for c in chunks:
+        n, rev = c["document_number"], c["revision"]
+        c["superseded"] = bool(n and rev and revision_key(rev) < revision_key(latest[n]))
 
 
 def load_result(entry: dict) -> dict:
@@ -576,6 +596,7 @@ def chunk_pack(pack_dir: Path = PACK_DIR) -> list[dict]:
         chunks += doc
     if missing:
         raise SystemExit(f"Not parsed yet: {', '.join(missing)}. Run: uv run python -m ingestion.parse")
+    mark_superseded(chunks)
     return sorted(chunks, key=lambda c: (c["file"], c["chunk"]))
 
 
@@ -609,7 +630,7 @@ def main() -> int:
         for c in chunks:
             f.write(json.dumps(c, ensure_ascii=False) + "\n")
 
-    print(f"{'file':<42} {'chunks':>6} {'max':>5}  {'number':<20} {'rev':<4} {'type':<21} ocr")
+    print(f"{'file':<42} {'chunks':>6} {'max':>5}  {'number':<20} {'rev':<4} {'type':<21} ocr status")
     files = sorted({c["file"] for c in chunks})
     for name in files:
         doc = [c for c in chunks if c["file"] == name]
@@ -617,7 +638,7 @@ def main() -> int:
         print(
             f"{name[:42]:<42} {len(doc):>6} {max(len(c['text']) for c in doc):>5}  "
             f"{(d['document_number'] or '-')[:20]:<20} {d['revision'] or '-':<4} {d['doc_type']:<21} "
-            f"{'yes' if d['ocr'] else ''}"
+            f"{'yes' if d['ocr'] else '':<3} {'superseded' if d['superseded'] else ''}"
         )
     found, missing = evidence_coverage(chunks)
     sizes = sorted(len(c["text"]) for c in chunks)

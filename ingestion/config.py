@@ -20,6 +20,17 @@ class SettingsError(RuntimeError):
     pass
 
 
+def require(*keys: str) -> dict[str, str]:
+    """Values for these settings from the environment or .env; SettingsError names any that are missing."""
+    from dotenv import load_dotenv
+
+    load_dotenv(ROOT / ".env", override=False)
+    missing = [k for k in keys if not os.environ.get(k, "").strip() or "<" in os.environ[k]]
+    if missing:
+        raise SettingsError(f"Set {', '.join(missing)} in .env (see .env.example and the Bicep outputs)")
+    return {k: os.environ[k] for k in keys}
+
+
 @dataclass(frozen=True)
 class Settings:
     storage_account_url: str
@@ -29,22 +40,24 @@ class Settings:
 
     @classmethod
     def load(cls) -> Settings:
-        from dotenv import load_dotenv
-
-        load_dotenv(ROOT / ".env", override=False)
-        missing = [
-            k
-            for k in ("AZURE_STORAGE_ACCOUNT_URL", "AZURE_STORAGE_CONTAINER", "AZURE_DOCUMENT_INTELLIGENCE_ENDPOINT")
-            if not os.environ.get(k, "").strip() or "<" in os.environ[k]
-        ]
-        if missing:
-            raise SettingsError(f"Set {', '.join(missing)} in .env (see .env.example and the Bicep outputs)")
+        v = require("AZURE_STORAGE_ACCOUNT_URL", "AZURE_STORAGE_CONTAINER", "AZURE_DOCUMENT_INTELLIGENCE_ENDPOINT")
         return cls(
-            storage_account_url=os.environ["AZURE_STORAGE_ACCOUNT_URL"],
-            storage_container=os.environ["AZURE_STORAGE_CONTAINER"],
-            document_intelligence_endpoint=os.environ["AZURE_DOCUMENT_INTELLIGENCE_ENDPOINT"],
+            storage_account_url=v["AZURE_STORAGE_ACCOUNT_URL"],
+            storage_container=v["AZURE_STORAGE_CONTAINER"],
+            document_intelligence_endpoint=v["AZURE_DOCUMENT_INTELLIGENCE_ENDPOINT"],
             document_intelligence_model=os.environ.get("AZURE_DOCUMENT_INTELLIGENCE_MODEL") or "prebuilt-layout",
         )
+
+
+@dataclass(frozen=True)
+class SearchSettings:
+    endpoint: str
+    index: str
+
+    @classmethod
+    def load(cls) -> SearchSettings:
+        v = require("AZURE_SEARCH_ENDPOINT", "AZURE_SEARCH_INDEX")
+        return cls(endpoint=v["AZURE_SEARCH_ENDPOINT"], index=v["AZURE_SEARCH_INDEX"])
 
 
 def credential():
