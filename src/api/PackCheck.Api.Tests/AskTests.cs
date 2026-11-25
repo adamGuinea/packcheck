@@ -196,6 +196,8 @@ public class AskEndpointTests(WebApplicationFactory<Program> factory) : IClassFi
 {
     private HttpClient Client(string reply) => factory.WithWebHostBuilder(b => b.ConfigureTestServices(services =>
     {
+        // Set everything the endpoint uses, so the test doesn't depend on a local .env (CI has none).
+        services.AddSingleton(new AskOptions(8, Pack.CheckDate));
         services.AddSingleton<IPackSearch>(new FakeSearch(Pack.WorkCover));
         services.AddSingleton<IChatClient>(new FakeChat(reply));
     })).CreateClient();
