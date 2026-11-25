@@ -2,7 +2,7 @@
 
 Where PackCheck is up to, what's blocked, and what comes next. **Read this first when picking the project up.** Update it whenever an issue closes or something gets blocked or unblocked.
 
-Last updated: 2026-11-25, #14 POST /ask done.
+Last updated: 2026-11-26, #36 eval runner done.
 
 ## Where we are
 
@@ -17,8 +17,8 @@ Phase 1 (corpus and ingestion) of three. Issues and milestones are on GitHub; ea
 | #39 | Azure blocks OpenAI model deployments (error 715-123420) | Still blocked, but **worked around with other providers' models** (below) |
 | #13 | Swappable model client (Python `llm/`, .NET `Models/`) | Done |
 | #14 | POST /ask with citations | Done |
-| **#36** | **Minimal eval runner (answers)** | **Next** |
-| #15 | Gate 1: 20 questions, right page | Needs #14 and #36 |
+| #36 | Eval runner for answers (`eval/run_qa.py`) | Done |
+| **#15** | **Gate 1: 20 questions, right page** | **Next.** First run: 11/20 pass |
 | #16–#25, #37, #38 | Phase 2: requirements, gap checker, expiries, React app | Not started |
 | #26–#34 | Phase 3: full eval harness, model comparison, deploy, demo | Not started |
 
@@ -51,10 +51,23 @@ Vector search fixed most of the wording misses ("forklift" against "LF", "mobile
 
 ## What's next
 
-1. **#36 eval runner.** One command runs a chosen subset of `eval/qa.jsonl` against POST /ask (the API running locally). It scores answer correctness with an LLM judge (`llm`, checking the expected facts), the cited file and page, and the exact "Not found in this pack." It writes results to `eval/results/` with date, git commit and model config. /ask already returns what was retrieved and the token usage (ASK-7).
-2. **#15 Gate 1** with that runner.
+1. **#15 Gate 1.** Get all 20 Gate 1 questions passing on `uv run python eval/run_qa.py --gate1`, on a clean commit, and note what failed and why before Phase 2.
 
-**/ask so far** (informal, 19 Gate 1 questions, Grok 4.7): all 16 answerable questions right or nearly right, all 3 unanswerable declined, every quote verified. About USD 0.18 a run; median 10 s per answer. Still a little incomplete: Q040 doesn't say Craig is still assigned to isolation work (needs a second document), and Q002 leaves out the products liability figure. Details in src/api/README.md.
+**Where Gate 1 stands** (first scored run, 2026-11-26, Grok 4.7 answering and judging, not saved):
+
+| | Result |
+| --- | --- |
+| Passed | 11 / 20 |
+| Answerable (17) | 8 correct, 9 partial, 0 incorrect; right citation 17 / 17 |
+| Unanswerable (3) | 3 declined |
+| Unverified quotes | 0 |
+| Cost / speed | About USD 0.25 a run including the judge; median 10.5 s per answer |
+
+Nothing is wrong. Every fail is a partial: a correct answer missing a fact the expected answer lists. They fall into three groups:
+
+- **The fact was in the passage, and the model left it out:** Q002 (products liability limit), Q014 ("and in IVH vehicles"), Q020 (report to the supervisor before the end of the shift), Q023 ("during the job"), Q026 (under a rescue plan), Q062 (40 L, EX-04, lock removed). The likely fix is the /ask prompt: include conditions, scope and exceptions, not just the headline fact.
+- **It needs a second document, or noticing something missing:** Q040 (Craig is still assigned to isolation work), Q048 (no renewal in the pack). The harder kind; it's what the gap checker will need too.
+- **The expected answer may be over-specified:** Q035 ("the Mount Varro A crew"). Review it rather than loosen the judge (EV-12).
 
 Also open, any time: **#38** (human review of the pack, no Azure needed), and the user's **Billing support request for #39** (still worth sending, so the planned GPT models can be compared in #27).
 
@@ -70,7 +83,7 @@ Also open, any time: **#38** (human review of the pack, no Azure needed), and th
 | How the whole thing works, plus a glossary | [how-it-works.md](how-it-works.md) |
 | Ingestion: parse, chunk, embed, index, search | [ingestion/README.md](../ingestion/README.md), [DECISIONS.md](../ingestion/DECISIONS.md) |
 | Model client (Python and .NET) | [llm/README.md](../llm/README.md), [DECISIONS.md](../llm/DECISIONS.md) |
-| Test data and scoring | [eval/README.md](../eval/README.md), [DECISIONS.md](../eval/DECISIONS.md) |
+| Test data, retrieval and answer scoring | [eval/README.md](../eval/README.md), [DECISIONS.md](../eval/DECISIONS.md) |
 | Azure resources and models | [infra/README.md](../infra/README.md), [DECISIONS.md](../infra/DECISIONS.md) |
 | The synthetic pack | [tools/synthpack/README.md](../tools/synthpack/README.md), [DECISIONS.md](../tools/synthpack/DECISIONS.md) |
 | The fictional supplier's people and numbers | [supplier-profile.md](supplier-profile.md) |

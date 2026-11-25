@@ -93,7 +93,34 @@ The questions are embedded in one batch per run (a fraction of a cent). `--misse
 
 It needs the Search index to be loaded (`ingestion.index`) and the embedding settings in `.env`. Latest scores are in [docs/STATUS.md](../docs/STATUS.md). Why it scores this way: [DECISIONS.md](DECISIONS.md).
 
+## run_qa.py
+
+Scores POST /ask end to end (#36): the answer, the citation, and "not found". Start the API first; it reads the same `.env`.
+
+```bash
+dotnet run --project src/api/PackCheck.Api      # in another terminal
+uv run python eval/run_qa.py --gate1            # the fixed Gate 1 subset (20 questions); writes eval/results/
+uv run python eval/run_qa.py --ids Q002,Q048    # chosen questions
+uv run python eval/run_qa.py --category date    # one category
+uv run python eval/run_qa.py --all              # all 79
+uv run python eval/run_qa.py --gate1 --no-save  # score without writing a results file
+uv run python eval/run_qa.py --gate1 --no-judge # skip the judge: citations and "not found" only
+```
+
+How each question is scored:
+
+| Check | Rule |
+| --- | --- |
+| **Answer** | An LLM judge compares the answer with `answer` in qa.jsonl, the facts a correct answer must contain. It returns correct, partial (a key fact missing, nothing wrong) or incorrect (something wrong or contradicting), and lists what's missing or wrong. |
+| **Citation** | At least one citation points at a source file and, for a PDF source, the right page. A byte-identical copy or a phone photo of the page counts. Word and Excel sources are matched by file (they're cited by section or sheet). |
+| **Not found** | An unanswerable question must come back exactly "Not found in this pack." An answerable one that does is "wrongly declined". |
+| **Pass** | Answerable: correct *and* a right citation. Unanswerable: declined. Partial is not a pass. |
+
+It also reports unverified quotes (a citation's quote not found in its passage) and whether a source file was among the retrieved passages, to tell retrieval misses from answer mistakes. Tokens and latency are reported for /ask and the judge separately. The exit code is 0 only when every question passes, so a gate can check it.
+
+Each saved run is one file in `results/`, `<date>-<commit>-<subset>.json` (with `-dirty` when there were uncommitted changes). It holds the run (time, subset, question ids, git commit, check date, the chat, embedding and judge deployments), the summary, and every question's /ask response, judge verdict and score. Files are never overwritten. Why it's scored this way: [DECISIONS.md](DECISIONS.md) (EV-11 to EV-14).
+
 ## Still to come
 
 - `requirements/`: hand-checked requirements from the two principal documents (#17)
-- `results/`: scored runs, one per commit and model configuration (#26, #36)
+- The full harness (#26): every question, trends over time, model comparison (#27)

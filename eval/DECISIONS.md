@@ -67,3 +67,33 @@ Why the test data and scoring work the way they do. Add a new entry rather than 
 **Decision.** A change to search or chunking counts as an improvement only if it moves recall@5 by more than about 0.03 (two questions out of 69), or holds up on a rerun.
 
 **Why.** The same hybrid search gave recall@5 0.88 on one run and 0.90 on the next two, with nothing changed. Approximate vector search and tied scores can reorder results between runs. One question is worth about 0.015, so a one- or two-question swing means nothing on its own.
+
+## EV-11 A question passes only when correct with a right citation (#36)
+
+**Decision.** Answerable: the judge says correct *and* at least one citation points at a source file (and page, for a PDF). Unanswerable: exactly "Not found in this pack." Partial counts as a fail.
+
+**Why.** That's Gate 1's bar: "every answer correct with the right page, all 3 unanswerable declined" (#15). In a compliance tool a half-answer is a risk. "Is the insurance current?" answered "No" without "and there's no renewal in the pack" sends the reader to the wrong next step. Partials are still counted and listed separately, so progress is visible.
+
+**One right citation, not all.** Several questions have two sources holding the same evidence, such as the training matrix and the certificates. Requiring every source would fail answers that are fully supported. The share of sources cited is recorded too.
+
+## EV-12 The judge grades facts strictly, and for now it's the same model (#36)
+
+**Decision.** The judge (the `llm` chat model, Grok 4.7 today) gets the question, the expected answer and the answer. It doesn't see the passages, and replies in a strict schema: verdict, missing facts, wrong statements, reason.
+
+**Why.** Grading against the expected facts only keeps the judge from being swayed by plausible but unsupported detail. The strict schema makes verdicts countable.
+
+**Known weaknesses.**
+- **Self-grading.** Grok judges its own answers, and a model can be lenient with itself. A different judge model is planned once another chat deployment exists (#27). Until then, spot-check partials and fails by hand.
+- **Strictness depends on the expected answers.** The judge treats every fact in `answer` as required, including context in brackets. The first run showed that's mostly right ("also applies in IVH vehicles", "no renewal in the pack"), but a few may be over-specified ("the Mount Varro A crew"). Review those before Gate 1 rather than loosening the judge.
+
+## EV-13 Every saved run records exactly what produced it (#36)
+
+**Decision.** Results files are named by date, commit and subset. Each one records the git commit (and whether there were uncommitted changes), the check date, and the chat, embedding and judge deployments as configured, plus the model /ask reported. Files are committed and never overwritten.
+
+**Why.** "Every change is scored" only works if every score can be traced to the code and models behind it. A run on uncommitted code is marked `-dirty`. Official runs (gates, model comparisons) should be made on a clean commit.
+
+## EV-14 The runner calls the real API, not the code behind it (#36)
+
+**Decision.** `run_qa.py` sends HTTP requests to a running /ask rather than importing the .NET logic or re-creating it in Python.
+
+**Why.** It scores what a user would get: the same search, prompt, schema and citation checks. Nothing can drift between "what we evaluate" and "what we ship". Questions run 4 at a time, so a 20-question run takes about a minute.

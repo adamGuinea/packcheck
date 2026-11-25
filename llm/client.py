@@ -27,6 +27,7 @@ from __future__ import annotations
 import datetime as dt
 import json
 import logging
+import threading
 import time
 from dataclasses import asdict, dataclass
 from pathlib import Path
@@ -37,6 +38,7 @@ LOG_PATH = ROOT / "data" / "cache" / "model-calls.jsonl"
 SCOPE = "https://cognitiveservices.azure.com/.default"
 EMBED_BATCH = 96  # Cohere's limit per request
 log = logging.getLogger("llm")
+_log_lock = threading.Lock()  # calls can run in parallel (eval/run_qa.py); keep log lines whole
 
 
 class ModelError(RuntimeError):
@@ -87,7 +89,7 @@ def record(usage: Usage, log_path: Path | None) -> None:
     )
     if log_path:
         log_path.parent.mkdir(parents=True, exist_ok=True)
-        with log_path.open("a") as f:
+        with _log_lock, log_path.open("a") as f:
             f.write(json.dumps(asdict(usage)) + "\n")
 
 

@@ -90,6 +90,7 @@ uv run python -m ingestion.index           # embed the chunks and load them into
 uv run python -m ingestion.search "Who holds a dogging licence?"   # eyeball the top 5 chunks (hybrid search)
 uv run python eval/retrieval.py --compare  # retrieval recall@5 and hit@5: keyword, vector and hybrid
 uv run python -m llm                       # check the configured chat and embedding models answer
+uv run python eval/run_qa.py --gate1       # score POST /ask on the Gate 1 questions (start the API first)
 ```
 
 ### .NET: API

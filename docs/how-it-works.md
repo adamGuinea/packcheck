@@ -42,7 +42,7 @@ flowchart LR
 | **Search** | Finds the top 5 chunks for a question: keyword, vector or hybrid. | `ingestion/search.py` | Done (#12) |
 | **Model client** | One interface for calling any chat or embedding model, so models can be swapped by config. Logs tokens and latency for every call. | `llm/` (Python), `src/api/PackCheck.Api/Models/` (.NET) | Done (#13) |
 | **Ask** | The API endpoint: search for 8 passages, prompt the model, return the answer with citations, each quote checked against its passage. | `src/api/PackCheck.Api/Ask/` | Done (#14) |
-| **Evaluate** | Scores every change against a fixed test set of 79 questions and 19 planted defects. | `eval/` | Retrieval scoring done; answer scoring is #36 |
+| **Evaluate** | Scores every change against a fixed test set of 79 questions and 19 planted defects. | `eval/` | Retrieval (#12) and answer scoring (#36) done |
 
 Phase 2 builds the gap checker on top of the same search: extract the principal's requirements (#16), then for each requirement retrieve the evidence and judge Met / Partial / Missing / Expired (#18).
 

@@ -60,9 +60,9 @@ How it works:
 
 **Errors:** an empty or overlong question (over 1,000 characters) gets 400. A model reply that isn't the JSON asked for gets 502.
 
-**First try on the 19 Gate 1 questions** (2026-11-25, Grok 4.7, informal; #36 does the scoring):
+**First try on the 20 Gate 1 questions** (2026-11-25, Grok 4.7, informal; #36 does the scoring):
 
-- All 16 answerable questions were answered correctly or nearly, and all 3 unanswerable ones were declined.
+- All 17 answerable questions were answered correctly or nearly, and all 3 unanswerable ones were declined.
 - No unverified quotes.
 - About USD 0.18 for the run. Median 10 s per answer, max 20 s, mostly Grok's thinking time.
 
