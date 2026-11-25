@@ -60,6 +60,26 @@ class SearchSettings:
         return cls(endpoint=v["AZURE_SEARCH_ENDPOINT"], index=v["AZURE_SEARCH_INDEX"])
 
 
+@dataclass(frozen=True)
+class EmbeddingSettings:
+    """The embedding deployment, reached through Azure's OpenAI-compatible v1 API (any provider's model)."""
+
+    endpoint: str
+    deployment: str
+    dimensions: int
+    input_type: bool  # Cohere models embed questions and documents differently; OpenAI models don't
+
+    @classmethod
+    def load(cls) -> EmbeddingSettings:
+        v = require("AZURE_OPENAI_ENDPOINT", "AZURE_OPENAI_EMBEDDING_DEPLOYMENT")
+        return cls(
+            endpoint=v["AZURE_OPENAI_ENDPOINT"],
+            deployment=v["AZURE_OPENAI_EMBEDDING_DEPLOYMENT"],
+            dimensions=int(os.environ.get("AZURE_OPENAI_EMBEDDING_DIMENSIONS") or 1536),
+            input_type=os.environ.get("AZURE_OPENAI_EMBEDDING_INPUT_TYPE", "").strip().lower() == "true",
+        )
+
+
 def credential():
     from azure.identity import DefaultAzureCredential
 

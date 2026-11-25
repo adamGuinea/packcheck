@@ -1,9 +1,9 @@
-"""Tests for the search index (#12), retrieval scoring and superseded revisions. No network."""
+"""Search index, embeddings and search modes (#12), retrieval scoring, superseded revisions. No network."""
 
 import pytest
 import retrieval
 
-from ingestion import chunk, config, index
+from ingestion import chunk, config, embed, index, search
 
 
 def test_index_schema_key_and_filters():
@@ -85,3 +85,91 @@ def test_search_settings_required(tmp_path, monkeypatch):
     monkeypatch.setenv("AZURE_SEARCH_INDEX", "packcheck-chunks")
     with pytest.raises(config.SettingsError, match="AZURE_SEARCH_ENDPOINT"):
         config.SearchSettings.load()
+
+
+def test_vector_field_only_with_dimensions():
+    assert "content_vector" not in {f.name for f in index.index_definition("x").fields}
+    definition = index.index_definition("x", dimensions=1536)
+    vector = {f.name: f for f in definition.fields}["content_vector"]
+    assert vector.vector_search_dimensions == 1536
+    assert vector.hidden, "vectors are not returned in results"
+    assert vector.vector_search_profile_name in {p.name for p in definition.vector_search.profiles}
+
+
+# --- Embeddings and search modes, with fake clients ---------------------------
+
+
+class FakeEmbeddings:
+    def __init__(self):
+        self.calls = []
+
+    def create(self, model, input, dimensions, extra_body):
+        from types import SimpleNamespace
+
+        self.calls.append({"model": model, "input": list(input), "dimensions": dimensions, "extra_body": extra_body})
+        data = [SimpleNamespace(index=i, embedding=[float(len(t)), 0.0]) for i, t in enumerate(input)]
+        return SimpleNamespace(data=list(reversed(data)))  # out of order on purpose
+
+
+class FakeOpenAI:
+    def __init__(self):
+        self.embeddings = FakeEmbeddings()
+
+
+def chunk_for(cid: str, text: str) -> dict:
+    return {"id": cid, "title": "T", "document_number": None, "revision": None, "section": None, "text": text}
+
+
+def test_embed_keeps_order_and_sends_input_type_only_when_set():
+    fake = FakeOpenAI()
+    plain = config.EmbeddingSettings("https://x", "embed", 2, input_type=False)
+    assert embed.embed(fake, plain, ["a", "bbb"], "query") == [[1.0, 0.0], [3.0, 0.0]]
+    assert fake.embeddings.calls[-1]["extra_body"] is None
+    typed = config.EmbeddingSettings("https://x", "embed", 2, input_type=True)
+    embed.embed(fake, typed, ["a"], "query")
+    assert fake.embeddings.calls[-1]["extra_body"] == {"input_type": "query"}
+
+
+def test_embed_chunks_uses_the_cache(tmp_path, monkeypatch):
+    monkeypatch.setattr(embed, "CACHE", tmp_path)
+    settings = config.EmbeddingSettings("https://x", "embed", 2, input_type=False)
+    fake = FakeOpenAI()
+    chunks = [chunk_for("a-000", "one"), chunk_for("b-000", "two"), chunk_for("c-000", "one")]
+    vectors, new = embed.embed_chunks(chunks, settings, fake)
+    assert new == 2, "identical texts are embedded once"
+    assert set(vectors) == {"a-000", "b-000", "c-000"} and vectors["a-000"] == vectors["c-000"]
+    vectors, new = embed.embed_chunks([*chunks, chunk_for("d-000", "three")], settings, fake)
+    assert new == 1 and len(fake.embeddings.calls) == 2, "only the new chunk is embedded"
+
+
+class FakeSearch:
+    def __init__(self):
+        self.kwargs = None
+
+    def search(self, **kwargs):
+        self.kwargs = kwargs
+        return []
+
+
+def test_search_modes():
+    fake = FakeSearch()
+    search.search(fake, "q", mode="keyword")
+    assert fake.kwargs["search_text"] == "q" and fake.kwargs["vector_queries"] is None
+    search.search(fake, "q", mode="vector", vector=[0.1, 0.2])
+    assert fake.kwargs["search_text"] is None and fake.kwargs["vector_queries"][0].k_nearest_neighbors == 5
+    search.search(fake, "q", mode="hybrid", vector=[0.1, 0.2], filter=search.CURRENT)
+    vq = fake.kwargs["vector_queries"][0]
+    assert fake.kwargs["search_text"] == "q" and vq.k_nearest_neighbors == search.HYBRID_K
+    assert vq.fields == "content_vector" and fake.kwargs["filter"] == search.CURRENT
+    with pytest.raises(ValueError):
+        search.search(fake, "q", mode="semantic")
+
+
+def test_embedding_settings_defaults(tmp_path, monkeypatch):
+    monkeypatch.setattr(config, "ROOT", tmp_path)
+    monkeypatch.setenv("AZURE_OPENAI_ENDPOINT", "https://x.openai.azure.com/")
+    monkeypatch.setenv("AZURE_OPENAI_EMBEDDING_DEPLOYMENT", "embed-v-4-0")
+    monkeypatch.delenv("AZURE_OPENAI_EMBEDDING_DIMENSIONS", raising=False)
+    monkeypatch.delenv("AZURE_OPENAI_EMBEDDING_INPUT_TYPE", raising=False)
+    s = config.EmbeddingSettings.load()
+    assert (s.deployment, s.dimensions, s.input_type) == ("embed-v-4-0", 1536, False)
