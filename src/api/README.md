@@ -1,6 +1,6 @@
 # API
 
-The .NET (ASP.NET Core minimal API) back end the web app will call. **Today it has a health check and the model client (#13).** Each endpoint arrives with its issue.
+The .NET (ASP.NET Core minimal API) back end the web app will call. **Today it has a health check, the model client (#13) and POST /ask (#14).** Each endpoint arrives with its issue.
 
 ```bash
 cd src/api
@@ -21,10 +21,50 @@ PACKCHECK_LIVE_MODELS=1 dotnet test --filter "FullyQualifiedName~LiveModelTests"
 | Endpoint | Issue | What it does |
 | --- | --- | --- |
 | `GET /health` | #35 | Liveness check. **Done.** |
-| `POST /ask` | #14 | Search the index, ask the model, return the answer with citations (file, page or section, quote), or "Not found in this pack." |
+| `POST /ask` | #14 | Search the index, ask the model, return the answer with citations (file, page or section, quote), or "Not found in this pack." **Done.** |
 | requirement extraction | #16 | Turn a principal's prequalification document into a list of requirements. |
 | gap check | #18 | Met / Partial / Missing / Expired for each requirement, with evidence. |
 | expiry register | #19 | Everything in the pack with an expiry date, as of the check date. |
+
+## POST /ask (#14)
+
+```bash
+curl -s localhost:5080/ask -H 'Content-Type: application/json' -d '{"question": "Is our public liability insurance current?"}'
+```
+
+An example response, trimmed:
+
+```json
+{
+  "question": "Is our public liability insurance current?",
+  "found": true,
+  "answer": "No. Policy SAMPLE-PL-2026-00417 covers 4:00 pm 18/01/2026 to 4:00 pm 18/01/2027, so it is expired at the check date of 1 February 2027.",
+  "citations": [
+    { "file": "COC Public Liability 26-27.pdf", "documentNumber": "SAMPLE-PL-2026-00417", "page": 1, "section": "…",
+      "quote": "4:00 pm 18/01/2026 to 4:00 pm 18/01/2027", "quoteVerified": true, "superseded": false, … }
+  ],
+  "retrieved": [ { "number": 1, "file": "COC Public Liability 26-27.pdf", "page": 1, "score": 0.03, … }, … ],
+  "usage": { "model": "grok-4.7", "inputTokens": 3024, "outputTokens": 716, "reasoningTokens": 574, "searchMs": 1578, "modelMs": 9544 },
+  "checkDate": "2027-02-01"
+}
+```
+
+How it works:
+
+1. **Search:** hybrid search on the index for the top 8 passages, the same query as `ingestion/search.py`. The question is embedded with the same model as the chunks.
+2. **Prompt:** the passages are numbered, each with a header line (file, document number and revision, page, sheet or section, and SUPERSEDED for an old revision). The instructions say: answer only from them, cite passage numbers with exact quotes, judge dates against the check date (`PACKCHECK_CHECK_DATE`), and say "Not found in this pack." when they don't answer it.
+3. **Answer:** the chat model replies in a strict JSON schema (`found`, `answer`, `citations: [{passage, quote}]`).
+4. **Check:** citations are mapped back to file, page and section, and each quote is checked word for word against its passage (`quoteVerified`). Bad passage numbers are dropped. If no passages come back, the model isn't called.
+
+**Citations:** `page` is set for PDFs and images. A Word file is cited by `section`, because Document Intelligence treats it as one page. Excel is cited by `sheet`.
+
+**Errors:** an empty or overlong question (over 1,000 characters) gets 400. A model reply that isn't the JSON asked for gets 502.
+
+**First try on the 19 Gate 1 questions** (2026-11-25, Grok 4.7, informal; #36 does the scoring):
+
+- All 16 answerable questions were answered correctly or nearly, and all 3 unanswerable ones were declined.
+- No unverified quotes.
+- About USD 0.18 for the run. Median 10 s per answer, max 20 s, mostly Grok's thinking time.
 
 ## Models (#13)
 
@@ -43,17 +83,11 @@ Both call Azure's OpenAI-compatible v1 endpoint with an Entra token, and are wra
 | `Directory.Build.props` | Settings shared by both projects: nullable on, warnings are errors, recommended analysers |
 | `PackCheck.Api/` | The app (`Program.cs`), `DotEnv.cs` (loads `.env` in Development) |
 | `PackCheck.Api/Models/` | Model settings, registration and usage logging (#13) |
+| `PackCheck.Api/Ask/` | POST /ask (#14): hybrid search (`PackSearch.cs`), the prompt and answer schema (`AskPrompt.cs`), citation mapping and quote checks (`AskService.cs`), the endpoint (`AskEndpoints.cs`) |
 | `PackCheck.Api.Tests/` | xUnit tests: the app in memory with `WebApplicationFactory`, model options and logging with fakes, and opt-in live model tests |
 
 The .NET SDK version is pinned in the repo's `global.json` (11.0.100, later feature bands allowed).
 
 ## Decisions
 
-- **API-1 .NET for the API, Python for ingestion and evaluation (project plan).** Python has the best tooling for document parsing and evaluation. ASP.NET Core is a strong, typed choice for the service real users hit, and it shows both stacks.
-- **API-2 Minimal API, no controllers.** A handful of endpoints doesn't need the ceremony. Revisit if it grows past a dozen.
-- **API-3 No HTTPS redirection in the app.** In Azure, TLS ends at the platform's ingress (#30), so the app itself only ever sees plain HTTP.
-- **API-4 Tests start the real app in memory.** `public partial class Program` lets `WebApplicationFactory` host it. Endpoint tests then go through real routing and middleware without a network.
-- **API-5 Same search, same settings as Python.** /ask will query the same AI Search index with the same fields and filters as `ingestion/search.py`. Retrieval scores measured in Python then hold for the API.
-- **API-6 Models are registered lazily.** Model clients are created the first time an endpoint asks for one. /health and the tests don't need Azure, and a missing setting gives a clear error at the point of use instead of stopping the app.
-- **API-7 `.env` in Development only.** Shared settings with Python locally (LLM-2). In Azure, settings come from the app's configuration, and no file is read.
-- Model choices (Microsoft.Extensions.AI, token counting, live tests): LLM-1 to LLM-7 in [llm/DECISIONS.md](../../llm/DECISIONS.md).
+Why the API is built this way: [DECISIONS.md](DECISIONS.md) (API-1 to API-7, and ASK-1 to ASK-8 for /ask). Model client choices are LLM-1 to LLM-7 in [llm/DECISIONS.md](../../llm/DECISIONS.md).

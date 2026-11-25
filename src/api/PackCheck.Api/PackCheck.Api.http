@@ -5,3 +5,15 @@ GET {{baseUrl}}/health
 
 ### OpenAPI document (Development only)
 GET {{baseUrl}}/openapi/v1.json
+
+### Ask a question about the pack (#14): needs az login and .env
+POST {{baseUrl}}/ask
+Content-Type: application/json
+
+{ "question": "Is our public liability insurance current?" }
+
+### A question the pack can't answer: "Not found in this pack."
+POST {{baseUrl}}/ask
+Content-Type: application/json
+
+{ "question": "Do we have an asbestos management plan?" }

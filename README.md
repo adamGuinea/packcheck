@@ -18,7 +18,7 @@ Being built in three two-week phases, tracked in [Issues](../../issues) and [Mil
 
 - [How it works](docs/how-it-works.md): the pipeline in plain English, and a glossary
 - [Status and handover](docs/STATUS.md): what's done, what's blocked, what's next
-- Each area has a README (what it does, how to run it) and a DECISIONS file (why it's built that way): [ingestion](ingestion/README.md), [model client](llm/README.md), [evaluation](eval/README.md), [infrastructure](infra/README.md), [synthetic pack](tools/synthpack/README.md), [API](src/api/README.md)
+- Each area has a README (what it does, how to run it) and a DECISIONS file (why it's built that way): [ingestion](ingestion/README.md), [model client](llm/README.md), [evaluation](eval/README.md), [infrastructure](infra/README.md), [synthetic pack](tools/synthpack/README.md), [API and /ask](src/api/README.md)
 
 ## Planned architecture
 

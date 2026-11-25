@@ -70,7 +70,7 @@ Why ingestion works the way it does. Each entry says what was decided, why, what
 
 **Why.** The old SMP was outranking Rev B on questions about the current plan. Filtering raises recall@5 from 0.74 to 0.77 and date questions to 1.00. But some questions are *about* the old revision (Q069 compares them), and a gap checker should be able to say "you sent us a superseded plan". So the flag is there, and the choice is made per question.
 
-**Open for #14.** Whether /ask searches current revisions first and falls back to all, or passes the flag to the model.
+**Settled in #14** (ASK-1 in src/api/DECISIONS.md): /ask searches all revisions and marks superseded passages for the model. Filtering never improved recall.
 
 ## ING-10 Keyword search first, vectors when embeddings are available (#12) — **Replaced by ING-15**
 

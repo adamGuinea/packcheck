@@ -61,3 +61,9 @@ Why the test data and scoring work the way they do. Add a new entry rather than 
 **Decision.** `build.py --clean` builds the same pack with no defects into `data/cache/clean-pack/`.
 
 **Why.** A gap checker that flags everything would "catch" every defect. Running it on the clean pack should flag nothing, which measures false positives. The two decoys (kind `decoy`) test the same thing inside the seeded pack.
+
+## EV-10 Treat differences under about 0.03 as noise (#12, #14)
+
+**Decision.** A change to search or chunking counts as an improvement only if it moves recall@5 by more than about 0.03 (two questions out of 69), or holds up on a rerun.
+
+**Why.** The same hybrid search gave recall@5 0.88 on one run and 0.90 on the next two, with nothing changed. Approximate vector search and tied scores can reorder results between runs. One question is worth about 0.015, so a one- or two-question swing means nothing on its own.

@@ -2,7 +2,7 @@
 
 Where PackCheck is up to, what's blocked, and what comes next. **Read this first when picking the project up.** Update it whenever an issue closes or something gets blocked or unblocked.
 
-Last updated: 2026-11-25, #13 model client done.
+Last updated: 2026-11-25, #14 POST /ask done.
 
 ## Where we are
 
@@ -16,8 +16,8 @@ Phase 1 (corpus and ingestion) of three. Issues and milestones are on GitHub; ea
 | #12 | Search index: keyword, vector and hybrid | Done; semantic ranker left as an experiment for #28 |
 | #39 | Azure blocks OpenAI model deployments (error 715-123420) | Still blocked, but **worked around with other providers' models** (below) |
 | #13 | Swappable model client (Python `llm/`, .NET `Models/`) | Done |
-| **#14** | **POST /ask with citations** | **Next** |
-| #36 | Minimal eval runner (answers) | Needs #14 |
+| #14 | POST /ask with citations | Done |
+| **#36** | **Minimal eval runner (answers)** | **Next** |
 | #15 | Gate 1: 20 questions, right page | Needs #14 and #36 |
 | #16–#25, #37, #38 | Phase 2: requirements, gap checker, expiries, React app | Not started |
 | #26–#34 | Phase 3: full eval harness, model comparison, deploy, demo | Not started |
@@ -51,14 +51,15 @@ Vector search fixed most of the wording misses ("forklift" against "LF", "mobile
 
 ## What's next
 
-1. **#14 POST /ask** in .NET: hybrid search on the same index with the same settings as `ingestion/search.py` (the question embedded with `IEmbeddingGenerator`), then `IChatClient` with a strict JSON schema for the answer and citations (file, page or section, quote), answering only from the chunks or "Not found in this pack." Decide how superseded revisions are handled (ING-9).
-2. **#36 eval runner,** using `llm` for the judge, then **#15 Gate 1**.
+1. **#36 eval runner.** One command runs a chosen subset of `eval/qa.jsonl` against POST /ask (the API running locally). It scores answer correctness with an LLM judge (`llm`, checking the expected facts), the cited file and page, and the exact "Not found in this pack." It writes results to `eval/results/` with date, git commit and model config. /ask already returns what was retrieved and the token usage (ASK-7).
+2. **#15 Gate 1** with that runner.
+
+**/ask so far** (informal, 19 Gate 1 questions, Grok 4.7): all 16 answerable questions right or nearly right, all 3 unanswerable declined, every quote verified. About USD 0.18 a run; median 10 s per answer. Still a little incomplete: Q040 doesn't say Craig is still assigned to isolation work (needs a second document), and Q002 leaves out the products liability figure. Details in src/api/README.md.
 
 Also open, any time: **#38** (human review of the pack, no Azure needed), and the user's **Billing support request for #39** (still worth sending, so the planned GPT models can be compared in #27).
 
 ## Open questions
 
-- **/ask and superseded revisions (#14):** search current revisions first, or let the model see both? (ING-9)
 - **Semantic ranker:** does the free Search tier accept the free plan, and does it help on top of hybrid? Free to try; it changes the live Search service, so it needs the user's go-ahead. (ING-14)
 - **Bicep vs portal:** a Bicep deployment would pin the Grok and Cohere model versions (`NoAutoUpgrade`); the portal left them on auto-upgrade. Not applied yet; harmless either way.
 
@@ -73,7 +74,7 @@ Also open, any time: **#38** (human review of the pack, no Azure needed), and th
 | Azure resources and models | [infra/README.md](../infra/README.md), [DECISIONS.md](../infra/DECISIONS.md) |
 | The synthetic pack | [tools/synthpack/README.md](../tools/synthpack/README.md), [DECISIONS.md](../tools/synthpack/DECISIONS.md) |
 | The fictional supplier's people and numbers | [supplier-profile.md](supplier-profile.md) |
-| The .NET API | [src/api/README.md](../src/api/README.md) |
+| The .NET API and POST /ask | [src/api/README.md](../src/api/README.md), [DECISIONS.md](../src/api/DECISIONS.md) |
 | Setup and every command | [README.md](../README.md) |
 
 ## Working on it
