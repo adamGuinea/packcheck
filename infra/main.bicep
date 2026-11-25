@@ -21,19 +21,19 @@ param developerPrincipalId string = ''
 @allowed(['User', 'Group', 'ServicePrincipal'])
 param developerPrincipalType string = 'User'
 
-@description('AI Search tier. free: 1 per subscription, no semantic ranker, 50 MB. basic: supports semantic ranker, about USD 75 a month.')
+@description('AI Search tier. free: 1 per subscription, 50 MB. basic: about USD 75 a month.')
 @allowed(['free', 'basic'])
 param searchSku string = 'free'
 
-@description('Semantic ranker plan. Must be disabled on the free tier.')
+@description('Semantic ranker plan. Microsoft\'s docs say the free plan (1,000 queries a month) runs on the free tier too; untested (ingestion/DECISIONS.md, ING-14).')
 @allowed(['disabled', 'free', 'standard'])
 param semanticSearch string = 'disabled'
 
 @description('Model deployments on the AI Services (Foundry) resource. Charged per token used, so idle ones cost nothing.')
 param modelDeployments array
 
-@description('Set false to create the AI Services resource without model deployments, e.g. while Azure blocks OpenAI deployments on a new subscription (error 715-123420).')
-param deployModels bool = true
+@description('Set false to skip the OpenAI model deployments (format OpenAI) and deploy only the other providers\' models, while Azure blocks OpenAI deployments on this subscription (error 715-123420).')
+param deployOpenAiModels bool = true
 
 @description('Blob container for the supplier document pack.')
 param packContainerName string = 'pack'
@@ -86,7 +86,7 @@ module ai 'modules/ai-services.bicep' = {
     name: 'ai-packcheck-${suffix}'
     location: location
     tags: tags
-    deployments: deployModels ? modelDeployments : []
+    deployments: deployOpenAiModels ? modelDeployments : filter(modelDeployments, d => (d.?format ?? 'OpenAI') != 'OpenAI')
     developerPrincipalId: developerPrincipalId
     developerPrincipalType: developerPrincipalType
   }

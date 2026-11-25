@@ -7,14 +7,15 @@ param environmentName = 'demo'
 // so you can use every resource locally after `az login`.
 param developerPrincipalId = readEnvironmentVariable('PACKCHECK_DEVELOPER_OBJECT_ID', '')
 
-// Free while prototyping: no semantic ranker. Switch to basic + 'free'
-// semantic plan when the evaluation shows the ranker is worth ~USD 75/month.
+// Free while prototyping. The semantic ranker stays off until the evaluation
+// shows it helps (ingestion/DECISIONS.md, ING-14).
 param searchSku = 'free'
 param semanticSearch = 'disabled'
 
 // Azure blocks OpenAI model deployments on this subscription for now (error
-// 715-123420), so they can be switched off: PACKCHECK_DEPLOY_MODELS=false.
-param deployModels = bool(readEnvironmentVariable('PACKCHECK_DEPLOY_MODELS', 'true'))
+// 715-123420), so they can be skipped: PACKCHECK_DEPLOY_OPENAI_MODELS=false.
+// The xAI and Cohere deployments below are not blocked.
+param deployOpenAiModels = bool(readEnvironmentVariable('PACKCHECK_DEPLOY_OPENAI_MODELS', 'true'))
 
 param modelDeployments = [
   {
@@ -38,6 +39,25 @@ param modelDeployments = [
     model: 'text-embedding-3-small'
     version: '1'
     sku: 'Standard'
+    capacity: 100
+  }
+  {
+    // Chat model in use while the OpenAI ones are blocked (#39). Global: processed
+    // wherever Azure has capacity. A reasoning model: its thinking is billed as output.
+    name: 'grok-4.7'
+    model: 'grok-4.7'
+    format: 'xAI'
+    version: '1'
+    sku: 'GlobalStandard'
+    capacity: 50
+  }
+  {
+    // Embedding model in use (#12): 1,536 dimensions by default. Global.
+    name: 'embed-v-4-0'
+    model: 'embed-v-4-0'
+    format: 'Cohere'
+    version: '1'
+    sku: 'GlobalStandard'
     capacity: 100
   }
 ]

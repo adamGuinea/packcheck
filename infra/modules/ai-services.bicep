@@ -7,7 +7,7 @@ param name string
 param location string
 param tags object
 
-@description('Each item: { name, model, version, sku, capacity } where capacity is thousands of tokens per minute.')
+@description('Each item: { name, model, version, sku, capacity, format? } where capacity is thousands of tokens per minute and format is the provider (default OpenAI; xAI, Cohere, ...).')
 param deployments array
 
 param developerPrincipalId string
@@ -61,7 +61,7 @@ resource modelDeployments 'Microsoft.CognitiveServices/accounts/deployments@2026
     }
     properties: {
       model: {
-        format: 'OpenAI'
+        format: d.?format ?? 'OpenAI'
         name: d.model
         version: d.version
       }
