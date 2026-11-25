@@ -22,10 +22,10 @@ Being built in three two-week phases, tracked in [Issues](../../issues) and [Mil
 
 ## Planned architecture
 
-- **Ingestion (Python):** Azure AI Document Intelligence → chunks with document, page and date metadata → Azure AI Search (hybrid keyword + vector)
+- **Ingestion (Python):** Azure AI Document Intelligence → chunks with document, page and date metadata → embeddings → Azure AI Search (hybrid keyword + vector)
 - **API (.NET / ASP.NET Core):** Q&A with citations, requirement extraction, gap checking, expiry register
 - **Web (React):** Q&A, gap matrix, expiries; citations open the PDF at the cited page
-- **Models:** behind one interface, so models can be swapped and compared on the same test set (Azure OpenAI, Claude via Microsoft Foundry)
+- **Models:** behind one interface, so models can be swapped and compared on the same test set (OpenAI, Grok, Cohere and Claude models, all through Microsoft Foundry)
 - **Evaluation (Python):** versioned test set and seeded defects; every change is scored
 - **Infrastructure:** Bicep, Entra ID, App Insights
 
@@ -66,7 +66,7 @@ az deployment group what-if -g rg-packcheck-demo --parameters infra/demo.biceppa
 az deployment group create  -g rg-packcheck-demo --parameters infra/demo.bicepparam -n packcheck-core
 ```
 
-Add `PACKCHECK_DEPLOY_MODELS=false` to deploy without the model deployments. Azure currently blocks OpenAI model deployments on this subscription (error 715-123420), so the demo environment runs that way for now.
+Azure currently blocks OpenAI model deployments on this subscription (error 715-123420, #39), so add `PACKCHECK_DEPLOY_OPENAI_MODELS=false` to both commands. That deploys everything else, including the Grok chat and Cohere embedding models the demo uses in the meantime.
 
 ### Settings
 
@@ -85,9 +85,9 @@ uv run python tools/fetch_public.py        # download the public source document
 uv run python -m ingestion.upload          # copy the pack to blob storage (needs az login and .env)
 uv run python -m ingestion.parse           # parse with Document Intelligence; cached, so unchanged files aren't re-billed
 uv run python -m ingestion.chunk           # split the parsed pack into chunks: data/cache/chunks.jsonl
-uv run python -m ingestion.index           # create the AI Search index and load the chunks (keyword search for now)
-uv run python -m ingestion.search "Who holds a dogging licence?"   # eyeball the top 5 chunks for a question
-uv run python eval/retrieval.py            # retrieval recall@5 and hit@5 on the test set
+uv run python -m ingestion.index           # embed the chunks and load them into the AI Search index
+uv run python -m ingestion.search "Who holds a dogging licence?"   # eyeball the top 5 chunks (hybrid search)
+uv run python eval/retrieval.py --compare  # retrieval recall@5 and hit@5: keyword, vector and hybrid
 ```
 
 ### .NET: API

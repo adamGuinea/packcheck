@@ -48,7 +48,7 @@ Why the Azure setup is the way it is. Add a new entry rather than rewriting an o
 
 **Capacity** (tokens per minute, in thousands) is 50 for chat and 100 for embeddings, which is plenty for one developer and an eval run.
 
-## INF-7 A switch to deploy without models (#39)
+## INF-7 A switch to deploy without models (#39) — **Replaced by INF-10**
 
 **Decision.** `deployModels` (`PACKCHECK_DEPLOY_MODELS=false`) creates everything except the model deployments.
 
@@ -69,3 +69,22 @@ Why the Azure setup is the way it is. Add a new entry rather than rewriting an o
 **Decision.** A monthly budget alert (`packcheck-monthly`) was set up by hand with the subscription.
 
 **Why.** It belongs to the subscription, not the app, and it has to exist before anything is deployed.
+
+## INF-10 The switch skips only OpenAI models (#39)
+
+**Decision.** `deployOpenAiModels` (`PACKCHECK_DEPLOY_OPENAI_MODELS=false`) leaves out deployments whose `format` is OpenAI and deploys the rest. Each deployment in `demo.bicepparam` names its provider in `format` (default OpenAI).
+
+**Why.** The block only hits OpenAI models: Grok (xAI) and Cohere deploy fine. Skipping everything would leave Bicep unable to manage the models we're actually using.
+
+## INF-11 Grok and Cohere while OpenAI models are blocked (#12, #13, #39)
+
+**Decision.** `grok-4.7` (xAI) is the chat model and `embed-v-4-0` (Cohere) the embedding model until #39 unblocks. Both GlobalStandard, deployed first in the portal (2026-11-24), and now in Bicep.
+
+**Why.** They're ordinary deployments of other providers' models on the same resource, not a way around the block, and they let #12–#15 go ahead instead of waiting on Microsoft. Because everything is called through one OpenAI-compatible API by deployment name (ING-16), switching to the GPT models later is a `.env` change.
+
+**Trade-offs.**
+- **Global deployments,** so requests may be processed outside Australia. Fine for the fictional pack; not for a real customer without a regional option.
+- **Grok 4.7 is a reasoning model.** Its hidden thinking is billed as output tokens and adds latency. About USD 2 / 6 per million tokens in / out (third-party trackers), so about 1 US cent per question.
+- **Not the planned models.** The OpenAI ones stay in Bicep and in the comparison plan (#27).
+
+**Revisit when** #39 unblocks: compare on the same test set and keep whichever scores better for the cost.

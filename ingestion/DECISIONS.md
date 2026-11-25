@@ -72,7 +72,7 @@ Why ingestion works the way it does. Each entry says what was decided, why, what
 
 **Open for #14.** Whether /ask searches current revisions first and falls back to all, or passes the flag to the model.
 
-## ING-10 Keyword search first, vectors when embeddings are available (#12)
+## ING-10 Keyword search first, vectors when embeddings are available (#12) — **Replaced by ING-15**
 
 **Decision.** The index is keyword-only (BM25) for now. No vector field yet.
 
@@ -103,3 +103,56 @@ Why ingestion works the way it does. Each entry says what was decided, why, what
 **Decision.** The semantic ranker is off. It gets tested once hybrid search works, and only stays if the evaluation shows a clear gain.
 
 **Why.** It's an optional re-ranking step (see docs/how-it-works.md). The Bicep assumed it needed the Basic tier (about USD 75 a month). Microsoft's docs (checked 2026-11-24) now say its free plan, 1,000 queries a month, works on the free tier, though the pricing page disagrees. Untested. If it works on the free tier, the cost question goes away and it's purely "does it improve the score".
+
+## ING-15 Vectors from Cohere embed v4 while OpenAI models are blocked (#12, #39)
+
+**Decision.** Chunks and questions are embedded with Cohere's `embed-v-4-0` (deployment `embed-v-4-0`, GlobalStandard), at its default 1,536 dimensions. The index has a `content_vector` field (HNSW, cosine similarity).
+
+**Why.** Azure still blocks OpenAI deployments (#39), but a Cohere model deployed fine on the same Foundry resource. It's an ordinary deployment of a different provider's model, not a way around the block. Cohere embed v4 is a current, strong embedding model. Embedding the whole pack costs a fraction of a cent. 1,536 is its default and the same size as `text-embedding-3-small`, so swapping back later needs no other change.
+
+**Trade-off.** Global deployment: requests may be processed outside Australia. Fine for the fictional pack; a real customer would need a regional embedding deployment.
+
+**Revisit when** #39 unblocks: compare `text-embedding-3-small` on the same test set and keep the better one. Changing model or dimensions needs `ingestion.index --recreate`.
+
+## ING-16 Every model through Azure's OpenAI-compatible v1 API (#12)
+
+**Decision.** Embeddings (and, for #13, chat) are called through `<endpoint>/openai/v1/` with the `openai` Python package and an Entra token. The deployment name picks the model, whatever the provider.
+
+**Why.** The one endpoint serves OpenAI, xAI (Grok) and Cohere models on our resource, so one client covers all of them. That's the swappable-model idea of #13 for free. Tested keyless with both Grok and Cohere. It passes Cohere's extra settings (`input_type`, `dimensions`) through.
+
+**Considered.** Azure's separate Model Inference API (`/models/...`): also works, but needs another SDK and does nothing extra for us.
+
+## ING-17 Plain embeddings, without Cohere's question/document types (#12)
+
+**Decision.** `AZURE_OPENAI_EMBEDDING_INPUT_TYPE=false`: questions and chunks are embedded the same way.
+
+**Why.** Cohere models can embed a question and a passage differently (`input_type` query or document), which is meant to help search. Measured on the 69 answerable questions (recall@5 / hit@5):
+
+| Embeddings | vector | hybrid |
+| --- | --- | --- |
+| With input types | 0.91 / 0.94 | 0.87 / 0.90 |
+| Plain | 0.90 / 0.96 | 0.90 / 0.96 |
+
+No real gain (one question is about 0.015), and plain works the same for any model, including OpenAI's, which don't have the setting. The switch stays in case a future model or test set says otherwise. Vectors are cached separately for each setting.
+
+## ING-18 Hybrid search is the default (#12)
+
+**Decision.** `ingestion.search` and the evaluation default to hybrid: BM25 and vector results merged by reciprocal rank fusion, each side contributing its top 50 (`HYBRID_K`). Keyword and vector stay available (`--mode`).
+
+**Why.** Measured with plain embeddings, recall@5 / hit@5:
+
+| Search | All 69 answerable | Gate 1 subset (17) |
+| --- | --- | --- |
+| Keyword | 0.74 / 0.83 | 0.75 / 0.88 |
+| Vector | 0.90 / 0.96 | 0.79 / 0.88 |
+| Hybrid | 0.90 / 0.96 | 0.89 / 0.94 |
+
+Vector search fixed most of the wording misses ("forklift" against "LF", "mobile number"). Hybrid ties it on the full set and does clearly better on the Gate 1 questions. It also keeps exact matching for document numbers, licence numbers and names, which compliance questions use a lot and the test set may under-represent. It's the standard setup for this kind of search.
+
+**What's still missed** is mostly not a search problem. "Which SWMS is missing a sign-on?" (Q065) and "what expires in the next 60 days?" (Q050) need every SWMS or a date filter, not the 5 best passages. That's for /ask (#14) and the gap checker (#18). Some people questions still rank the right file 6th or lower, which is where the semantic ranker (ING-14) would be the next thing to try.
+
+## ING-19 Cache chunk vectors by text (#12)
+
+**Decision.** Vectors are saved in `data/cache/embeddings/<deployment>-<dimensions>-<plain|typed>.jsonl`, keyed by a hash of the exact text embedded.
+
+**Why.** Re-indexing (after any chunking change) only embeds chunks whose text changed. The cost is tiny, but it makes indexing fast and repeatable. Keying by text, not chunk id, means identical texts are embedded once, and a changed lead line (title, section) correctly triggers a new embedding.

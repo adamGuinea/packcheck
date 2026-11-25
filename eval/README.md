@@ -76,18 +76,22 @@ Each row has `id`, `category`, `question`, `answer`, `answerable`, `sources` (fi
 Scores search on its own, before any model is involved (#12). Each answerable question goes through `ingestion.search`, and the top k chunks are checked against its evidence strings.
 
 ```bash
-uv run python eval/retrieval.py                  # all 69 answerable questions, k=5
+uv run python eval/retrieval.py                  # all 69 answerable questions, k=5, hybrid search
+uv run python eval/retrieval.py --compare        # keyword, vector and hybrid side by side
+uv run python eval/retrieval.py --mode vector    # one mode: keyword | vector | hybrid
 uv run python eval/retrieval.py --gate1 --misses # the Gate 1 subset, listing what was missed
 uv run python eval/retrieval.py --current        # current revisions only
 uv run python eval/retrieval.py --k 10
 ```
+
+The questions are embedded in one batch per run (a fraction of a cent). `--misses` lists the misses for the last mode shown.
 
 - An evidence string counts as **found** when a retrieved chunk *from the right file* contains it. Whitespace, case and dash style are ignored.
 - The **right file** is the source file, a byte-identical copy of it (the chunk's `copies`), or a phone photo of it (`tools/synthpack/mess.yaml`).
 - **recall@k**: the share of a question's evidence strings found, averaged over questions. **hit@k**: the share of questions with at least one found.
 - Unanswerable questions have no evidence, so they're skipped. Declining them correctly is checked by answer scoring (#36).
 
-It needs the Search index to be loaded (`ingestion.index`). Latest scores are in [docs/STATUS.md](../docs/STATUS.md). Why it scores this way: [DECISIONS.md](DECISIONS.md).
+It needs the Search index to be loaded (`ingestion.index`) and the embedding settings in `.env`. Latest scores are in [docs/STATUS.md](../docs/STATUS.md). Why it scores this way: [DECISIONS.md](DECISIONS.md).
 
 ## Still to come
 

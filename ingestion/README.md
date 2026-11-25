@@ -8,14 +8,14 @@ Turns the supplier pack into searchable, citable chunks in Azure AI Search. Pyth
 uv run python -m ingestion.upload    # 1. pack files -> blob storage
 uv run python -m ingestion.parse     # 2. Document Intelligence -> data/cache/parsed/
 uv run python -m ingestion.chunk     # 3. parsed results -> data/cache/chunks.jsonl
-uv run python -m ingestion.index     # 4. chunks -> the AI Search index
-uv run python -m ingestion.search "Who holds a dogging licence?"   # look at the top 5
-uv run python eval/retrieval.py      # score retrieval on the test set
+uv run python -m ingestion.index     # 4. embed the chunks (cached), load them into the AI Search index
+uv run python -m ingestion.search "Who holds a dogging licence?"   # look at the top 5 (hybrid)
+uv run python eval/retrieval.py --compare   # score keyword, vector and hybrid on the test set
 ```
 
 Every step can be re-run safely. Each one skips work that's already done or replaces its own output.
 
-All of them need `az login` and a filled-in `.env` (copy `.env.example`; the values come from the Bicep deployment outputs). Except for `chunk`, which works from the local cache.
+All of them need `az login` and a filled-in `.env` (copy `.env.example`; the values come from the Bicep deployment outputs), except `chunk`, which works from the local cache.
 
 ## Modules
 
@@ -25,10 +25,11 @@ All of them need `az login` and a filled-in `.env` (copy `.env.example`; the val
 | `upload.py` | Uploads pack files to the `pack` blob container. Skips files already there (by MD5). Reports blobs that aren't in the pack but doesn't delete them. | `data/synthetic/` | blob container |
 | `parse.py` | Runs Document Intelligence's `prebuilt-layout` model with Markdown output on each file. Caches each result by the file's SHA-256, so an unchanged file is never billed twice. Prints a report flagging failures, thin text and low OCR confidence, and checks the test set's evidence survived OCR in the scans. | pack files | `data/cache/parsed/*.json`, `manifest.json` |
 | `chunk.py` | Splits each parsed document into chunks and extracts metadata (below). Checks that every evidence string in the test set sits whole inside one chunk. | parse cache, `.xlsx` files directly | `data/cache/chunks.jsonl` |
-| `index.py` | Creates or updates the `packcheck-chunks` index and uploads the chunks. Removes chunks that are no longer produced. `--recreate` deletes and rebuilds (needed when a field's type changes). | `chunks.jsonl` | the Search index |
-| `search.py` | Prints the top 5 chunks for a question. `--current` limits it to current revisions; `--filter "<OData>"` adds any filter, e.g. `--filter "doc_type eq 'swms'"`. The `search()` function is what the evaluation (and later the API) uses. | the Search index | — |
+| `embed.py` | Turns text into vectors with the embedding deployment (Cohere `embed-v-4-0` today), through Azure's OpenAI-compatible v1 API. Caches chunk vectors by text, so only changed chunks are re-embedded. Called by `index.py`. | chunk texts | `data/cache/embeddings/` |
+| `index.py` | Creates or updates the `packcheck-chunks` index, embeds the chunks and uploads text and vectors. Removes chunks that are no longer produced. `--recreate` deletes and rebuilds (needed when a field's type, the embedding model or its dimensions change). | `chunks.jsonl` | the Search index |
+| `search.py` | Prints the top 5 chunks for a question. `--mode keyword\|vector\|hybrid` (default hybrid); `--current` limits it to current revisions; `--filter "<OData>"` adds any filter, e.g. `--filter "doc_type eq 'swms'"`. The `search()` function is what the evaluation (and later the API) uses. | the Search index | — |
 
-`data/cache/` is gitignored. Re-parsing the whole pack costs about AUD 0.65 (48 pages).
+`data/cache/` is gitignored. Re-parsing the whole pack costs about AUD 0.65 (48 pages). Re-embedding it costs a fraction of a cent.
 
 ## How chunking works
 
@@ -64,12 +65,12 @@ One JSON object per line in `chunks.jsonl`. The index stores the same fields, wi
 | `sha256`, `chunk` | | Source file hash and the chunk's position in it. |
 | `text` | | The passage itself. |
 
-`embedding_text()` in `chunk.py` is what will be turned into a vector: a lead line with the title, number, revision and section, then the text. It's not used yet.
+The index adds `content_vector`: the chunk's embedding (1,536 numbers), used for vector search and never returned in results. It's made from `embedding_text()` in `chunk.py`: a lead line with the title, number, revision and section, then the text. That way a table of training rows still "knows" it's from the Training Matrix.
 
 ## Search today
 
-Keyword (BM25) only, with Microsoft's English analyser. Vectors and hybrid search are the second half of #12, waiting on an embedding model (#39). Current scores are in [docs/STATUS.md](../docs/STATUS.md).
+Hybrid by default: keyword (BM25, Microsoft's English analyser) and vector results, merged by Azure with reciprocal rank fusion. Questions are embedded with the same model as the chunks. On the test set, hybrid finds 90% of the evidence in the top 5, against 74% for keyword alone. Full scores and the reasoning are in [DECISIONS.md](DECISIONS.md) (ING-15 to ING-18) and [docs/STATUS.md](../docs/STATUS.md).
 
 ## Tests
 
-`tests/test_ingestion.py` (parse), `tests/test_chunk.py` (chunking, on two saved Document Intelligence results in `tests/fixtures/parsed/` plus the real Training Matrix), `tests/test_index.py` (index schema, superseded revisions, retrieval scoring). None of them call Azure.
+`tests/test_ingestion.py` (parse), `tests/test_chunk.py` (chunking, on two saved Document Intelligence results in `tests/fixtures/parsed/` plus the real Training Matrix), `tests/test_index.py` (index schema and vector field, embedding cache, search modes, superseded revisions, retrieval scoring; with fake clients). None of them call Azure.
