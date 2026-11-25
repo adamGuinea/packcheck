@@ -1,7 +1,16 @@
+using PackCheck.Api;
+using PackCheck.Api.Models;
+
 var builder = WebApplication.CreateBuilder(args);
+
+if (builder.Environment.IsDevelopment())
+{
+    builder.Configuration.AddDotEnv(builder.Environment.ContentRootPath);
+}
 
 builder.Services.AddOpenApi();
 builder.Services.AddHealthChecks();
+builder.Services.AddPackCheckModels(builder.Configuration);
 
 var app = builder.Build();
 

@@ -49,11 +49,9 @@ def client():
 
 def question_vectors(questions: list[str]) -> list[list[float]]:
     """Embed questions (as queries, not documents) with the same model the chunks were embedded with."""
-    from ingestion.embed import client as embed_client
-    from ingestion.embed import embed
+    from llm import embedding_model
 
-    settings = EmbeddingSettings.load()
-    return embed(embed_client(settings), settings, questions, "query")
+    return embedding_model(EmbeddingSettings.load()).embed(questions, "query")
 
 
 def search(

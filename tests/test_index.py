@@ -2,7 +2,9 @@
 
 import pytest
 import retrieval
+from fakes import FakeOpenAI
 
+import llm
 from ingestion import chunk, config, embed, index, search
 
 
@@ -99,46 +101,20 @@ def test_vector_field_only_with_dimensions():
 # --- Embeddings and search modes, with fake clients ---------------------------
 
 
-class FakeEmbeddings:
-    def __init__(self):
-        self.calls = []
-
-    def create(self, model, input, dimensions, extra_body):
-        from types import SimpleNamespace
-
-        self.calls.append({"model": model, "input": list(input), "dimensions": dimensions, "extra_body": extra_body})
-        data = [SimpleNamespace(index=i, embedding=[float(len(t)), 0.0]) for i, t in enumerate(input)]
-        return SimpleNamespace(data=list(reversed(data)))  # out of order on purpose
-
-
-class FakeOpenAI:
-    def __init__(self):
-        self.embeddings = FakeEmbeddings()
-
-
 def chunk_for(cid: str, text: str) -> dict:
     return {"id": cid, "title": "T", "document_number": None, "revision": None, "section": None, "text": text}
-
-
-def test_embed_keeps_order_and_sends_input_type_only_when_set():
-    fake = FakeOpenAI()
-    plain = config.EmbeddingSettings("https://x", "embed", 2, input_type=False)
-    assert embed.embed(fake, plain, ["a", "bbb"], "query") == [[1.0, 0.0], [3.0, 0.0]]
-    assert fake.embeddings.calls[-1]["extra_body"] is None
-    typed = config.EmbeddingSettings("https://x", "embed", 2, input_type=True)
-    embed.embed(fake, typed, ["a"], "query")
-    assert fake.embeddings.calls[-1]["extra_body"] == {"input_type": "query"}
 
 
 def test_embed_chunks_uses_the_cache(tmp_path, monkeypatch):
     monkeypatch.setattr(embed, "CACHE", tmp_path)
     settings = config.EmbeddingSettings("https://x", "embed", 2, input_type=False)
     fake = FakeOpenAI()
+    model = llm.AzureEmbeddings(settings, client=fake, log_path=None)
     chunks = [chunk_for("a-000", "one"), chunk_for("b-000", "two"), chunk_for("c-000", "one")]
-    vectors, new = embed.embed_chunks(chunks, settings, fake)
+    vectors, new = embed.embed_chunks(chunks, settings, model)
     assert new == 2, "identical texts are embedded once"
     assert set(vectors) == {"a-000", "b-000", "c-000"} and vectors["a-000"] == vectors["c-000"]
-    vectors, new = embed.embed_chunks([*chunks, chunk_for("d-000", "three")], settings, fake)
+    vectors, new = embed.embed_chunks([*chunks, chunk_for("d-000", "three")], settings, model)
     assert new == 1 and len(fake.embeddings.calls) == 2, "only the new chunk is embedded"
 
 

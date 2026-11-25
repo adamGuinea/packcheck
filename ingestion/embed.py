@@ -11,7 +11,7 @@ that mean similar things are close together even with no words in common
 text. Questions are embedded when they're asked.
 
 The model is whatever AZURE_OPENAI_EMBEDDING_DEPLOYMENT names (Cohere embed v4
-today), called through Azure's OpenAI-compatible v1 endpoint with Entra ID.
+today), called through the model client in llm/ (#13).
 Cohere models embed a question and a passage differently (`input_type`), which
 AZURE_OPENAI_EMBEDDING_INPUT_TYPE=true switches on.
 
@@ -27,31 +27,9 @@ import json
 import sys
 from pathlib import Path
 
-from ingestion.config import ROOT, EmbeddingSettings, SettingsError, credential
+from ingestion.config import ROOT, EmbeddingSettings, SettingsError
 
 CACHE = ROOT / "data" / "cache" / "embeddings"
-BATCH = 96  # Cohere's limit per request
-SCOPE = "https://cognitiveservices.azure.com/.default"
-
-
-def client(settings: EmbeddingSettings):
-    from azure.identity import get_bearer_token_provider
-    from openai import OpenAI
-
-    base = settings.endpoint.rstrip("/") + "/openai/v1/"
-    return OpenAI(base_url=base, api_key=get_bearer_token_provider(credential(), SCOPE))
-
-
-def embed(openai_client, settings: EmbeddingSettings, texts: list[str], kind: str) -> list[list[float]]:
-    """Vectors for `texts`, in order. `kind` is "document" for chunks, "query" for questions."""
-    extra = {"input_type": kind} if settings.input_type else None
-    out: list[list[float]] = []
-    for i in range(0, len(texts), BATCH):
-        r = openai_client.embeddings.create(
-            model=settings.deployment, input=texts[i : i + BATCH], dimensions=settings.dimensions, extra_body=extra
-        )
-        out += [d.embedding for d in sorted(r.data, key=lambda d: d.index)]
-    return out
 
 
 def text_key(text: str) -> str:
@@ -69,9 +47,10 @@ def load_cache(path: Path) -> dict[str, list[float]]:
     return {row["key"]: row["vector"] for row in map(json.loads, path.open())}
 
 
-def embed_chunks(chunks: list[dict], settings: EmbeddingSettings | None = None, openai_client=None):
+def embed_chunks(chunks: list[dict], settings: EmbeddingSettings | None = None, model=None):
     """Chunk id -> vector for every chunk, embedding only texts not in the cache. Returns (vectors, newly embedded)."""
     from ingestion.chunk import embedding_text
+    from llm import embedding_model
 
     settings = settings or EmbeddingSettings.load()
     path = cache_path(settings)
@@ -79,7 +58,7 @@ def embed_chunks(chunks: list[dict], settings: EmbeddingSettings | None = None, 
     texts = {c["id"]: embedding_text(c) for c in chunks}
     todo = sorted({text_key(t): t for t in texts.values() if text_key(t) not in cached}.items())
     if todo:
-        vectors = embed(openai_client or client(settings), settings, [t for _, t in todo], "document")
+        vectors = (model or embedding_model(settings)).embed([t for _, t in todo], "document")
         path.parent.mkdir(parents=True, exist_ok=True)
         with path.open("a") as f:
             for (key, _), vector in zip(todo, vectors, strict=True):

@@ -1,0 +1,47 @@
+# Model client decisions
+
+Why model calls work the way they do, in Python and .NET. Add a new entry rather than rewriting an old one; mark reversed ones **Replaced by LLM-n**.
+
+## LLM-1 One API for every provider: Azure's OpenAI-compatible v1 endpoint (#13)
+
+**Decision.** Chat and embedding calls go to `<resource>/openai/v1/` using the OpenAI SDK (Python `openai`; .NET `OpenAI` with Microsoft.Extensions.AI), signed in with an Entra token. The deployment name picks the model.
+
+**Why.** On a Foundry resource this one endpoint serves OpenAI, xAI (Grok) and Cohere models alike, so one client covers them all. That's what lets us run on Grok and Cohere while OpenAI is blocked (#39), and switch back with a `.env` change. Keyless calls are tested for both (ING-16).
+
+**Not covered.** Claude on Foundry uses Anthropic's own Messages API, not this one. `MODEL_PROVIDER=foundry-claude` is reserved for it and fails clearly until it's built for the comparison (#27).
+
+## LLM-2 Settings are flat names shared by Python and .NET (#13)
+
+**Decision.** Both sides read `MODEL_PROVIDER`, `AZURE_OPENAI_ENDPOINT`, `AZURE_OPENAI_CHAT_DEPLOYMENT` and so on. Locally they come from the repo's `.env` (the API loads it in Development), and in Azure from app settings (#30).
+
+**Why.** One settings file, one set of names, and no chance of the API and the evaluation quietly using different models. The names match the Bicep outputs.
+
+## LLM-3 Count output tokens as total minus input (#13)
+
+**Decision.** Logged output tokens = `total_tokens - prompt_tokens`, with reasoning tokens shown separately.
+
+**Why.** Reasoning models bill their hidden thinking as output. OpenAI counts it inside `completion_tokens`; Grok doesn't. In one call Grok reported 15 completion tokens and 132 reasoning tokens, so `completion_tokens` alone would make cost look about 10× too low. Total minus input is right for both.
+
+## LLM-4 Structured output is strict JSON Schema, and failures raise (#13, #14)
+
+**Decision.** When a schema is given, the request uses `response_format: json_schema` with `strict: true`. Invalid JSON or a reply cut off at the token limit raises `ModelError` (Python) rather than returning something half-parsed.
+
+**Why.** /ask's citations (#14) and the gap checker's findings (#18) are only reliable if the reply is guaranteed to have the right shape. Grok 4.7 supports strict schemas (tested). A clear failure is easier to count in the evaluation than a silently wrong answer.
+
+## LLM-5 Log every call, locally to a file (#13)
+
+**Decision.** Python appends one JSON line per call to `data/cache/model-calls.jsonl` and logs to the `llm` logger. .NET logs the same fields through `ILogger` (App Insights picks them up once deployed, #30).
+
+**Why.** The issue asks for tokens and latency per call. #36 and #27 need them to report cost and speed per model. A file is enough locally. No prices are hard-coded: they change, and the published Grok rate came from third-party trackers. Cost is worked out from the token counts in the reports.
+
+## LLM-6 .NET uses Microsoft.Extensions.AI's interfaces, not our own (#13)
+
+**Decision.** The API depends on `IChatClient` and `IEmbeddingGenerator<string, Embedding<float>>` from Microsoft.Extensions.AI, rather than the `IChatModel` / `IEmbeddingModel` the issue sketched.
+
+**Why.** They're Microsoft's standard abstractions for exactly this. Adapters exist for OpenAI-compatible endpoints and for Anthropic's SDK, so Claude can slot in later. Usage logging is a small wrapper class (a "delegating client"), and tests can use a fake. Writing our own interfaces would just re-create these.
+
+## LLM-7 Live tests are opt-in (#13)
+
+**Decision.** Tests that call real models are skipped unless `PACKCHECK_LIVE_MODELS=1` (.NET), or run by hand with `python -m llm` (Python). Everything else uses fakes.
+
+**Why.** CI has no Azure sign-in, and every call costs money, however little. The fakes cover the logic. The live tests prove the wiring, and are worth running after any model or settings change.

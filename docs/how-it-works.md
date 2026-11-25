@@ -40,7 +40,7 @@ flowchart LR
 | **Embed** | Turns each chunk into a vector (a list of numbers standing for its meaning) with an embedding model. | `ingestion/embed.py` | Done (#12) |
 | **Index** | Loads the chunks, text and vectors, into Azure AI Search so they can be searched. | `ingestion/index.py` | Done (#12) |
 | **Search** | Finds the top 5 chunks for a question: keyword, vector or hybrid. | `ingestion/search.py` | Done (#12) |
-| **Model client** | One interface for calling any chat or embedding model, so models can be swapped by config. | not yet | #13 |
+| **Model client** | One interface for calling any chat or embedding model, so models can be swapped by config. Logs tokens and latency for every call. | `llm/` (Python), `src/api/PackCheck.Api/Models/` (.NET) | Done (#13) |
 | **Ask** | The API endpoint: search, prompt the model, return the answer with citations. | not yet | #14 |
 | **Evaluate** | Scores every change against a fixed test set of 79 questions and 19 planted defects. | `eval/` | Retrieval scoring done; answer scoring is #36 |
 

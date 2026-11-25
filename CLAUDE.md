@@ -29,6 +29,7 @@ The user is learning RAG as they go. Explain in plain English and keep the docs 
 
 ```bash
 .venv/bin/uv run ruff check . && .venv/bin/uv run ruff format --check . && .venv/bin/uv run pytest
+.venv/bin/uv run python -m llm     # are the models answering? (a fraction of a cent)
 cd src/api && dotnet test
 ```
 

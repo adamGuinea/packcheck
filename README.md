@@ -18,7 +18,7 @@ Being built in three two-week phases, tracked in [Issues](../../issues) and [Mil
 
 - [How it works](docs/how-it-works.md): the pipeline in plain English, and a glossary
 - [Status and handover](docs/STATUS.md): what's done, what's blocked, what's next
-- Each area has a README (what it does, how to run it) and a DECISIONS file (why it's built that way): [ingestion](ingestion/README.md), [evaluation](eval/README.md), [infrastructure](infra/README.md), [synthetic pack](tools/synthpack/README.md), [API](src/api/README.md)
+- Each area has a README (what it does, how to run it) and a DECISIONS file (why it's built that way): [ingestion](ingestion/README.md), [model client](llm/README.md), [evaluation](eval/README.md), [infrastructure](infra/README.md), [synthetic pack](tools/synthpack/README.md), [API](src/api/README.md)
 
 ## Planned architecture
 
@@ -34,7 +34,8 @@ Being built in three two-week phases, tracked in [Issues](../../issues) and [Mil
 | Folder | Contents |
 | --- | --- |
 | `infra/` | Bicep templates and parameter files |
-| `ingestion/` | Parsing, chunking and indexing (Python) |
+| `ingestion/` | Parsing, chunking, embedding and indexing (Python) |
+| `llm/` | Model client: chat and embedding calls, usage logging (Python) |
 | `src/api/` | .NET API (`PackCheck.slnx`: `PackCheck.Api` and `PackCheck.Api.Tests`) |
 | `src/web/` | React front end |
 | `eval/` | Test set, seeded defects, evaluation harness and results |
@@ -88,6 +89,7 @@ uv run python -m ingestion.chunk           # split the parsed pack into chunks: 
 uv run python -m ingestion.index           # embed the chunks and load them into the AI Search index
 uv run python -m ingestion.search "Who holds a dogging licence?"   # eyeball the top 5 chunks (hybrid search)
 uv run python eval/retrieval.py --compare  # retrieval recall@5 and hit@5: keyword, vector and hybrid
+uv run python -m llm                       # check the configured chat and embedding models answer
 ```
 
 ### .NET: API

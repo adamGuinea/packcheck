@@ -80,6 +80,30 @@ class EmbeddingSettings:
         )
 
 
+PROVIDERS = ("azure-openai", "foundry-claude")
+
+
+@dataclass(frozen=True)
+class ChatSettings:
+    """The chat model. `azure-openai` is any deployment on Azure's OpenAI-compatible v1 API (OpenAI, Grok, ...)."""
+
+    provider: str
+    endpoint: str
+    deployment: str
+
+    @classmethod
+    def load(cls) -> ChatSettings:
+        require()  # loads .env
+        provider = os.environ.get("MODEL_PROVIDER", "").strip() or "azure-openai"
+        if provider == "azure-openai":
+            v = require("AZURE_OPENAI_ENDPOINT", "AZURE_OPENAI_CHAT_DEPLOYMENT")
+            return cls(provider, v["AZURE_OPENAI_ENDPOINT"], v["AZURE_OPENAI_CHAT_DEPLOYMENT"])
+        if provider == "foundry-claude":
+            v = require("FOUNDRY_ENDPOINT", "FOUNDRY_CLAUDE_DEPLOYMENT")
+            return cls(provider, v["FOUNDRY_ENDPOINT"], v["FOUNDRY_CLAUDE_DEPLOYMENT"])
+        raise SettingsError(f"MODEL_PROVIDER must be one of {', '.join(PROVIDERS)}, not {provider!r}")
+
+
 def credential():
     from azure.identity import DefaultAzureCredential
 

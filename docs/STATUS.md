@@ -2,7 +2,7 @@
 
 Where PackCheck is up to, what's blocked, and what comes next. **Read this first when picking the project up.** Update it whenever an issue closes or something gets blocked or unblocked.
 
-Last updated: 2026-11-25, #12 search index (keyword, vector and hybrid) done.
+Last updated: 2026-11-25, #13 model client done.
 
 ## Where we are
 
@@ -15,8 +15,8 @@ Phase 1 (corpus and ingestion) of three. Issues and milestones are on GitHub; ea
 | #11 | Chunking with metadata | Done |
 | #12 | Search index: keyword, vector and hybrid | Done; semantic ranker left as an experiment for #28 |
 | #39 | Azure blocks OpenAI model deployments (error 715-123420) | Still blocked, but **worked around with other providers' models** (below) |
-| **#13** | **Swappable model client** | **Next.** Grok is available for real calls |
-| #14 | POST /ask with citations | Needs #13 |
+| #13 | Swappable model client (Python `llm/`, .NET `Models/`) | Done |
+| **#14** | **POST /ask with citations** | **Next** |
 | #36 | Minimal eval runner (answers) | Needs #14 |
 | #15 | Gate 1: 20 questions, right page | Needs #14 and #36 |
 | #16–#25, #37, #38 | Phase 2: requirements, gap checker, expiries, React app | Not started |
@@ -31,7 +31,7 @@ Azure still blocks OpenAI deployments (#39), but other providers' models deploy 
 | Chat | `grok-4.7` | xAI | Reasoning model. About USD 2 / 6 per million tokens in / out: about 1 US cent per question. Global deployment. |
 | Embeddings | `embed-v-4-0` | Cohere | 1,536 dimensions. Embedding the pack costs a fraction of a cent. Global deployment. |
 
-Both are called through Azure's OpenAI-compatible v1 API with the `openai` package and an Entra token (ING-16). Switching to GPT later is a `.env` change. Keyless calls to both are tested.
+Both are called through Azure's OpenAI-compatible v1 API with an Entra token, from Python (`llm/`) and .NET (`IChatClient`, `IEmbeddingGenerator`), with every call's tokens and latency logged (LLM-1 to LLM-7). Switching to GPT later is a `.env` change. Live calls to both are tested from both sides, and Grok handles strict JSON-schema output.
 
 ## Retrieval scores (#12)
 
@@ -51,9 +51,8 @@ Vector search fixed most of the wording misses ("forklift" against "LF", "mobile
 
 ## What's next
 
-1. **#13 Swappable model client.** Python wrapper for eval, and .NET `IChatModel` / `IEmbeddingModel` for the API, configured by `.env`. Log tokens and latency (Grok's reasoning tokens matter for cost). Real calls go to `grok-4.7`.
-2. **#14 POST /ask.** Hybrid search (same index and settings as `ingestion/search.py`), answer only from the chunks, JSON-schema citations, "Not found in this pack."
-3. **#36, then #15 Gate 1.**
+1. **#14 POST /ask** in .NET: hybrid search on the same index with the same settings as `ingestion/search.py` (the question embedded with `IEmbeddingGenerator`), then `IChatClient` with a strict JSON schema for the answer and citations (file, page or section, quote), answering only from the chunks or "Not found in this pack." Decide how superseded revisions are handled (ING-9).
+2. **#36 eval runner,** using `llm` for the judge, then **#15 Gate 1**.
 
 Also open, any time: **#38** (human review of the pack, no Azure needed), and the user's **Billing support request for #39** (still worth sending, so the planned GPT models can be compared in #27).
 
@@ -69,6 +68,7 @@ Also open, any time: **#38** (human review of the pack, no Azure needed), and th
 | --- | --- |
 | How the whole thing works, plus a glossary | [how-it-works.md](how-it-works.md) |
 | Ingestion: parse, chunk, embed, index, search | [ingestion/README.md](../ingestion/README.md), [DECISIONS.md](../ingestion/DECISIONS.md) |
+| Model client (Python and .NET) | [llm/README.md](../llm/README.md), [DECISIONS.md](../llm/DECISIONS.md) |
 | Test data and scoring | [eval/README.md](../eval/README.md), [DECISIONS.md](../eval/DECISIONS.md) |
 | Azure resources and models | [infra/README.md](../infra/README.md), [DECISIONS.md](../infra/DECISIONS.md) |
 | The synthetic pack | [tools/synthpack/README.md](../tools/synthpack/README.md), [DECISIONS.md](../tools/synthpack/DECISIONS.md) |
