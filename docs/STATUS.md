@@ -2,11 +2,11 @@
 
 Where PackCheck is up to, what's blocked, and what comes next. **Read this first when picking the project up.** Update it whenever an issue closes or something gets blocked or unblocked.
 
-Last updated: 2026-11-26, #15 Gate 1: official saved run 19/20 (one partial, Q020), against a bar of 20/20. Whether that closes #15 is the user's call.
+Last updated: 2026-11-26, #15 Gate 1 closed at 19/20 on the official saved run. Phase 1 is done apart from #39 (worked around); Phase 2 is next.
 
 ## Where we are
 
-Phase 1 (corpus and ingestion) of three. Issues and milestones are on GitHub; each issue has a checklist.
+Phase 1 (corpus and ingestion) of three is done, apart from #39 (OpenAI deployments still blocked, worked around with other models). Phase 2 is next. Issues and milestones are on GitHub; each issue has a checklist.
 
 | Issue | What | State |
 | --- | --- | --- |
@@ -18,7 +18,7 @@ Phase 1 (corpus and ingestion) of three. Issues and milestones are on GitHub; ea
 | #13 | Swappable model client (Python `llm/`, .NET `Models/`) | Done |
 | #14 | POST /ask with citations | Done |
 | #36 | Eval runner for answers (`eval/run_qa.py`) | Done |
-| **#15** | **Gate 1: 20 questions, right page** | **19/20 on the official saved run** (`6c07315`), 20/20 on the run before it. Q020 was partial; all citations right |
+| #15 | Gate 1: 20 questions, right page | Closed at 19/20 on the official saved run (`6c07315`), 20/20 on the run before it. Q020 was partial; all citations right. Closed on that, by the user's decision; repeated runs come with #26 |
 | #16–#25, #37, #38 | Phase 2: requirements, gap checker, expiries, React app | Not started |
 | #26–#34 | Phase 3: full eval harness, model comparison, deploy, demo | Not started |
 
@@ -51,8 +51,7 @@ Vector search fixed most of the wording misses ("forklift" against "LF", "mobile
 
 ## What's next
 
-1. **#15 Gate 1:** the official saved run (`eval/results/2026-11-26-6c07315-gate1.json`) scored 19/20. Q020 left out "before the end of the shift". It's within the run-to-run spread, so the open decision is whether to close #15 on that or wait for repeated runs (#26). Full write-up: [gate1.md](gate1.md).
-2. **Phase 2,** starting with requirement extraction (#16) and the gap checker (#18). The full Q&A set shows why the gap checker is needed: /ask takes documents at their word. It doesn't notice a blank signature (Q066), a SWMS that's listed but missing (Q061), an inspection with no certificate (Q051), or a plan that contradicts itself (Q060).
+1. **Phase 2,** starting with requirement extraction (#16) and the gap checker (#18). The full Q&A set shows why the gap checker is needed: /ask takes documents at their word. It doesn't notice a blank signature (Q066), a SWMS that's listed but missing (Q061), an inspection with no certificate (Q051), or a plan that contradicts itself (Q060).
 
 **Latest scores** (2026-11-26, Grok 4.7 answering and judging; only the last Gate 1 figure is a saved run):
 
