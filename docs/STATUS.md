@@ -2,7 +2,7 @@
 
 Where PackCheck is up to, what's blocked, and what comes next. **Read this first when picking the project up.** Update it whenever an issue closes or something gets blocked or unblocked.
 
-Last updated: 2026-11-27, #17 closed: hand-made requirement lists (QH 50, MinRes 41) and a recall scorer. grok-4.7 extraction recall: QH 98%, MinRes 85%. Next: the gap checker (#18).
+Last updated: 2026-11-27, #18 closed: the gap checker (`POST /gaps`) runs on both principal documents. Next: the expiry register (#19) and Gate 2 (#25).
 
 ## Where we are
 
@@ -21,7 +21,8 @@ Phase 1 (corpus and ingestion) of three is done, apart from #39 (OpenAI deployme
 | #15 | Gate 1: 20 questions, right page | Closed at 19/20 on the official saved run (`6c07315`), 20/20 on the run before it. Q020 was partial; all citations right. Closed on that, by the user's decision; repeated runs come with #26 |
 | #16 | Requirement extraction (`requirements/`) | Done: Queensland Hydro 52 items, MinRes isolation 91 (REQ-9: about a third still step-level). Recall is #17 |
 | #17 | Hand-check extracted requirements | Done: hand-made lists (QH 50, MinRes 41) in `eval/requirements/`, scorer `eval/extraction.py`. grok-4.7 recall: QH 98%, MinRes 85% (100% with partial) |
-| #18–#25, #37, #38 | Phase 2: gap checker, expiries, React app | Not started |
+| #18 | Gap checker (`POST /gaps`) | Done: QH 14 Met / 17 Partial / 20 Missing / 1 Expired; MinRes 5 / 46 / 40 / 0. Catches D01, D02, D13, D06, D07 by name. Full defect scoring is Gate 2 (#25) |
+| #19–#25, #37, #38 | Phase 2: expiries, React app, Gate 2 | Not started |
 | #26–#34 | Phase 3: full eval harness, model comparison, deploy, demo | Not started |
 
 ## Models in use
@@ -55,7 +56,7 @@ Vector search fixed most of the wording misses ("forklift" against "LF", "mobile
 
 ## What's next
 
-1. **Phase 2:** the gap checker (#18). Its input is the extracted requirements in `data/cache/requirements/` (grok-4.7, prompt v4), rebuilt with `uv run python -m requirements` if missing (about USD 2 for both documents). It isn't committed (REQ-4), and extraction is a Python step for now (REQ-1). The full Q&A set shows why the gap checker is needed: /ask takes documents at their word. It doesn't notice a blank signature (Q066), a SWMS that's listed but missing (Q061), an inspection with no certificate (Q051), or a plan that contradicts itself (Q060).
+1. **Phase 2:** the expiry register (#19) and Gate 2 (#25), which scores the gap checker against every planted defect and lists false positives. Gap reports from `POST /gaps` go to `data/cache/gaps/` when saved by hand (not committed: they quote the requirements). The checker reads the extracted requirements in `data/cache/requirements/` (grok-4.7, prompt v4), rebuilt with `uv run python -m requirements` if missing (about USD 2 for both documents). It isn't committed (REQ-4), and extraction is a Python step for now (REQ-1). Gate 2 should check whether it catches what /ask missed: a blank signature (Q066, caught as D13), a SWMS that's listed but missing (Q061), an inspection with no certificate (Q051), and a plan that contradicts itself (Q060).
 
 **Latest scores** (2026-11-26, Grok 4.7 answering and judging; only the last Gate 1 figure is a saved run):
 

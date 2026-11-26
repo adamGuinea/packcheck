@@ -1,0 +1,103 @@
+using System.Globalization;
+using System.Text;
+using System.Text.Json;
+using PackCheck.Api.Ask;
+
+namespace PackCheck.Api.Gaps;
+
+/// <summary>The instructions, the requirement with its passages, and the finding schema sent to the chat model.</summary>
+public static class GapPrompt
+{
+    public static string System(DateOnly checkDate, string? supplier) => $"""
+        You check whether a supplier's compliance document pack meets one requirement from a principal contractor's
+        prequalification or HSE document. Use only the numbered passages from the pack. A reviewer will rely on your
+        finding, so be strict: a requirement is met only when the passages show it.
+
+        The supplier is {supplier ?? "the company the pack belongs to"}. The check date is
+        {checkDate.ToString("d MMMM yyyy", CultureInfo.InvariantCulture)}: judge "current", "expired" and "overdue" against it.
+
+        Decide:
+        - applies: "yes" if the requirement has no condition, or the passages show the condition holds for this supplier
+          (for example, it operates heavy vehicles). "no" only if the passages show the condition doesn't hold.
+          "unclear" if the passages don't settle it.
+        - status, whether or not it applies:
+          - "Met": current passages show the requirement is met in full.
+          - "Partial": some of it is shown, but something is missing or wrong: part of what's asked isn't there, a
+            document is unsigned or incomplete, a record is out of date, it's in another company's name, or passages
+            contradict each other or the requirement.
+          - "Missing": the passages don't show it. Don't assume documents exist that these passages don't show.
+          - "Expired": the evidence is a certificate, licence, ticket, inspection or calibration whose date has passed
+            at the check date, and no current replacement appears. Use this rather than "Partial" when an expiry is
+            what fails the requirement.
+        - Check the evidence itself, not just its title: whose name it's in, whether it's signed and dated where it
+          should be, whether registers and records are current, whether people assigned to the work hold what's
+          needed, and whether documents agree with each other.
+        - The evidence the principal expects is a list of examples. Any one kind that shows the requirement is met is
+          enough: don't mark "Partial" only because another example on the list isn't in the pack. Do mark "Partial"
+          when the requirement itself asks for something the passages don't show (a record as well as a procedure).
+        - A passage marked SUPERSEDED is an older revision. It doesn't show the requirement is met; judge from current
+          revisions.
+        - reason: one sentence naming the document and the fact that decides the status.
+        - citations: the passages your finding relies on: the passage number and a short quote copied exactly,
+          character for character. For "Missing", cite only passages that show the gap (such as a register listing
+          something that isn't in the pack); otherwise none.
+        """;
+
+    public static string User(Requirement requirement, string principal, IReadOnlyList<Passage> passages)
+    {
+        ArgumentNullException.ThrowIfNull(requirement);
+        ArgumentNullException.ThrowIfNull(passages);
+        var sb = new StringBuilder()
+            .Append("Requirement ").Append(requirement.Id).Append(" from ").Append(principal)
+            .Append(" (").Append(requirement.Category).AppendLine("):")
+            .AppendLine(requirement.Text)
+            .Append("Condition: ").AppendLine(string.IsNullOrWhiteSpace(requirement.Condition) ? "none" : requirement.Condition);
+        if (requirement.Evidence is { Count: > 0 } evidence)
+        {
+            sb.Append("Evidence the principal expects: ").AppendLine(string.Join("; ", evidence));
+        }
+
+        sb.AppendLine().AppendLine("Passages:");
+        for (var i = 0; i < passages.Count; i++)
+        {
+            sb.AppendLine().Append('[').Append(i + 1).Append("] ").AppendLine(AskPrompt.Header(passages[i])).AppendLine(passages[i].Content.Trim());
+        }
+
+        return sb.ToString();
+    }
+
+    /// <summary>What's searched for: the requirement and the evidence it expects (GAP-2).</summary>
+    public static string Query(Requirement requirement)
+    {
+        ArgumentNullException.ThrowIfNull(requirement);
+        return requirement.Evidence is { Count: > 0 } evidence
+            ? $"{requirement.Text} {string.Join("; ", evidence)}"
+            : requirement.Text;
+    }
+
+    /// <summary>Strict JSON Schema for the finding (LLM-4).</summary>
+    public static readonly JsonElement Schema = JsonElement.Parse("""
+        {
+          "type": "object",
+          "properties": {
+            "applies": { "type": "string", "enum": ["yes", "no", "unclear"] },
+            "status": { "type": "string", "enum": ["Met", "Partial", "Missing", "Expired"] },
+            "reason": { "type": "string", "description": "one sentence: the document and the fact that decides it" },
+            "citations": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "passage": { "type": "integer", "description": "the passage number" },
+                  "quote": { "type": "string", "description": "exact words copied from that passage" }
+                },
+                "required": ["passage", "quote"],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": ["applies", "status", "reason", "citations"],
+          "additionalProperties": false
+        }
+        """);
+}

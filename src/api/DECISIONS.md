@@ -101,3 +101,53 @@ A rule against adding "extra details" was tried and dropped.
 **Why.** Every Gate 1 failure after #14 was a correct answer missing a fact (docs/gate1.md). With the rules, Gate 1 went from 13 to 20 of 20, and the other 59 questions from 46 to 48. Those 59 are the honest check, because the rules were written while looking at Gate 1 failures (EV-15). The "extra details" rule made those 59 worse (44), by cutting a document date one question needed, so it went.
 
 **Cost.** Answers are longer and Grok thinks a little more: about 25% more output tokens on the full set (86,559 against 69,713), and the median answer takes 10.7 s against 8.4 s.
+
+## GAP-1 The gap checker is an API endpoint that reads the extracted requirements (#18)
+
+**Decision.** `POST /gaps {document, ids?}` loads `data/cache/requirements/<document>.json` (written by the Python extractor, REQ-1) and checks each requirement against the pack. It returns the whole gap matrix in one response.
+
+**Why.** The web app's gap matrix screen (#23) will call it, and it reuses /ask's search, passage headers, citation mapping and quote check. One synchronous request is the simplest thing that works locally: a whole document takes minutes, not hours.
+
+**Considered.** A background job with progress polling: what the web app will want for a document that takes 8 minutes. That's left for #23, which knows what the screen needs.
+
+**Revisit when** the app is deployed (#30). The requirements file isn't committed (REQ-4), so the deployed API will need it from blob storage or similar.
+
+## GAP-2 Search with the requirement and its expected evidence, 10 passages (#18)
+
+**Decision.** The search query is the requirement's text followed by the evidence it expects ("Supply a WorkCover certificate of currency. WorkCover workers compensation insurance certificate of currency"). The model reads the top 10 passages, against /ask's 8.
+
+**Why.** A requirement is worded as an obligation, and the evidence list names the kinds of document that would show it. Both help search find the right file. Requirements are broader than most questions ("records of all training"), so a couple of extra passages give the model more of the pack to judge from, for about 600 more input tokens.
+
+**Revisit** with Gate 2 (#25): requirements that need *every* document of a type (every SWMS signed, every certificate current) can't be judged from any top 10. Q065 showed the same for /ask.
+
+## GAP-3 Whether a requirement applies is separate from its status (#18)
+
+**Decision.** Each finding has `applies` ("yes", "no" or "unclear") as well as `status`. The status is still one of the four the issue names. "no" needs the passages to show the condition doesn't hold; when they don't settle it, it's "unclear".
+
+**Why.** Many requirements are conditional: all 16 of Queensland Hydro's heavy vehicle items, for example. A fifth status, "Not applicable", would let the model hide a gap by guessing the supplier doesn't do something. Keeping applicability separate keeps the evidence finding honest, and the gap matrix can show "Missing, may not apply" for a person to decide. In the first runs the model said "unclear" for 8 or 9 Queensland Hydro items, all heavy vehicle ones, and never "no".
+
+## GAP-4 Strict rules for a finding: whose name, signed, current, superseded (#18)
+
+**Decision.** The prompt tells the model to:
+- check the evidence itself, not just its title: whose name it's in, whether it's signed and dated, whether records are current, whether assigned people hold what's needed, and whether documents agree
+- use "Expired" rather than "Partial" when an expiry is what fails the requirement
+- not count a SUPERSEDED passage as evidence
+- judge dates against the check date
+
+The supplier's legal name comes from `PACKCHECK_SUPPLIER`.
+
+**Why.** These are the planted defects (`eval/defects.csv`): a certificate in another company's name (D02), an unsigned policy (D13), expired certificates (D01), an old plan revision (the D18 decoy). In the first Queensland Hydro run, all three that apply to it were caught: D01 Expired, D02 Partial, D13 Partial.
+
+## GAP-5 The principal's evidence list is examples, not a checklist (#18)
+
+**Decision.** The prompt says any one kind of the expected evidence that shows the requirement is met is enough. "Partial" is for when the requirement itself asks for something the pack doesn't show.
+
+**Why.** The first Queensland Hydro run marked only 8 of 52 Met. It wanted every "E.g." on the list: a consultancy contract as well as an in-house HSE coordinator, personnel files as well as a training register. With this rule, the second run had 14 Met. Each of the six changes from Partial to Met was one where the pack holds one of the listed examples. The planted defects were caught in both runs.
+
+## GAP-6 Four requirements at a time, and one failure doesn't stop the run (#18)
+
+**Decision.** Requirements are checked with `Parallel.ForEachAsync`, at most `PACKCHECK_GAP_CONCURRENCY` (default 4) at once, and results keep the requirements' order. A requirement whose check throws (a rate limit, an unusable reply) is returned with status `Error`, `applies` "unclear" and the error message, and the run carries on.
+
+**Why.** grok-4.7's deployment allows 50,000 tokens a minute. Each check uses about 5,000 (3,000 in, 2,000 out, mostly reasoning), so four at a time runs at about 33,000 a minute (Queensland Hydro: 52 requirements in about 8 minutes). More would hit the limit. A whole matrix shouldn't be lost because one requirement out of 91 hit a rate limit.
+
+**Cost.** About 2 US cents a requirement: about USD 1 for Queensland Hydro, and about USD 2.40 for MinRes's 91 (19 minutes). MinRes costs more per requirement because the model reasons longer over procedure detail: about 3,400 output tokens each, against 2,100.

@@ -17,3 +17,15 @@ POST {{baseUrl}}/ask
 Content-Type: application/json
 
 { "question": "Do we have an asbestos management plan?" }
+
+### Gap check, two requirements only (#18): about 30 seconds and 4 US cents
+POST {{baseUrl}}/gaps
+Content-Type: application/json
+
+{ "document": "qh-hs-gui-001", "ids": ["QH-001", "QH-002"] }
+
+### Gap check, a whole principal document: about 8 minutes and USD 1
+POST {{baseUrl}}/gaps
+Content-Type: application/json
+
+{ "document": "qh-hs-gui-001" }

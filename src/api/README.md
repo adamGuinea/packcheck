@@ -1,6 +1,6 @@
 # API
 
-The .NET (ASP.NET Core minimal API) back end the web app will call. **Today it has a health check, the model client (#13) and POST /ask (#14).** Each endpoint arrives with its issue.
+The .NET (ASP.NET Core minimal API) back end the web app will call. **Today it has a health check, the model client (#13), POST /ask (#14) and POST /gaps (#18).** Each endpoint arrives with its issue.
 
 ```bash
 cd src/api
@@ -23,7 +23,7 @@ PACKCHECK_LIVE_MODELS=1 dotnet test --filter "FullyQualifiedName~LiveModelTests"
 | `GET /health` | #35 | Liveness check. **Done.** |
 | `POST /ask` | #14 | Search the index, ask the model, return the answer with citations (file, page or section, quote), or "Not found in this pack." **Done.** |
 | requirement extraction | #16 | Not an endpoint for now: a Python step in [requirements/](../../requirements/README.md) writes the list, and the gap checker reads it (REQ-1). |
-| gap check | #18 | Met / Partial / Missing / Expired for each requirement, with evidence. |
+| `POST /gaps` | #18 | Met / Partial / Missing / Expired for each of a principal document's requirements, with whether it applies, a reason and citations. **Done.** |
 | expiry register | #19 | Everything in the pack with an expiry date, as of the check date. |
 
 ## POST /ask (#14)
@@ -91,3 +91,68 @@ The .NET SDK version is pinned in the repo's `global.json` (11.0.100, later feat
 ## Decisions
 
 Why the API is built this way: [DECISIONS.md](DECISIONS.md) (API-1 to API-7, and ASK-1 to ASK-8 for /ask). Model client choices are LLM-1 to LLM-7 in [llm/DECISIONS.md](../../llm/DECISIONS.md).
+
+## POST /gaps (#18)
+
+Checks the pack against one principal document's extracted requirements and returns the gap matrix: a finding for each requirement.
+
+```bash
+curl -s localhost:5080/gaps -H 'Content-Type: application/json' -d '{"document": "qh-hs-gui-001"}'
+curl -s localhost:5080/gaps -H 'Content-Type: application/json' -d '{"document": "qh-hs-gui-001", "ids": ["QH-001", "QH-002"]}'
+```
+
+`document` is a principal document's id from `data/public/sources.yaml`, and its requirements must have been extracted first (`uv run python -m requirements`, REQ-1). `ids` checks just those requirements. A whole document takes minutes: about 8 for Queensland Hydro's 52 requirements, at about USD 1.
+
+An example finding, trimmed:
+
+```json
+{
+  "id": "QH-002",
+  "requirement": "Supply Workcover workers compensation insurance certificates of currency.",
+  "category": "Insurance – workers' compensation",
+  "condition": "",
+  "principalPage": 1,
+  "status": "Partial",
+  "applies": "yes",
+  "reason": "The WorkCover certificate of currency is in the name of Isaac Valley Hydraulic Services Pty Ltd, not Isaac Valley Hydraulics Pty Ltd.",
+  "citations": [ { "file": "WorkCover COC.pdf", "page": 1, "quote": "…", "quoteVerified": true, … } ],
+  "retrieved": [ … ],
+  "usage": { "model": "grok-4.7", "inputTokens": 2900, "outputTokens": 2100, … }
+}
+```
+
+The report also has the document's title and publisher, the extraction model and prompt version, the supplier, the check date, and a summary: counts by status and by `applies`, unverified quotes, tokens and time.
+
+How it works, for each requirement:
+
+1. **Search:** the requirement's text plus the evidence it expects, hybrid search, top 10 passages (GAP-2).
+2. **Finding:** the chat model reads the requirement, its condition, the expected evidence and the numbered passages, and replies in a strict schema: `applies` (yes / no / unclear), `status` (Met / Partial / Missing / Expired), `reason` and `citations` (GAP-3, GAP-4).
+3. **Check:** citations are mapped to file and page and quotes verified, the same as /ask.
+
+Requirements run four at a time (`PACKCHECK_GAP_CONCURRENCY`). One that fails (a rate limit, an unusable reply) comes back as `Error` with the message, and the rest still run (GAP-6).
+
+| Setting | Default | Meaning |
+| --- | --- | --- |
+| `PACKCHECK_SUPPLIER` | `Isaac Valley Hydraulics Pty Ltd` (appsettings.json) | The legal name the evidence should be in |
+| `PACKCHECK_REQUIREMENTS_DIR` | the repo's `data/cache/requirements` | Where the extracted requirements are |
+| `PACKCHECK_GAP_CONCURRENCY` | `4` | Requirements checked at once |
+| `PACKCHECK_CHECK_DATE` | today | The "as of" date, shared with /ask |
+
+Errors: 400 when `document` is empty, 404 when it hasn't been extracted or an id isn't one of its requirements.
+
+**First results** (2026-11-27, grok-4.7, check date 1 February 2027; the reports are in `data/cache/gaps/`, not committed):
+
+| Document | Met | Partial | Missing | Expired | Applies unclear | Time | Cost |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Queensland Hydro (52) | 14 | 17 | 20 | 1 | 9 | 8 min | about USD 1 |
+| MinRes isolation (91) | 5 | 46 | 40 | 0 | 24 | 19 min | about USD 2.40 |
+
+**Planted defects the reasons clearly name:**
+- **Queensland Hydro:** D01 (public liability expired), D02 (WorkCover in another company's name), D13 (HSE policy unsigned)
+- **MinRes:** D06 (an isolation competency expired while the worker is still assigned) and D07 (the SWMS's crew lock contradicts the isolation procedure). D07 shows up in about ten findings.
+
+Scoring every defect, and listing the false positives, is Gate 2 (#25).
+
+**Many of the Missing findings are real gaps in the pack, not mistakes.**
+- **Queensland Hydro:** the pack was never built to answer its questionnaire. It has no past-performance statement and no permit to work procedure, and the system is aligned to ISO 45001 but not certified.
+- **MinRes:** most of its 91 items are MinRes's own process (its assessments, its permit boards). Against a supplier's own pack, those mostly reduce to one action: commit to following MinRes's procedure on its sites.
