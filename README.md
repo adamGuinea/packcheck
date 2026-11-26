@@ -19,12 +19,13 @@ Being built in three two-week phases, tracked in [Issues](../../issues) and [Mil
 - [How it works](docs/how-it-works.md): the pipeline in plain English, and a glossary
 - [Status and handover](docs/STATUS.md): what's done, what's blocked, what's next
 - [Gate 1](docs/gate1.md): Q&A results, what failed and why
-- Each area has a README (what it does, how to run it) and a DECISIONS file (why it's built that way): [ingestion](ingestion/README.md), [model client](llm/README.md), [evaluation](eval/README.md), [infrastructure](infra/README.md), [synthetic pack](tools/synthpack/README.md), [API and /ask](src/api/README.md)
+- Each area has a README (what it does, how to run it) and a DECISIONS file (why it's built that way): [ingestion](ingestion/README.md), [model client](llm/README.md), [requirement extraction](requirements/README.md), [evaluation](eval/README.md), [infrastructure](infra/README.md), [synthetic pack](tools/synthpack/README.md), [API and /ask](src/api/README.md)
 
 ## Planned architecture
 
 - **Ingestion (Python):** Azure AI Document Intelligence → chunks with document, page and date metadata → embeddings → Azure AI Search (hybrid keyword + vector)
-- **API (.NET / ASP.NET Core):** Q&A with citations, requirement extraction, gap checking, expiry register
+- **Requirement extraction (Python, for now):** a principal's document → a checklist of requirements, each with its page (REQ-1)
+- **API (.NET / ASP.NET Core):** Q&A with citations, gap checking, expiry register
 - **Web (React):** Q&A, gap matrix, expiries; citations open the PDF at the cited page
 - **Models:** behind one interface, so models can be swapped and compared on the same test set (OpenAI, Grok, Cohere and Claude models, all through Microsoft Foundry)
 - **Evaluation (Python):** versioned test set and seeded defects; every change is scored
@@ -37,6 +38,7 @@ Being built in three two-week phases, tracked in [Issues](../../issues) and [Mil
 | `infra/` | Bicep templates and parameter files |
 | `ingestion/` | Parsing, chunking, embedding and indexing (Python) |
 | `llm/` | Model client: chat and embedding calls, usage logging (Python) |
+| `requirements/` | Requirement extraction from a principal's document (Python) |
 | `src/api/` | .NET API (`PackCheck.slnx`: `PackCheck.Api` and `PackCheck.Api.Tests`) |
 | `src/web/` | React front end |
 | `eval/` | Test set, seeded defects, evaluation harness and results |
@@ -92,6 +94,7 @@ uv run python -m ingestion.search "Who holds a dogging licence?"   # eyeball the
 uv run python eval/retrieval.py --compare  # retrieval recall@5 and hit@5: keyword, vector and hybrid
 uv run python -m llm                       # check the configured chat and embedding models answer
 uv run python eval/run_qa.py --gate1       # score POST /ask on the Gate 1 questions (start the API first)
+uv run python -m requirements             # extract both principal documents' requirements: data/cache/requirements/
 ```
 
 ### .NET: API

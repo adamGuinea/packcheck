@@ -2,7 +2,7 @@
 
 Where PackCheck is up to, what's blocked, and what comes next. **Read this first when picking the project up.** Update it whenever an issue closes or something gets blocked or unblocked.
 
-Last updated: 2026-11-26, #15 Gate 1 closed at 19/20 on the official saved run. Phase 1 is done apart from #39 (worked around); Phase 2 is next.
+Last updated: 2026-11-26, #16 requirement extraction closed: Queensland Hydro 52 items, MinRes isolation 91. Next: #17 hand-check.
 
 ## Where we are
 
@@ -19,7 +19,8 @@ Phase 1 (corpus and ingestion) of three is done, apart from #39 (OpenAI deployme
 | #14 | POST /ask with citations | Done |
 | #36 | Eval runner for answers (`eval/run_qa.py`) | Done |
 | #15 | Gate 1: 20 questions, right page | Closed at 19/20 on the official saved run (`6c07315`), 20/20 on the run before it. Q020 was partial; all citations right. Closed on that, by the user's decision; repeated runs come with #26 |
-| #16–#25, #37, #38 | Phase 2: requirements, gap checker, expiries, React app | Not started |
+| #16 | Requirement extraction (`requirements/`) | Done: Queensland Hydro 52 items, MinRes isolation 91 (REQ-9: about a third still step-level). Recall is #17 |
+| #17–#25, #37, #38 | Phase 2: hand-check, gap checker, expiries, React app | Not started |
 | #26–#34 | Phase 3: full eval harness, model comparison, deploy, demo | Not started |
 
 ## Models in use
@@ -51,7 +52,7 @@ Vector search fixed most of the wording misses ("forklift" against "LF", "mobile
 
 ## What's next
 
-1. **Phase 2,** starting with requirement extraction (#16) and the gap checker (#18). The full Q&A set shows why the gap checker is needed: /ask takes documents at their word. It doesn't notice a blank signature (Q066), a SWMS that's listed but missing (Q061), an inspection with no certificate (Q051), or a plan that contradicts itself (Q060).
+1. **Phase 2:** hand-check the extracted requirements (#17), in our own words so the list can be committed (REQ-4), and settle how detailed a procedure's items should be (REQ-9). Then the gap checker (#18). Extraction is a Python step (REQ-1); its output in `data/cache/requirements/` isn't committed (REQ-4), so rebuild it with `uv run python -m requirements` (about USD 2 for both documents). The full Q&A set shows why the gap checker is needed: /ask takes documents at their word. It doesn't notice a blank signature (Q066), a SWMS that's listed but missing (Q061), an inspection with no certificate (Q051), or a plan that contradicts itself (Q060).
 
 **Latest scores** (2026-11-26, Grok 4.7 answering and judging; only the last Gate 1 figure is a saved run):
 
@@ -78,6 +79,7 @@ Also open, any time: **#38** (human review of the pack, no Azure needed), and th
 | Gate 1: results, what failed and why | [gate1.md](gate1.md) |
 | Ingestion: parse, chunk, embed, index, search | [ingestion/README.md](../ingestion/README.md), [DECISIONS.md](../ingestion/DECISIONS.md) |
 | Model client (Python and .NET) | [llm/README.md](../llm/README.md), [DECISIONS.md](../llm/DECISIONS.md) |
+| Requirement extraction from principal documents | [requirements/README.md](../requirements/README.md), [DECISIONS.md](../requirements/DECISIONS.md) |
 | Test data, retrieval and answer scoring | [eval/README.md](../eval/README.md), [DECISIONS.md](../eval/DECISIONS.md) |
 | Azure resources and models | [infra/README.md](../infra/README.md), [DECISIONS.md](../infra/DECISIONS.md) |
 | The synthetic pack | [tools/synthpack/README.md](../tools/synthpack/README.md), [DECISIONS.md](../tools/synthpack/DECISIONS.md) |

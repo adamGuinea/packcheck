@@ -22,7 +22,7 @@ PACKCHECK_LIVE_MODELS=1 dotnet test --filter "FullyQualifiedName~LiveModelTests"
 | --- | --- | --- |
 | `GET /health` | #35 | Liveness check. **Done.** |
 | `POST /ask` | #14 | Search the index, ask the model, return the answer with citations (file, page or section, quote), or "Not found in this pack." **Done.** |
-| requirement extraction | #16 | Turn a principal's prequalification document into a list of requirements. |
+| requirement extraction | #16 | Not an endpoint for now: a Python step in [requirements/](../../requirements/README.md) writes the list, and the gap checker reads it (REQ-1). |
 | gap check | #18 | Met / Partial / Missing / Expired for each requirement, with evidence. |
 | expiry register | #19 | Everything in the pack with an expiry date, as of the check date. |
 
