@@ -5,6 +5,7 @@
     uv run python eval/run_qa.py --category date       # one category
     uv run python eval/run_qa.py --all                 # every question (79)
     uv run python eval/run_qa.py --gate1 --no-save     # score without writing a results file
+    uv run python eval/run_qa.py --all --workers 2     # fewer questions at once (a model with a low rate limit)
 
 The API must be running locally first (it reads the same .env):
 
@@ -336,7 +337,8 @@ def main(argv: list[str]) -> int:
     chat = None if "--no-judge" in argv else chat_model()
     alias = aliases()
     print(f"Running {len(questions)} questions ({subset}) against {api}\n")
-    with ThreadPoolExecutor(WORKERS) as pool:
+    workers = int(option(argv, "--workers")) if "--workers" in argv else WORKERS
+    with ThreadPoolExecutor(workers) as pool:
         rows = list(pool.map(lambda q: run_one(q, api, chat, alias), questions))
 
     summary = summarise(rows)

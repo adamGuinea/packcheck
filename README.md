@@ -19,6 +19,7 @@ Being built in three two-week phases, tracked in [Issues](../../issues) and [Mil
 - [How it works](docs/how-it-works.md): the pipeline in plain English, and a glossary
 - [Status and handover](docs/STATUS.md): what's done, what's blocked, what's next
 - [Gate 1](docs/gate1.md): Q&A results, what failed and why
+- [Model comparison](docs/model-comparison.md): cheaper Grok models against grok-4.7 (first pass)
 - Each area has a README (what it does, how to run it) and a DECISIONS file (why it's built that way): [ingestion](ingestion/README.md), [model client](llm/README.md), [requirement extraction](requirements/README.md), [evaluation](eval/README.md), [infrastructure](infra/README.md), [synthetic pack](tools/synthpack/README.md), [API and /ask](src/api/README.md)
 
 ## Planned architecture

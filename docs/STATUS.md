@@ -32,7 +32,9 @@ Azure still blocks OpenAI deployments (#39), but other providers' models deploy 
 | Chat | `grok-4.7` | xAI | Reasoning model. About USD 2 / 6 per million tokens in / out: about 1 US cent per question. Global deployment. |
 | Embeddings | `embed-v-4-0` | Cohere | 1,536 dimensions. Embedding the pack costs a fraction of a cent. Global deployment. |
 
-Both are called through Azure's OpenAI-compatible v1 API with an Entra token, from Python (`llm/`) and .NET (`IChatClient`, `IEmbeddingGenerator`), with every call's tokens and latency logged (LLM-1 to LLM-7). Switching to GPT later is a `.env` change. Live calls to both are tested from both sides, and Grok handles strict JSON-schema output.
+Three cheaper Grok models are also deployed for comparison (`grok-4-1-fast-reasoning`, `grok-4-1-fast-non-reasoning`, `grok-4-20-non-reasoning`). On /ask all three scored far below grok-4.7 (44 to 53 of 79, against 68), so grok-4.7 stays. For extraction, `grok-4-1-fast-reasoning` was close to grok-4.7 at a twentieth of the cost: see [model-comparison.md](model-comparison.md).
+
+All of them are called through Azure's OpenAI-compatible v1 API with an Entra token, from Python (`llm/`) and .NET (`IChatClient`, `IEmbeddingGenerator`), with every call's tokens and latency logged (LLM-1 to LLM-7). Switching to GPT later is a `.env` change. Live calls to both are tested from both sides, and Grok handles strict JSON-schema output.
 
 ## Retrieval scores (#12)
 
@@ -77,6 +79,7 @@ Also open, any time: **#38** (human review of the pack, no Azure needed), and th
 | --- | --- |
 | How the whole thing works, plus a glossary | [how-it-works.md](how-it-works.md) |
 | Gate 1: results, what failed and why | [gate1.md](gate1.md) |
+| Cheaper Grok models against grok-4.7 (first pass for #27) | [model-comparison.md](model-comparison.md) |
 | Ingestion: parse, chunk, embed, index, search | [ingestion/README.md](../ingestion/README.md), [DECISIONS.md](../ingestion/DECISIONS.md) |
 | Model client (Python and .NET) | [llm/README.md](../llm/README.md), [DECISIONS.md](../llm/DECISIONS.md) |
 | Requirement extraction from principal documents | [requirements/README.md](../requirements/README.md), [DECISIONS.md](../requirements/DECISIONS.md) |

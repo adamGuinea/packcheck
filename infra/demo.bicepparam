@@ -52,6 +52,33 @@ param modelDeployments = [
     capacity: 50
   }
   {
+    // Cheaper Grok models tried against grok-4.7 (docs/model-comparison.md). Global,
+    // pay per token, so idle costs nothing. 50 is this subscription's quota for each.
+    name: 'grok-4-1-fast-reasoning'
+    model: 'grok-4-1-fast-reasoning'
+    format: 'xAI'
+    version: '1'
+    sku: 'GlobalStandard'
+    capacity: 50
+  }
+  {
+    name: 'grok-4-1-fast-non-reasoning'
+    model: 'grok-4-1-fast-non-reasoning'
+    format: 'xAI'
+    version: '1'
+    sku: 'GlobalStandard'
+    capacity: 50
+  }
+  {
+    // Preview: retires 2027-04-06.
+    name: 'grok-4-20-non-reasoning'
+    model: 'grok-4-20-non-reasoning'
+    format: 'xAI'
+    version: '1'
+    sku: 'GlobalStandard'
+    capacity: 50
+  }
+  {
     // Embedding model in use (#12): 1,536 dimensions by default. Global.
     name: 'embed-v-4-0'
     model: 'embed-v-4-0'

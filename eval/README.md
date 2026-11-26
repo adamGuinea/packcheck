@@ -104,6 +104,7 @@ uv run python eval/run_qa.py --ids Q002,Q048    # chosen questions
 uv run python eval/run_qa.py --category date    # one category
 uv run python eval/run_qa.py --all              # all 79
 uv run python eval/run_qa.py --gate1 --no-save  # score without writing a results file
+uv run python eval/run_qa.py --all --workers 2  # two questions at a time, for a model with a low rate limit
 uv run python eval/run_qa.py --gate1 --no-judge # skip the judge: citations and "not found" only
 ```
 
