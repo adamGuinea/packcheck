@@ -2,7 +2,7 @@
 
 Where PackCheck is up to, what's blocked, and what comes next. **Read this first when picking the project up.** Update it whenever an issue closes or something gets blocked or unblocked.
 
-Last updated: 2026-11-26 (end of day), #17 in progress: hand-made lists and the recall scorer are built and run, **nothing committed yet**, and the hand-made lists are waiting on the user's review.
+Last updated: 2026-11-27, #17 closed: hand-made requirement lists (QH 50, MinRes 41) and a recall scorer. grok-4.7 extraction recall: QH 98%, MinRes 85%. Next: the gap checker (#18).
 
 ## Where we are
 
@@ -20,7 +20,7 @@ Phase 1 (corpus and ingestion) of three is done, apart from #39 (OpenAI deployme
 | #36 | Eval runner for answers (`eval/run_qa.py`) | Done |
 | #15 | Gate 1: 20 questions, right page | Closed at 19/20 on the official saved run (`6c07315`), 20/20 on the run before it. Q020 was partial; all citations right. Closed on that, by the user's decision; repeated runs come with #26 |
 | #16 | Requirement extraction (`requirements/`) | Done: Queensland Hydro 52 items, MinRes isolation 91 (REQ-9: about a third still step-level). Recall is #17 |
-| **#17** | **Hand-check extracted requirements** | **In progress, uncommitted.** Hand-made lists (QH 50, MinRes 38) in `eval/requirements/`, scorer `eval/extraction.py`. grok-4.7 recall: QH 98%, MinRes 87% (100% with partial) |
+| #17 | Hand-check extracted requirements | Done: hand-made lists (QH 50, MinRes 41) in `eval/requirements/`, scorer `eval/extraction.py`. grok-4.7 recall: QH 98%, MinRes 85% (100% with partial) |
 | #18–#25, #37, #38 | Phase 2: gap checker, expiries, React app | Not started |
 | #26–#34 | Phase 3: full eval harness, model comparison, deploy, demo | Not started |
 
@@ -55,14 +55,7 @@ Vector search fixed most of the wording misses ("forklift" against "LF", "mobile
 
 ## What's next
 
-1. **Finish #17.** Everything below is uncommitted on `main` in the working tree:
-   - New: `eval/requirements/qh-hs-gui-001.yaml`, `eval/requirements/minres-isolation.yaml`, `eval/extraction.py`, `tests/test_extraction_eval.py`, and six `eval/results/2026-11-26-d8f7350-dirty-extraction-*.json` files.
-   - Edited: `eval/README.md`, `eval/DECISIONS.md` (EV-16, EV-17), `requirements/README.md`, `docs/model-comparison.md`, `llm/DECISIONS.md` (LLM-8) and this file.
-   - **Waiting on the user:**
-     - Review the two hand-made lists. They're ground truth once approved (EV-16); Claude drafted them from the documents.
-     - Decide whether to add three MinRes items the extractor found that the hand-made list leaves out: permit to work with hold points alongside a group isolation (p13), not locking onto a damaged isolation point (p23), and stopping work and voiding the permit when a fault is found (p16).
-     - Then commit, rescore on the clean commit if the lists change, tick #17 and close it.
-2. **Phase 2:** the gap checker (#18). Extraction is a Python step (REQ-1); its output in `data/cache/requirements/` isn't committed (REQ-4), so rebuild it with `uv run python -m requirements` (about USD 2 for both documents). The full Q&A set shows why the gap checker is needed: /ask takes documents at their word. It doesn't notice a blank signature (Q066), a SWMS that's listed but missing (Q061), an inspection with no certificate (Q051), or a plan that contradicts itself (Q060).
+1. **Phase 2:** the gap checker (#18). Its input is the extracted requirements in `data/cache/requirements/` (grok-4.7, prompt v4), rebuilt with `uv run python -m requirements` if missing (about USD 2 for both documents). It isn't committed (REQ-4), and extraction is a Python step for now (REQ-1). The full Q&A set shows why the gap checker is needed: /ask takes documents at their word. It doesn't notice a blank signature (Q066), a SWMS that's listed but missing (Q061), an inspection with no certificate (Q051), or a plan that contradicts itself (Q060).
 
 **Latest scores** (2026-11-26, Grok 4.7 answering and judging; only the last Gate 1 figure is a saved run):
 

@@ -1,0 +1,455 @@
+{
+  "document": "minres-isolation",
+  "extracted_file": "data/cache/requirements/minres-isolation.json",
+  "extraction": {
+    "model": "grok-4.7",
+    "prompt_version": 4,
+    "extracted_at": "2026-11-26T10:41:42+00:00"
+  },
+  "judge": "grok-4.7",
+  "usage": {
+    "calls": 21,
+    "input_tokens": 162205,
+    "output_tokens": 58303
+  },
+  "summary": {
+    "hand_made": 41,
+    "extracted": 91,
+    "found": 35,
+    "partial": 6,
+    "missing": 0,
+    "recall": 0.854,
+    "recall_with_partial": 1.0,
+    "unmatched_extracted": 16,
+    "unmatched_ids": [
+      "MR-ISO-012",
+      "MR-ISO-014",
+      "MR-ISO-021",
+      "MR-ISO-029",
+      "MR-ISO-034",
+      "MR-ISO-042",
+      "MR-ISO-044",
+      "MR-ISO-045",
+      "MR-ISO-051",
+      "MR-ISO-055",
+      "MR-ISO-070",
+      "MR-ISO-072",
+      "MR-ISO-082",
+      "MR-ISO-084",
+      "MR-ISO-085",
+      "MR-ISO-086"
+    ]
+  },
+  "verdicts": [
+    {
+      "id": "H-MR-01",
+      "verdict": "found",
+      "matched": [
+        "MR-ISO-001"
+      ],
+      "reason": "MR-ISO-001 requires the Isolation and Tagging Procedure to be applied wherever personnel work on or enter the footprint of fixed or mobile plant, which is the same obligation."
+    },
+    {
+      "id": "H-MR-02",
+      "verdict": "partial",
+      "matched": [
+        "MR-ISO-002",
+        "MR-ISO-010",
+        "MR-ISO-027"
+      ],
+      "reason": "MR-ISO-002 requires competent people able to identify primary and secondary sources and stored energy, and MR-ISO-027 requires significant incoming and contained energy to be identified, but none requires every source to be identified before isolation or names accumulators, pressure vessels, springs, capacitors and rotating plant. MR-ISO-010 covers only stored energy absent from drawings."
+    },
+    {
+      "id": "H-MR-03",
+      "verdict": "found",
+      "matched": [
+        "MR-ISO-003"
+      ],
+      "reason": "MR-ISO-003 requires isolation details to be documented in a task-specific JHA, SWMS or approved work instruction that determines whether the isolation and lockout controls are suitable."
+    },
+    {
+      "id": "H-MR-04",
+      "verdict": "found",
+      "matched": [
+        "MR-ISO-004",
+        "MR-ISO-011",
+        "MR-ISO-064"
+      ],
+      "reason": "MR-ISO-004 requires positive isolation by absolute separation and proven isolation tested as effective. MR-ISO-011 requires process separation for positive isolation, and MR-ISO-064 prohibits relying on emergency stops, pull cords or ignition switches as isolation points."
+    },
+    {
+      "id": "H-MR-05",
+      "verdict": "found",
+      "matched": [
+        "MR-ISO-005",
+        "MR-ISO-006"
+      ],
+      "reason": "MR-ISO-005 requires fluid-service isolation devices to be pressure-tested at or above the highest operating pressure expected during the work, and MR-ISO-006 requires every step of that integrity verification to be recorded on the isolation permit."
+    },
+    {
+      "id": "H-MR-06",
+      "verdict": "found",
+      "matched": [
+        "MR-ISO-004",
+        "MR-ISO-007",
+        "MR-ISO-013",
+        "MR-ISO-019",
+        "MR-ISO-028",
+        "MR-ISO-033"
+      ],
+      "reason": "MR-ISO-007 requires the zero-energy state to be proved by test for dead, and MR-ISO-013, MR-ISO-019, MR-ISO-028 and MR-ISO-033 place that check after isolation and before work; MR-ISO-004 also requires proven isolation to be tested and confirmed effective."
+    },
+    {
+      "id": "H-MR-07",
+      "verdict": "found",
+      "matched": [
+        "MR-ISO-008",
+        "MR-ISO-009",
+        "MR-ISO-024",
+        "MR-ISO-037",
+        "MR-ISO-076"
+      ],
+      "reason": "MR-ISO-008 requires authorised competent persons to verify and approve isolations and their control measures, MR-ISO-009 requires the devices, points and lockout hardware to be confirmed suitable for the task, and MR-ISO-024, MR-ISO-037 and MR-ISO-076 require authorised officers to check that locks, tags and points match."
+    },
+    {
+      "id": "H-MR-08",
+      "verdict": "found",
+      "matched": [
+        "MR-ISO-010"
+      ],
+      "reason": "MR-ISO-010 states that where specialised equipment can hold stored energy not shown on a P&ID or SLD, OEM maintenance and operating manuals must be reviewed and the OEM isolation requirements and instructions included in the risk assessment and task isolation permit."
+    },
+    {
+      "id": "H-MR-09",
+      "verdict": "found",
+      "matched": [
+        "MR-ISO-015"
+      ],
+      "reason": "MR-ISO-015 requires instruction and training for personnel who perform or work under an isolation, commensurate with their level of authority, including the potential hazards of isolating energy sources."
+    },
+    {
+      "id": "H-MR-10",
+      "verdict": "found",
+      "matched": [
+        "MR-ISO-016"
+      ],
+      "reason": "MR-ISO-016 requires personnel who perform or work under an isolation to demonstrate their understanding of how to positively isolate the plant and equipment they work on."
+    },
+    {
+      "id": "H-MR-11",
+      "verdict": "found",
+      "matched": [
+        "MR-ISO-017"
+      ],
+      "reason": "MR-ISO-017 requires Lock Holder, Master Isolation Officer In-Field Verification and Group Isolation Officer refresher training every five years, or sooner after a significant change to the Isolation and Tagging Procedure."
+    },
+    {
+      "id": "H-MR-12",
+      "verdict": "found",
+      "matched": [
+        "MR-ISO-018"
+      ],
+      "reason": "MR-ISO-018 requires an isolation and lockout training record to be uploaded into InTuition (MinRes's training system) and kept as a hard copy on the worker's training file."
+    },
+    {
+      "id": "H-MR-24",
+      "verdict": "found",
+      "matched": [
+        "MR-ISO-019",
+        "MR-ISO-022",
+        "MR-ISO-024",
+        "MR-ISO-028",
+        "MR-ISO-030",
+        "MR-ISO-031",
+        "MR-ISO-032",
+        "MR-ISO-033",
+        "MR-ISO-037",
+        "MR-ISO-038",
+        "MR-ISO-039",
+        "MR-ISO-040",
+        "MR-ISO-064",
+        "MR-ISO-073"
+      ],
+      "reason": "Group isolation for larger jobs (more than five people) is required, and the extracts require a group isolation permit and permit board (or lock box) that each worker locks onto and signs before work."
+    },
+    {
+      "id": "H-MR-13",
+      "verdict": "found",
+      "matched": [
+        "MR-ISO-023",
+        "MR-ISO-026"
+      ],
+      "reason": "Group Isolation Permit Coordinators who coordinate group isolations, and Group Isolation Officers who carry them out, must complete the MRL-SAF-ASS-0003 Group Isolation Officer Assessment, stated as a written and practical assessment, and be deemed competent and authorised."
+    },
+    {
+      "id": "H-MR-14",
+      "verdict": "found",
+      "matched": [
+        "MR-ISO-024",
+        "MR-ISO-025"
+      ],
+      "reason": "A nominated Permit Holder must have adequate plant knowledge and the competencies for the group isolation, and must lead the work by confirming lockout, briefing the team on risks and controls, and handing the plant back in a safe state."
+    },
+    {
+      "id": "H-MR-36",
+      "verdict": "partial",
+      "matched": [
+        "MR-ISO-022",
+        "MR-ISO-031",
+        "MR-ISO-038",
+        "MR-ISO-089"
+      ],
+      "reason": "MR-ISO-031, MR-ISO-022 and MR-ISO-038 require group isolation permits to carry the names and signatures of people who lock on, and MR-ISO-031 and MR-ISO-089 cover completed or retained group isolation tags. None requires completed permits to be kept with the used group tags attached."
+    },
+    {
+      "id": "H-MR-39",
+      "verdict": "found",
+      "matched": [
+        "MR-ISO-032",
+        "MR-ISO-040"
+      ],
+      "reason": "MR-ISO-032 requires a permit to work, including critical hold points, for work under a group isolation. MR-ISO-040 also requires signing onto a permit to work before work under an isolation."
+    },
+    {
+      "id": "H-MR-18",
+      "verdict": "found",
+      "matched": [
+        "MR-ISO-035",
+        "MR-ISO-036",
+        "MR-ISO-052",
+        "MR-ISO-053"
+      ],
+      "reason": "MR-ISO-035 requires high voltage and radiation isolations to be done only by suitably qualified and nominated personnel (High Voltage Permit Holder, Radiation Safety Officer and/or Master Isolation Officer). MR-ISO-036 requires radiation isolations under the Operations Radiation Isolation Procedure and high voltage isolations under the High Voltage Management Procedure. MR-ISO-052 and MR-ISO-053 further require those MinRes procedures (MRL-SAF-PRO-0072 and MRL-SAF-PRO-0073) to be followed."
+    },
+    {
+      "id": "H-MR-41",
+      "verdict": "found",
+      "matched": [
+        "MR-ISO-041"
+      ],
+      "reason": "MR-ISO-041 states the same obligation: if a fault is found with the isolation permit, infield isolations, or the isolation board/satellite lock box, stop the task, treat the permit as void, and raise a new isolation permit and work permit."
+    },
+    {
+      "id": "H-MR-15",
+      "verdict": "found",
+      "matched": [
+        "MR-ISO-046",
+        "MR-ISO-047",
+        "MR-ISO-050"
+      ],
+      "reason": "MR-ISO-046 limits MCC and substation access and isolations to a competent, authorised Electrical Isolator within their authority. MR-ISO-047 requires the applicable isolation and tagging level (Master or Group), and MR-ISO-050 requires MCC induction and understanding of the installation where the work is done. Together they state the full obligation."
+    },
+    {
+      "id": "H-MR-16",
+      "verdict": "found",
+      "matched": [
+        "MR-ISO-048"
+      ],
+      "reason": "MR-ISO-048 requires an Electrical Isolator to hold a current and valid low voltage rescue and CPR certification, with certificate evidence."
+    },
+    {
+      "id": "H-MR-17",
+      "verdict": "found",
+      "matched": [
+        "MR-ISO-049"
+      ],
+      "reason": "MR-ISO-049 requires an Electrical Isolator to have completed arc flash awareness training, with training records as evidence."
+    },
+    {
+      "id": "H-MR-28",
+      "verdict": "found",
+      "matched": [
+        "MR-ISO-054",
+        "MR-ISO-064"
+      ],
+      "reason": "MR-ISO-064 states that emergency stop buttons, pull cords and vehicle ignition switches must not be used as isolation points, and MR-ISO-054 states that the orange transmission isolator switch must never be used to achieve positive isolation. Together they cover all four devices in the requirement."
+    },
+    {
+      "id": "H-MR-29",
+      "verdict": "found",
+      "matched": [
+        "MR-ISO-043",
+        "MR-ISO-056",
+        "MR-ISO-057",
+        "MR-ISO-058",
+        "MR-ISO-067",
+        "MR-ISO-074",
+        "MR-ISO-075"
+      ],
+      "reason": "MR-ISO-056 requires faulty equipment to be removed from service with an Out of Service tag left on until a competent authorised person has inspected it and deemed it safe to return. MR-ISO-057 covers tagging faulty equipment, and MR-ISO-058, MR-ISO-067 and MR-ISO-074 cover leaving or removing the tag only after that inspection and clearance. MR-ISO-043 and MR-ISO-075 also require an Out of Service tag to be placed and left when plant is unserviceable or work is incomplete."
+    },
+    {
+      "id": "H-MR-19",
+      "verdict": "found",
+      "matched": [
+        "MR-ISO-059"
+      ],
+      "reason": "MR-ISO-059 requires Lock Holders to pass the MRL Lock Holder Assessment, with a written assessment and a practical component demonstrating application of a personal danger lock and tag."
+    },
+    {
+      "id": "H-MR-26",
+      "verdict": "found",
+      "matched": [
+        "MR-ISO-022",
+        "MR-ISO-031",
+        "MR-ISO-033",
+        "MR-ISO-038",
+        "MR-ISO-040",
+        "MR-ISO-063",
+        "MR-ISO-064",
+        "MR-ISO-066",
+        "MR-ISO-068"
+      ],
+      "reason": "These items require each person working on plant to apply their own personal danger lock and tag, and MR-ISO-063 and MR-ISO-066 require that only the owner places or removes it."
+    },
+    {
+      "id": "H-MR-27",
+      "verdict": "partial",
+      "matched": [
+        "MR-ISO-020",
+        "MR-ISO-060",
+        "MR-ISO-063",
+        "MR-ISO-064"
+      ],
+      "reason": "Light-vehicle pre-starts by removing the ignition keys, and pre-starts by a Lock Holder-trained person, are covered, but no item states isolating mobile plant at the battery isolator with a personal lock."
+    },
+    {
+      "id": "H-MR-33",
+      "verdict": "found",
+      "matched": [
+        "MR-ISO-061",
+        "MR-ISO-063"
+      ],
+      "reason": "MR-ISO-061 requires issuing each person uniquely keyed personal danger locks and personal danger tags according to job role; MR-ISO-063 also requires a uniquely keyed personal danger lock with a personal danger tag."
+    },
+    {
+      "id": "H-MR-35",
+      "verdict": "partial",
+      "matched": [
+        "MR-ISO-062"
+      ],
+      "reason": "MR-ISO-062 records re-issue of a lost personal danger lock on the isolation lock register, but no item requires a register of the personal and master locks issued."
+    },
+    {
+      "id": "H-MR-25",
+      "verdict": "found",
+      "matched": [
+        "MR-ISO-019",
+        "MR-ISO-064",
+        "MR-ISO-068",
+        "MR-ISO-073"
+      ],
+      "reason": "MR-ISO-073 requires master isolation for smaller jobs (five or fewer) using a Master Isolation Lock and Tag on one six-hole scissor hasp per isolation point. MR-ISO-068 requires each person to fit their own Personal Danger Lock and Tag on that scissor hasp under the Master Isolation Officer and forbids working on a Master Isolation Lock alone. MR-ISO-019 and MR-ISO-064 add the master-isolation lock set and each worker applying their own lock under the Master Isolation Officer."
+    },
+    {
+      "id": "H-MR-40",
+      "verdict": "found",
+      "matched": [
+        "MR-ISO-065"
+      ],
+      "reason": "MR-ISO-065 states not to place a Personal Danger Tag or Lock on a damaged or not fully functional isolation point, to inform the supervisor, and to undertake a JHA so positive isolation can still be achieved."
+    },
+    {
+      "id": "H-MR-20",
+      "verdict": "found",
+      "matched": [
+        "MR-ISO-069",
+        "MR-ISO-071"
+      ],
+      "reason": "MR-ISO-071 requires the MRL Master Isolation In-Field Verification Assessment before anyone acts as a Master Isolation Officer and limits isolations to that officer's assigned area of control and authority. MR-ISO-069 also states that MIO duties may be performed only if the person is competent and authorised."
+    },
+    {
+      "id": "H-MR-34",
+      "verdict": "found",
+      "matched": [
+        "MR-ISO-068",
+        "MR-ISO-073"
+      ],
+      "reason": "MR-ISO-068 requires each person on a shared task to place their own lock on the scissor hasp, and MR-ISO-073 requires a six-hole scissor hasp at each isolation point so more than one lock can be applied."
+    },
+    {
+      "id": "H-MR-37",
+      "verdict": "found",
+      "matched": [
+        "MR-ISO-076",
+        "MR-ISO-019"
+      ],
+      "reason": "MR-ISO-076 requires the task-specific Isolation Verification form for a Master Isolation Officer isolation that needs more than one isolation, with each Lock Holder and the Master Isolation Officer initialling. MR-ISO-019 also requires an isolation verification form where master isolation covers multiple users or isolation points."
+    },
+    {
+      "id": "H-MR-21",
+      "verdict": "found",
+      "matched": [
+        "MR-ISO-078",
+        "MR-ISO-079",
+        "MR-ISO-081"
+      ],
+      "reason": "MR-ISO-079 limits energised-plant work to workers deemed competent and authorised. MR-ISO-078 requires that testing and commissioning be managed by a trained, competent Commissioning Controller, and MR-ISO-081 requires tagged controls to be operated only when that controller directs."
+    },
+    {
+      "id": "H-MR-30",
+      "verdict": "found",
+      "matched": [
+        "MR-ISO-077",
+        "MR-ISO-080",
+        "MR-ISO-081"
+      ],
+      "reason": "MR-ISO-081 restricts Commissioning Tags to commissioning and testing and requires exclusive control of the work area. MR-ISO-080 requires use only with a Work Instruction or comprehensive JHA, and MR-ISO-077 (with MR-ISO-081) forbids using the tag as an isolation or personal-isolation tag."
+    },
+    {
+      "id": "H-MR-31",
+      "verdict": "found",
+      "matched": [
+        "MR-ISO-083"
+      ],
+      "reason": "MR-ISO-083 states all three obligations for live work on MinRes mobile plant: a documented risk assessment, eliminating personnel from the live active footprint as far as practicable, and documenting the task in an approved Safe Work Instruction or a task-specific JHA."
+    },
+    {
+      "id": "H-MR-38",
+      "verdict": "found",
+      "matched": [
+        "MR-ISO-087",
+        "MR-ISO-088",
+        "MR-ISO-089"
+      ],
+      "reason": "MR-ISO-087 requires a Re-Torque Tag in the vehicle cab after a wheel or rim is changed, altered or fitted. MR-ISO-088 requires the completed tag to be handed to the maintenance supervisor and retained for audit, and MR-ISO-089 also requires Re-Torque Tags to be retained rather than destroyed with other used tags."
+    },
+    {
+      "id": "H-MR-22",
+      "verdict": "partial",
+      "matched": [
+        "MR-ISO-015",
+        "MR-ISO-016",
+        "MR-ISO-026",
+        "MR-ISO-031",
+        "MR-ISO-059",
+        "MR-ISO-063",
+        "MR-ISO-064",
+        "MR-ISO-068",
+        "MR-ISO-076"
+      ],
+      "reason": "Items require isolation instruction, training and demonstrated competency, and require workers to apply isolations under Master Isolation Officer, Permit Holder or group-isolation supervision. None require contractor workers to complete a procedure review, or state training-or-VOC as the condition for supervised isolating."
+    },
+    {
+      "id": "H-MR-23",
+      "verdict": "found",
+      "matched": [
+        "MR-ISO-091"
+      ],
+      "reason": "MR-ISO-091 states that workers must not operate or attempt to repair any plant and equipment unless they have been trained, deemed competent and authorised to do so."
+    },
+    {
+      "id": "H-MR-32",
+      "verdict": "partial",
+      "matched": [
+        "MR-ISO-090"
+      ],
+      "reason": "MR-ISO-090 requires isolation and tagging non-conformances to be reported immediately to the supervisor, but no item states that removing someone else's lock is investigated as an incident."
+    }
+  ],
+  "git": {
+    "commit": "426d931",
+    "dirty": false
+  },
+  "at": "2026-11-26T20:31:46+00:00"
+}

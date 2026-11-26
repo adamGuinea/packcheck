@@ -5,7 +5,7 @@ OpenAI models are still blocked (#39), and grok-4.7 reasons a lot, which makes i
 ## The short answer
 
 - **/ask: keep grok-4.7.** Every cheaper model got far fewer answers right: 44 to 53 of 79, against 68. That gap is much bigger than the ±2 between runs. At about 1 US cent a question, grok-4.7 is cheap enough for a demo.
-- **Extraction: keep grok-4.7.** On the Queensland Hydro guide grok-4-1-fast-reasoning was close (94% recall against 98%, for about 2 cents instead of 40). On the 35-page MinRes procedure it found 68% against 87% (#17), so the saving isn't worth it.
+- **Extraction: keep grok-4.7.** On the Queensland Hydro guide grok-4-1-fast-reasoning was close (94% recall against 98%, for about 2 cents instead of 40). On the 35-page MinRes procedure it found 66% against 85% (#17), so the saving isn't worth it.
 - **The non-reasoning models aren't good enough for either job.** They're very fast, but they get facts wrong, and one answered a question the pack can't answer.
 
 ## Prices (Azure retail price list, global deployments)
@@ -53,7 +53,7 @@ Same prompt (v4). Compared with grok-4.7's 52 items by text similarity, which is
 - **grok-4-1-fast-reasoning** followed every rule. It left out QH-003 (Category 1 contractors only, which isn't our supplier), and folded three "train drivers in ..." items into the heavy vehicle system items they belong to.
 - **The non-reasoning models** both ignored the page-ownership rule (the code's check caught all 13 repeats each, which is what REQ-5's check is for). They also produced items that aren't requirements: "Complete Section 1 only", or a questionnaire question copied as is. And they repeated heavy vehicle items in different words.
 
-**Recall against the hand-made lists (#17).** On Queensland Hydro: grok-4.7 98%, both 4.1 Fast models 94%, 4.20 86%. On MinRes, grok-4-1-fast-reasoning found 68% against grok-4.7's 87% (26 against 33 of 38), for about USD 0.05 instead of 1.50. So the cheap model holds up on a questionnaire but not on a long procedure, and **extraction stays on grok-4.7**.
+**Recall against the hand-made lists (#17).** On Queensland Hydro: grok-4.7 98%, both 4.1 Fast models 94%, 4.20 86%. On MinRes, grok-4-1-fast-reasoning found 66% against grok-4.7's 85% (27 against 35 of 41), for about USD 0.05 instead of 1.50. So the cheap model holds up on a questionnaire but not on a long procedure, and **extraction stays on grok-4.7**.
 
 The section below was written before that test: MinRes wasn't rerun with the cheaper models. It costs about USD 1.50 with grok-4.7, so a cheaper model would matter most there. It's the next thing to try if extraction moves.
 
