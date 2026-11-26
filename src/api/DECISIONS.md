@@ -87,3 +87,17 @@ It would also make questions about the old plan unanswerable (Q069), and a gap c
 **Decision.** An empty question, or one over 1,000 characters, is a 400 validation problem. A reply that isn't the JSON asked for is a 502 problem, not a made-up answer.
 
 **Why.** A caller can tell its own mistake from the model's. With a strict schema, a 502 should be rare, and when it happens it should be visible.
+
+## ASK-9 Prompt rules for complete answers, checked on questions they weren't tuned on (#15)
+
+**Decision.** Four general rules were added to the system prompt:
+- give a rule with its conditions (scope, timing, extra requirements, exceptions)
+- give every value a passage lists for what's asked
+- give each register entry with its details
+- when something is expired or missing, say whether a renewal appears and whether it's still assigned
+
+A rule against adding "extra details" was tried and dropped.
+
+**Why.** Every Gate 1 failure after #14 was a correct answer missing a fact (docs/gate1.md). With the rules, Gate 1 went from 13 to 20 of 20, and the other 59 questions from 46 to 48. Those 59 are the honest check, because the rules were written while looking at Gate 1 failures (EV-15). The "extra details" rule made those 59 worse (44), by cutting a document date one question needed, so it went.
+
+**Cost.** Answers are longer and Grok thinks a little more: about 25% more output tokens on the full set (86,559 against 69,713), and the median answer takes 10.7 s against 8.4 s.

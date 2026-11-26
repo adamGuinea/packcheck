@@ -2,7 +2,7 @@
 
 Where PackCheck is up to, what's blocked, and what comes next. **Read this first when picking the project up.** Update it whenever an issue closes or something gets blocked or unblocked.
 
-Last updated: 2026-11-26, #36 eval runner done.
+Last updated: 2026-11-26, #15 Gate 1 in progress: 20/20 on the latest run, waiting on a commit for the official saved run.
 
 ## Where we are
 
@@ -18,7 +18,7 @@ Phase 1 (corpus and ingestion) of three. Issues and milestones are on GitHub; ea
 | #13 | Swappable model client (Python `llm/`, .NET `Models/`) | Done |
 | #14 | POST /ask with citations | Done |
 | #36 | Eval runner for answers (`eval/run_qa.py`) | Done |
-| **#15** | **Gate 1: 20 questions, right page** | **Next.** First run: 11/20 pass |
+| **#15** | **Gate 1: 20 questions, right page** | **20/20 on the latest run** (unsaved). Official saved run after the prompt change is committed |
 | #16–#25, #37, #38 | Phase 2: requirements, gap checker, expiries, React app | Not started |
 | #26–#34 | Phase 3: full eval harness, model comparison, deploy, demo | Not started |
 
@@ -51,23 +51,17 @@ Vector search fixed most of the wording misses ("forklift" against "LF", "mobile
 
 ## What's next
 
-1. **#15 Gate 1.** Get all 20 Gate 1 questions passing on `uv run python eval/run_qa.py --gate1`, on a clean commit, and note what failed and why before Phase 2.
+1. **#15 Gate 1:** commit the prompt change (ASK-9), then run `uv run python eval/run_qa.py --gate1` on the clean commit so the result is saved in `eval/results/`, and close #15. Full write-up: [gate1.md](gate1.md).
+2. **Phase 2,** starting with requirement extraction (#16) and the gap checker (#18). The full Q&A set shows why the gap checker is needed: /ask takes documents at their word. It doesn't notice a blank signature (Q066), a SWMS that's listed but missing (Q061), an inspection with no certificate (Q051), or a plan that contradicts itself (Q060).
 
-**Where Gate 1 stands** (first scored run, 2026-11-26, Grok 4.7 answering and judging, not saved):
+**Latest scores** (2026-11-26, unsaved, Grok 4.7 answering and judging):
 
-| | Result |
-| --- | --- |
-| Passed | 11 / 20 |
-| Answerable (17) | 8 correct, 9 partial, 0 incorrect; right citation 17 / 17 |
-| Unanswerable (3) | 3 declined |
-| Unverified quotes | 0 |
-| Cost / speed | About USD 0.25 a run including the judge; median 10.5 s per answer |
+| | Gate 1 (20) | Other 59 | All 79 |
+| --- | --- | --- | --- |
+| Prompt after #14 | 13 | 46 | 59 |
+| Prompt with ASK-9 | **20** | **48** | **68** |
 
-Nothing is wrong. Every fail is a partial: a correct answer missing a fact the expected answer lists. They fall into three groups:
-
-- **The fact was in the passage, and the model left it out:** Q002 (products liability limit), Q014 ("and in IVH vehicles"), Q020 (report to the supervisor before the end of the shift), Q023 ("during the job"), Q026 (under a rescue plan), Q062 (40 L, EX-04, lock removed). The likely fix is the /ask prompt: include conditions, scope and exceptions, not just the headline fact.
-- **It needs a second document, or noticing something missing:** Q040 (Craig is still assigned to isolation work), Q048 (no renewal in the pack). The harder kind; it's what the gap checker will need too.
-- **The expected answer may be over-specified:** Q035 ("the Mount Varro A crew"). Review it rather than loosen the judge (EV-12).
+Expect about ±2 between runs. All unanswerable questions were declined in every run.
 
 Also open, any time: **#38** (human review of the pack, no Azure needed), and the user's **Billing support request for #39** (still worth sending, so the planned GPT models can be compared in #27).
 
@@ -81,6 +75,7 @@ Also open, any time: **#38** (human review of the pack, no Azure needed), and th
 | Topic | File |
 | --- | --- |
 | How the whole thing works, plus a glossary | [how-it-works.md](how-it-works.md) |
+| Gate 1: results, what failed and why | [gate1.md](gate1.md) |
 | Ingestion: parse, chunk, embed, index, search | [ingestion/README.md](../ingestion/README.md), [DECISIONS.md](../ingestion/DECISIONS.md) |
 | Model client (Python and .NET) | [llm/README.md](../llm/README.md), [DECISIONS.md](../llm/DECISIONS.md) |
 | Test data, retrieval and answer scoring | [eval/README.md](../eval/README.md), [DECISIONS.md](../eval/DECISIONS.md) |

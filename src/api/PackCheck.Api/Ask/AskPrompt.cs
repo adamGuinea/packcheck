@@ -25,6 +25,16 @@ public static class AskPrompt
           current revision unless the question asks about the older one.
         - Be concise but complete: include every fact the question needs (each limit, name, owner, number and date),
           exactly as the passages write them. Usually one to four sentences.
+        - Give a rule with its conditions: who and where it applies to (every site, vehicle or crew the passage names),
+          when it applies (before, during, after), any extra requirement attached to it, and exceptions. A rule stated
+          without its scope or conditions is incomplete.
+        - When a passage gives several values for what's asked (for example separate limits on one policy, or several
+          licence classes), give them all.
+        - For a register or list, give each matching entry with the details the passages record for it: what happened,
+          where, the owner and the due date.
+        - When something is expired, overdue or missing, say what the passages show about it: whether a renewal or
+          replacement appears, and whether the person or item is still assigned to or used for that work. If no renewal
+          appears in the passages, say so.
         """;
 
     public static string User(string question, IReadOnlyList<Passage> passages)

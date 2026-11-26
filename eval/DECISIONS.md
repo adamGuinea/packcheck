@@ -97,3 +97,9 @@ Why the test data and scoring work the way they do. Add a new entry rather than 
 **Decision.** `run_qa.py` sends HTTP requests to a running /ask rather than importing the .NET logic or re-creating it in Python.
 
 **Why.** It scores what a user would get: the same search, prompt, schema and citation checks. Nothing can drift between "what we evaluate" and "what we ship". Questions run 4 at a time, so a 20-question run takes about a minute.
+
+## EV-15 Tune on the failures you can see, judge on the questions you didn't (#15)
+
+**Decision.** When a prompt or setting is changed to fix failing questions, its effect is judged on the questions it wasn't changed for. For Gate 1 that's the other 59 questions, run before and after with `--all`.
+
+**Why.** Fixing the 20 Gate 1 questions while looking at their failures can teach to the test. In #15 the first set of prompt rules took Gate 1 from 13 to 19 but the other 59 from 46 to 44. One rule was helping the gate and hurting everything else. Only the held-out questions showed it. A change that helps the gate but not the rest isn't an improvement.
