@@ -2,7 +2,7 @@
 
 **The bar:** the 20 fixed Gate 1 questions (17 answerable, 3 unanswerable) each answered correctly with a right citation, and the 3 unanswerable ones declined. Scored by `uv run python eval/run_qa.py --gate1` (#36).
 
-**Where it stands (2026-11-26):** 20 / 20 on the latest run, on the prompt in `src/api/PackCheck.Api/Ask/AskPrompt.cs`. The official saved run, on a clean commit, goes in `eval/results/` once that prompt is committed. Until then the figures here are from unsaved runs.
+**Where it stands (2026-11-26):** the official saved run, on clean commit `6c07315`, scored **19 / 20** ([eval/results/2026-11-26-6c07315-gate1.json](../eval/results/2026-11-26-6c07315-gate1.json)). The one miss was Q020, a partial: the answer gave "within 24 hours" but left out reporting to the supervisor before the end of the shift. Q020 passed in runs 3 and 4 on the same kind of prompt, so this is the run-to-run spread, not a new fault. The right section was retrieved (passage 3), and every citation was right (17 / 17). Rerunning until it passes would be picking the best result, so the saved run stands as it is.
 
 Setup for every run below: hybrid search, 8 passages, Grok 4.7 answering and judging (`grok-4.7`), Cohere `embed-v-4-0` embeddings, check date 1 February 2027.
 
@@ -14,8 +14,9 @@ Setup for every run below: hybrid search, 8 passages, Grok 4.7 answering and jud
 | 2 | Same prompt, all questions | 13 | 46 | 59 |
 | 3 | + conditions, every value, registers, what's missing, "no extra details" | 19 | 44 | 63 |
 | 4 | Run 3 without "no extra details" | **20** | **48** | **68** |
+| 5 | Run 4's prompt, committed (`6c07315`), **official saved run** | **19** | not run | not run |
 
-Runs 1 and 2 used the same prompt and scored 11 and 13 on Gate 1. **Expect about ±2 between runs** (EV-10): Grok and the judge aren't deterministic, and borderline answers flip (Q035 passed in one run and was partial in another).
+Runs 1 and 2 used the same prompt and scored 11 and 13 on Gate 1; runs 4 and 5 used the same prompt and scored 20 and 19. **Expect about ±2 between runs** (EV-10): Grok and the judge aren't deterministic, and borderline answers flip (Q035 passed in one run and was partial in another).
 
 **Checking for teaching to the test.** The prompt was changed while looking at Gate 1 failures, so the other 59 questions are the honest check (EV-15). Run 3 fixed 6 Gate 1 questions but didn't help the rest (44 against 46). Its "no extra details" rule cost Q008 the issue date it needed. With that rule removed (run 4), the other 59 went to 48, so the remaining changes help in general, if only a little.
 
@@ -34,7 +35,7 @@ The Gate 1 failures before the fix were all **partial** answers: right, but miss
 
 | Kind | Questions | Cause | Fixed by |
 | --- | --- | --- | --- |
-| A rule given without its scope or conditions | Q014 ("and in IVH vehicles"), Q020 (report to the supervisor first), Q023 ("during the job"), Q026 (under a rescue plan) | The model gave the headline fact and dropped the rest | The conditions rule |
+| A rule given without its scope or conditions | Q014 ("and in IVH vehicles"), Q020 (report to the supervisor first), Q023 ("during the job"), Q026 (under a rescue plan) | The model gave the headline fact and dropped the rest | The conditions rule, mostly: Q020 slipped again in run 5 |
 | Only one of several values | Q002 (products liability limit) | Answered "public liability" literally | The every-value rule |
 | A register entry without its details | Q062 (40 L, EX-04, the lock removed) | Listed the entries, not what they were | The register rule |
 | Needs a second fact about status | Q040 (still assigned to isolation work), Q048 (no renewal in the pack) | Stopped at "expired" | The what's-missing rule |

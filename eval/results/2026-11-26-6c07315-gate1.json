@@ -1,0 +1,3118 @@
+{
+  "run": {
+    "at": "2026-11-26T05:43:26+00:00",
+    "subset": "gate1",
+    "question_ids": [
+      "Q002",
+      "Q004",
+      "Q009",
+      "Q012",
+      "Q014",
+      "Q016",
+      "Q020",
+      "Q023",
+      "Q026",
+      "Q035",
+      "Q037",
+      "Q040",
+      "Q048",
+      "Q049",
+      "Q052",
+      "Q059",
+      "Q062",
+      "Q070",
+      "Q073",
+      "Q074"
+    ],
+    "api": "http://localhost:5080",
+    "git": {
+      "commit": "6c07315",
+      "dirty": false
+    },
+    "check_date": "2027-02-01",
+    "models": {
+      "provider": "azure-openai",
+      "chat_deployment": "grok-4.7",
+      "embedding_deployment": "embed-v-4-0",
+      "embedding_dimensions": "1536",
+      "judge_deployment": "grok-4.7",
+      "models_reported_by_ask": [
+        "grok-4.7"
+      ]
+    },
+    "judged": true
+  },
+  "summary": {
+    "questions": 20,
+    "passed": 19,
+    "answerable": {
+      "n": 17,
+      "correct": 16,
+      "partial": 1,
+      "incorrect": 0,
+      "wrongly_declined": 0,
+      "right_citation": 17,
+      "passed": 16
+    },
+    "unanswerable": {
+      "n": 3,
+      "declined": 3,
+      "answered": 0
+    },
+    "unverified_quotes": 0,
+    "errors": 0,
+    "tokens": {
+      "ask_input": 52259,
+      "ask_output": 17292,
+      "ask_reasoning": 12855,
+      "judge_input": 6884,
+      "judge_output": 7285
+    },
+    "latency_ms": {
+      "median": 10412,
+      "max": 28186
+    }
+  },
+  "questions": [
+    {
+      "id": "Q002",
+      "category": "lookup",
+      "question": "What is the limit of liability on our public liability insurance?",
+      "answer": "$20,000,000 any one occurrence, with products liability also $20,000,000 any one occurrence and in the aggregate.",
+      "answerable": true,
+      "gate1": true,
+      "response": {
+        "question": "What is the limit of liability on our public liability insurance?",
+        "found": true,
+        "answer": "Public liability limit of liability is $20,000,000 any one occurrence (products liability is also $20,000,000 any one occurrence and in the aggregate) under policy SAMPLE-PL-2026-00417 for Isaac Valley Hydraulics Pty Ltd. The period of insurance ended at 4:00 pm 18/01/2027, so the cover is expired at the check date of 1 February 2027. No renewal appears in this pack.",
+        "citations": [
+          {
+            "file": "COC Public Liability 26-27.pdf",
+            "documentNumber": "SAMPLE-PL-2026-00417",
+            "title": "Certificate of Currency",
+            "revision": null,
+            "superseded": false,
+            "page": 1,
+            "sheet": null,
+            "section": "Certificate of Currency > Public and Products Liability Insurance",
+            "quote": "Limit of liability - public liability | $20,000,000 any one occurrence",
+            "quoteVerified": true
+          },
+          {
+            "file": "COC Public Liability 26-27.pdf",
+            "documentNumber": "SAMPLE-PL-2026-00417",
+            "title": "Certificate of Currency",
+            "revision": null,
+            "superseded": false,
+            "page": 1,
+            "sheet": null,
+            "section": "Certificate of Currency > Public and Products Liability Insurance",
+            "quote": "Period of insurance | From 4:00 pm 18/01/2026 to 4:00 pm 18/01/2027",
+            "quoteVerified": true
+          },
+          {
+            "file": "IMG_20260120_091547.jpg",
+            "documentNumber": "SAMPLE-PL-2026-00417",
+            "title": "Certificate of Currency",
+            "revision": null,
+            "superseded": false,
+            "page": 1,
+            "sheet": null,
+            "section": "Certificate of Currency > Public and Products Liability Insurance",
+            "quote": "Limit of liability - public liability | $20,000,000 any one occurrence",
+            "quoteVerified": true
+          }
+        ],
+        "retrieved": [
+          {
+            "number": 1,
+            "file": "COC Public Liability 26-27.pdf",
+            "page": 1,
+            "sheet": null,
+            "section": "Certificate of Currency > Public and Products Liability Insurance",
+            "superseded": false,
+            "score": 0.03306011110544205
+          },
+          {
+            "number": 2,
+            "file": "IMG_20260120_091547.jpg",
+            "page": 1,
+            "sheet": null,
+            "section": "Certificate of Currency > Public and Products Liability Insurance",
+            "superseded": false,
+            "score": 0.03306011110544205
+          },
+          {
+            "number": 3,
+            "file": "Motor Vehicle Insurance COC.pdf",
+            "page": 1,
+            "sheet": null,
+            "section": "Certificate of Currency > Motor Vehicle and Mobile Plant Insurance",
+            "superseded": false,
+            "score": 0.0320020467042923
+          },
+          {
+            "number": 4,
+            "file": "WorkCover COC.pdf",
+            "page": 1,
+            "sheet": null,
+            "section": "Certificate of Currency > Workers' Compensation Insurance",
+            "superseded": false,
+            "score": 0.03125
+          },
+          {
+            "number": 5,
+            "file": "D&A Policy.pdf",
+            "page": 1,
+            "sheet": null,
+            "section": "Drug and Alcohol Procedure > 2 The standard",
+            "superseded": false,
+            "score": 0.02877846732735634
+          },
+          {
+            "number": 6,
+            "file": "Internal Audit Report Aug 2026.docx",
+            "page": null,
+            "sheet": null,
+            "section": "Internal HSE Audit Report 2026 > 1 Summary",
+            "superseded": false,
+            "score": 0.027071520686149597
+          },
+          {
+            "number": 7,
+            "file": "fatigue procedure.docx",
+            "page": null,
+            "sheet": null,
+            "section": "Fatigue Management Procedure > 2 Scope",
+            "superseded": false,
+            "score": 0.026754073798656464
+          },
+          {
+            "number": 8,
+            "file": "IVH SMP Rev B FINAL.docx",
+            "page": null,
+            "sheet": null,
+            "section": "Safety Management Plan > 1 Purpose",
+            "superseded": false,
+            "score": 0.026387471705675125
+          }
+        ],
+        "usage": {
+          "model": "grok-4.7",
+          "inputTokens": 2486,
+          "outputTokens": 630,
+          "reasoningTokens": 433,
+          "searchMs": 2685,
+          "modelMs": 7455
+        },
+        "checkDate": "2027-02-01"
+      },
+      "judge": {
+        "verdict": "correct",
+        "missing": [],
+        "wrong": [],
+        "reason": "The answer includes both required limits exactly: $20,000,000 any one occurrence, and products liability $20,000,000 any one occurrence and in the aggregate. Extra policy and expiry details do not contradict those facts.",
+        "usage": {
+          "input_tokens": 405,
+          "output_tokens": 511
+        }
+      },
+      "score": {
+        "found": true,
+        "unverified_quotes": 0,
+        "outcome": "correct",
+        "passed": true,
+        "sources_cited": 1,
+        "sources": 1,
+        "right_citation": true,
+        "source_retrieved": true
+      }
+    },
+    {
+      "id": "Q004",
+      "category": "lookup",
+      "question": "What is our WorkCover policy number?",
+      "answer": "SAMPLE-WC-0012345.",
+      "answerable": true,
+      "gate1": true,
+      "response": {
+        "question": "What is our WorkCover policy number?",
+        "found": true,
+        "answer": "The WorkCover (workers' compensation) policy number is SAMPLE-WC-0012345, held by Isaac Valley Hydraulic Services Pty Ltd (ABN 00 000 000 017). The period of insurance is 01/07/2026 to 30/06/2027, which is current at the check date of 1 February 2027.",
+        "citations": [
+          {
+            "file": "WorkCover COC.pdf",
+            "documentNumber": "SAMPLE-WC-0012345",
+            "title": "Certificate of Currency",
+            "revision": null,
+            "superseded": false,
+            "page": 1,
+            "sheet": null,
+            "section": "Certificate of Currency > Workers' Compensation Insurance",
+            "quote": "Policy number | SAMPLE-WC-0012345",
+            "quoteVerified": true
+          },
+          {
+            "file": "WorkCover COC.pdf",
+            "documentNumber": "SAMPLE-WC-0012345",
+            "title": "Certificate of Currency",
+            "revision": null,
+            "superseded": false,
+            "page": 1,
+            "sheet": null,
+            "section": "Certificate of Currency > Workers' Compensation Insurance",
+            "quote": "Employer (policyholder) | Isaac Valley Hydraulic Services Pty Ltd",
+            "quoteVerified": true
+          },
+          {
+            "file": "WorkCover COC.pdf",
+            "documentNumber": "SAMPLE-WC-0012345",
+            "title": "Certificate of Currency",
+            "revision": null,
+            "superseded": false,
+            "page": 1,
+            "sheet": null,
+            "section": "Certificate of Currency > Workers' Compensation Insurance",
+            "quote": "Period of insurance | 01/07/2026 to 30/06/2027",
+            "quoteVerified": true
+          }
+        ],
+        "retrieved": [
+          {
+            "number": 1,
+            "file": "WorkCover COC.pdf",
+            "page": 1,
+            "sheet": null,
+            "section": "Certificate of Currency > Workers' Compensation Insurance",
+            "superseded": false,
+            "score": 0.03333333507180214
+          },
+          {
+            "number": 2,
+            "file": "Motor Vehicle Insurance COC.pdf",
+            "page": 1,
+            "sheet": null,
+            "section": "Certificate of Currency > Motor Vehicle and Mobile Plant Insurance",
+            "superseded": false,
+            "score": 0.03177805617451668
+          },
+          {
+            "number": 3,
+            "file": "HSE Policy signed.pdf",
+            "page": 1,
+            "sheet": null,
+            "section": "Health, Safety and Environment Policy > Our commitments",
+            "superseded": false,
+            "score": 0.03125763311982155
+          },
+          {
+            "number": 4,
+            "file": "IMG_20260120_091547.jpg",
+            "page": 1,
+            "sheet": null,
+            "section": "Certificate of Currency > Public and Products Liability Insurance",
+            "superseded": false,
+            "score": 0.03083491325378418
+          },
+          {
+            "number": 5,
+            "file": "COC Public Liability 26-27.pdf",
+            "page": 1,
+            "sheet": null,
+            "section": "Certificate of Currency > Public and Products Liability Insurance",
+            "superseded": false,
+            "score": 0.03079839050769806
+          },
+          {
+            "number": 6,
+            "file": "HSE Policy signed.pdf",
+            "page": 1,
+            "sheet": null,
+            "section": "Health, Safety and Environment Policy",
+            "superseded": false,
+            "score": 0.02955133654177189
+          },
+          {
+            "number": 7,
+            "file": "Emergency Response.docx",
+            "page": null,
+            "sheet": null,
+            "section": "Emergency Response Procedure",
+            "superseded": false,
+            "score": 0.02904040366411209
+          },
+          {
+            "number": 8,
+            "file": "HSE Policy signed.pdf",
+            "page": 1,
+            "sheet": null,
+            "section": "Health, Safety and Environment Policy > Everyone's responsibilities",
+            "superseded": false,
+            "score": 0.028629031032323837
+          }
+        ],
+        "usage": {
+          "model": "grok-4.7",
+          "inputTokens": 2628,
+          "outputTokens": 664,
+          "reasoningTokens": 503,
+          "searchMs": 2685,
+          "modelMs": 8000
+        },
+        "checkDate": "2027-02-01"
+      },
+      "judge": {
+        "verdict": "correct",
+        "missing": [],
+        "wrong": [],
+        "reason": "The answer includes the required WorkCover policy number SAMPLE-WC-0012345. Additional holder, ABN, and period details do not contradict the expected answer.",
+        "usage": {
+          "input_tokens": 358,
+          "output_tokens": 194
+        }
+      },
+      "score": {
+        "found": true,
+        "unverified_quotes": 0,
+        "outcome": "correct",
+        "passed": true,
+        "sources_cited": 1,
+        "sources": 1,
+        "right_citation": true,
+        "source_retrieved": true
+      }
+    },
+    {
+      "id": "Q009",
+      "category": "lookup",
+      "question": "What is the maximum shift length?",
+      "answer": "12 hours including travel within the site. Extensions need the Operations Manager's approval and never go beyond 14 hours.",
+      "answerable": true,
+      "gate1": true,
+      "response": {
+        "question": "What is the maximum shift length?",
+        "found": true,
+        "answer": "For all IVH workers on client sites, in the workshop and when driving for work, the maximum shift length is 12 hours, including travel within the site. Extensions are only with the Operations Manager's approval and never beyond 14 hours. Where a client's fatigue management plan sets stricter limits, the client's limits apply. The Fatigue Management Procedure (IVH-HSE-PRO-003 Rev A, next review 19/05/2027) is current at the check date of 1 February 2027.",
+        "citations": [
+          {
+            "file": "fatigue procedure.docx",
+            "documentNumber": "IVH-HSE-PRO-003",
+            "title": "Fatigue Management Procedure",
+            "revision": "A",
+            "superseded": false,
+            "page": null,
+            "sheet": null,
+            "section": "Fatigue Management Procedure > 2 Scope",
+            "quote": "All IVH workers, on client sites, in the workshop and when driving for work. Where a client's fatigue management plan sets stricter limits, the client's limits apply.",
+            "quoteVerified": true
+          },
+          {
+            "file": "fatigue procedure.docx",
+            "documentNumber": "IVH-HSE-PRO-003",
+            "title": "Fatigue Management Procedure",
+            "revision": "A",
+            "superseded": false,
+            "page": null,
+            "sheet": null,
+            "section": "Fatigue Management Procedure > 2 Scope",
+            "quote": "Maximum shift length | 12 hours, including travel within the site. Extensions only with the Operations Manager's approval, and never beyond 14 hours.",
+            "quoteVerified": true
+          },
+          {
+            "file": "fatigue procedure.docx",
+            "documentNumber": "IVH-HSE-PRO-003",
+            "title": "Fatigue Management Procedure",
+            "revision": "A",
+            "superseded": false,
+            "page": null,
+            "sheet": null,
+            "section": "Fatigue Management Procedure",
+            "quote": "Next review | 19/05/2027",
+            "quoteVerified": true
+          }
+        ],
+        "retrieved": [
+          {
+            "number": 1,
+            "file": "fatigue procedure.docx",
+            "page": null,
+            "sheet": null,
+            "section": "Fatigue Management Procedure > 2 Scope",
+            "superseded": false,
+            "score": 0.03333333507180214
+          },
+          {
+            "number": 2,
+            "file": "Toolbox talks Q4.pdf",
+            "page": 1,
+            "sheet": null,
+            "section": "Toolbox Talk Records - October to December 2026",
+            "superseded": false,
+            "score": 0.032786883413791656
+          },
+          {
+            "number": 3,
+            "file": "fatigue procedure.docx",
+            "page": null,
+            "sheet": null,
+            "section": "Fatigue Management Procedure > 4 Driving after work",
+            "superseded": false,
+            "score": 0.03009049780666828
+          },
+          {
+            "number": 4,
+            "file": "fatigue procedure.docx",
+            "page": null,
+            "sheet": null,
+            "section": "Fatigue Management Procedure > 6 Supervisor responsibilities",
+            "superseded": false,
+            "score": 0.029462365433573723
+          },
+          {
+            "number": 5,
+            "file": "HSE committee minutes Nov.docx",
+            "page": null,
+            "sheet": null,
+            "section": "HSE Committee Meeting Minutes – Q4 2026 > 3 Incidents since the last meeting",
+            "superseded": false,
+            "score": 0.029236022382974625
+          },
+          {
+            "number": 6,
+            "file": "IVH SMP Rev B FINAL.docx",
+            "page": null,
+            "sheet": null,
+            "section": "Safety Management Plan > 12 Health and fitness for work",
+            "superseded": false,
+            "score": 0.029206350445747375
+          },
+          {
+            "number": 7,
+            "file": "fatigue procedure.docx",
+            "page": null,
+            "sheet": null,
+            "section": "Fatigue Management Procedure",
+            "superseded": false,
+            "score": 0.029138512909412384
+          },
+          {
+            "number": 8,
+            "file": "prestart procedure v1.docx",
+            "page": null,
+            "sheet": null,
+            "section": "Vehicle and Plant Pre-start Procedure",
+            "superseded": false,
+            "score": 0.02903091162443161
+          }
+        ],
+        "usage": {
+          "model": "grok-4.7",
+          "inputTokens": 1864,
+          "outputTokens": 826,
+          "reasoningTokens": 603,
+          "searchMs": 2778,
+          "modelMs": 11208
+        },
+        "checkDate": "2027-02-01"
+      },
+      "judge": {
+        "verdict": "correct",
+        "missing": [],
+        "wrong": [],
+        "reason": "The answer includes the 12-hour maximum (including travel within the site), Operations Manager approval for extensions, and the 14-hour absolute limit. Extra scope and document details do not contradict the expected facts.",
+        "usage": {
+          "input_tokens": 404,
+          "output_tokens": 400
+        }
+      },
+      "score": {
+        "found": true,
+        "unverified_quotes": 0,
+        "outcome": "correct",
+        "passed": true,
+        "sources_cited": 1,
+        "sources": 1,
+        "right_citation": true,
+        "source_retrieved": true
+      }
+    },
+    {
+      "id": "Q012",
+      "category": "lookup",
+      "question": "When is a journey plan required?",
+      "answer": "For any work journey over 200 km one way, driven between sunset and sunrise, on unsealed roads outside a mine lease, or through areas with no mobile coverage.",
+      "answerable": true,
+      "gate1": true,
+      "response": {
+        "question": "When is a journey plan required?",
+        "found": true,
+        "answer": "A journey plan is required for any work journey that is longer than 200 km one way, or is driven between sunset and sunrise, or uses unsealed roads outside a mine lease, or crosses areas with no mobile coverage. Short trips between the workshop and Mount Varro, Ironbark Creek or Tindal Downs in daylight do not need a plan, but drivers must still follow the rules in section 4.",
+        "citations": [
+          {
+            "file": "Journey Management.docx",
+            "documentNumber": "IVH-HSE-PRO-004",
+            "title": "Journey Management Procedure",
+            "revision": "A",
+            "superseded": false,
+            "page": null,
+            "sheet": null,
+            "section": "Journey Management Procedure > 2 When a journey plan is needed",
+            "quote": "A journey plan is required for any work journey that:\n\nIs longer than 200 km one way, or\n\nIs driven between sunset and sunrise, or\n\nUses unsealed roads outside a mine lease, or\n\nCrosses areas with no mobile coverage.\n\nShort trips between the workshop and Mount Varro, Ironbark Creek or Tindal Downs in daylight do not need a plan, but drivers must still follow the rules in section 4.",
+            "quoteVerified": true
+          }
+        ],
+        "retrieved": [
+          {
+            "number": 1,
+            "file": "Journey Management.docx",
+            "page": null,
+            "sheet": null,
+            "section": "Journey Management Procedure > 2 When a journey plan is needed",
+            "superseded": false,
+            "score": 0.03333333507180214
+          },
+          {
+            "number": 2,
+            "file": "Journey Management.docx",
+            "page": null,
+            "sheet": null,
+            "section": "Journey Management Procedure > 3 Journey plan",
+            "superseded": false,
+            "score": 0.032786883413791656
+          },
+          {
+            "number": 3,
+            "file": "Journey Management.docx",
+            "page": null,
+            "sheet": null,
+            "section": "Journey Management Procedure",
+            "superseded": false,
+            "score": 0.032258063554763794
+          },
+          {
+            "number": 4,
+            "file": "Journey Management.docx",
+            "page": null,
+            "sheet": null,
+            "section": "Journey Management Procedure > 4 Driving rules",
+            "superseded": false,
+            "score": 0.0317460335791111
+          },
+          {
+            "number": 5,
+            "file": "IVH SMP Rev B FINAL.docx",
+            "page": null,
+            "sheet": null,
+            "section": "Safety Management Plan > 12 Health and fitness for work",
+            "superseded": false,
+            "score": 0.03100961446762085
+          },
+          {
+            "number": 6,
+            "file": "IVH SMP Rev B FINAL.docx",
+            "page": null,
+            "sheet": null,
+            "section": "Safety Management Plan",
+            "superseded": false,
+            "score": 0.03030998818576336
+          },
+          {
+            "number": 7,
+            "file": "Safety Management Plan 2024.docx",
+            "page": null,
+            "sheet": null,
+            "section": "Safety Management Plan",
+            "superseded": true,
+            "score": 0.03030303120613098
+          },
+          {
+            "number": 8,
+            "file": "Env Mgmt Plan.docx",
+            "page": null,
+            "sheet": null,
+            "section": "Environmental Management Plan",
+            "superseded": false,
+            "score": 0.027598019689321518
+          }
+        ],
+        "usage": {
+          "model": "grok-4.7",
+          "inputTokens": 1881,
+          "outputTokens": 1495,
+          "reasoningTokens": 1286,
+          "searchMs": 2685,
+          "modelMs": 16390
+        },
+        "checkDate": "2027-02-01"
+      },
+      "judge": {
+        "verdict": "correct",
+        "missing": [],
+        "wrong": [],
+        "reason": "The answer correctly lists every required condition (work journeys longer than 200 km one way, between sunset and sunrise, on unsealed roads outside a mine lease, or through areas with no mobile coverage). The extra note about certain short daylight trips is consistent and does not contradict the expected facts.",
+        "usage": {
+          "input_tokens": 392,
+          "output_tokens": 656
+        }
+      },
+      "score": {
+        "found": true,
+        "unverified_quotes": 0,
+        "outcome": "correct",
+        "passed": true,
+        "sources_cited": 1,
+        "sources": 1,
+        "right_citation": true,
+        "source_retrieved": true
+      }
+    },
+    {
+      "id": "Q014",
+      "category": "lookup",
+      "question": "What blood alcohol limit applies on mine sites?",
+      "answer": "0.00% blood alcohol concentration, on all client mine sites and in IVH vehicles.",
+      "answerable": true,
+      "gate1": true,
+      "response": {
+        "question": "What blood alcohol limit applies on mine sites?",
+        "found": true,
+        "answer": "On all client mine sites and in IVH vehicles, the blood alcohol limit is 0.00%. Where a client's limits or testing rules are stricter, the client's rules apply.",
+        "citations": [
+          {
+            "file": "D&A Policy.pdf",
+            "documentNumber": "IVH-HSE-PRO-007",
+            "title": "Drug and Alcohol Procedure",
+            "revision": "B",
+            "superseded": false,
+            "page": 1,
+            "sheet": null,
+            "section": "Drug and Alcohol Procedure > 2 The standard",
+            "quote": "On all client mine sites and in IVH vehicles, the limit is a blood alcohol concentration of 0.00%.",
+            "quoteVerified": true
+          },
+          {
+            "file": "D&A Policy.pdf",
+            "documentNumber": "IVH-HSE-PRO-007",
+            "title": "Drug and Alcohol Procedure",
+            "revision": "B",
+            "superseded": false,
+            "page": 1,
+            "sheet": null,
+            "section": "Drug and Alcohol Procedure > 2 The standard",
+            "quote": "Where a client's limits or testing rules are stricter, the client's rules apply.",
+            "quoteVerified": true
+          }
+        ],
+        "retrieved": [
+          {
+            "number": 1,
+            "file": "D&A Policy.pdf",
+            "page": 1,
+            "sheet": null,
+            "section": "Drug and Alcohol Procedure > 2 The standard",
+            "superseded": false,
+            "score": 0.03333333507180214
+          },
+          {
+            "number": 2,
+            "file": "D&A Policy.pdf",
+            "page": 1,
+            "sheet": null,
+            "section": "Drug and Alcohol Procedure",
+            "superseded": false,
+            "score": 0.032786883413791656
+          },
+          {
+            "number": 3,
+            "file": "HSE Policy signed.pdf",
+            "page": 1,
+            "sheet": null,
+            "section": "Health, Safety and Environment Policy > Our commitments",
+            "superseded": false,
+            "score": 0.03083491325378418
+          },
+          {
+            "number": 4,
+            "file": "D&A Policy.pdf",
+            "page": 1,
+            "sheet": null,
+            "section": "Drug and Alcohol Procedure > 3 Testing",
+            "superseded": false,
+            "score": 0.030621785670518875
+          },
+          {
+            "number": 5,
+            "file": "fatigue procedure.docx",
+            "page": null,
+            "sheet": null,
+            "section": "Fatigue Management Procedure > 2 Scope",
+            "superseded": false,
+            "score": 0.03053613007068634
+          },
+          {
+            "number": 6,
+            "file": "IVH SMP Rev B FINAL.docx",
+            "page": null,
+            "sheet": null,
+            "section": "Safety Management Plan > 2 Scope",
+            "superseded": false,
+            "score": 0.03015873208642006
+          },
+          {
+            "number": 7,
+            "file": "IVH SMP Rev B FINAL.docx",
+            "page": null,
+            "sheet": null,
+            "section": "Safety Management Plan > 12 Health and fitness for work",
+            "superseded": false,
+            "score": 0.029138512909412384
+          },
+          {
+            "number": 8,
+            "file": "Safety Management Plan 2024.docx",
+            "page": null,
+            "sheet": null,
+            "section": "Safety Management Plan > 1 Purpose",
+            "superseded": true,
+            "score": 0.027587518095970154
+          }
+        ],
+        "usage": {
+          "model": "grok-4.7",
+          "inputTokens": 1965,
+          "outputTokens": 640,
+          "reasoningTokens": 530,
+          "searchMs": 624,
+          "modelMs": 8870
+        },
+        "checkDate": "2027-02-01"
+      },
+      "judge": {
+        "verdict": "correct",
+        "missing": [],
+        "wrong": [],
+        "reason": "The answer states the required 0.00% limit on all client mine sites and in IVH vehicles. The added note about stricter client rules does not contradict the expected answer.",
+        "usage": {
+          "input_tokens": 333,
+          "output_tokens": 299
+        }
+      },
+      "score": {
+        "found": true,
+        "unverified_quotes": 0,
+        "outcome": "correct",
+        "passed": true,
+        "sources_cited": 1,
+        "sources": 1,
+        "right_citation": true,
+        "source_retrieved": true
+      }
+    },
+    {
+      "id": "Q016",
+      "category": "lookup",
+      "question": "When do we have to report an oil spill to the client?",
+      "answer": "Spills over 20 litres, or any spill that reaches water, must be reported to the client straight away.",
+      "answerable": true,
+      "gate1": true,
+      "response": {
+        "question": "When do we have to report an oil spill to the client?",
+        "found": true,
+        "answer": "On a client site, spills over 20 litres, or any spill reaching water, must be reported to the client straight away (every spill is also reported to the supervisor).",
+        "citations": [
+          {
+            "file": "Env Mgmt Plan.docx",
+            "documentNumber": "IVH-ENV-PLN-001",
+            "title": "Environmental Management Plan",
+            "revision": "A",
+            "superseded": false,
+            "page": null,
+            "sheet": null,
+            "section": "Environmental Management Plan > 4 Spill response",
+            "quote": "On a client site, report spills over 20 litres, or any spill reaching water, to the client straight away.",
+            "quoteVerified": true
+          }
+        ],
+        "retrieved": [
+          {
+            "number": 1,
+            "file": "Env Mgmt Plan.docx",
+            "page": null,
+            "sheet": null,
+            "section": "Environmental Management Plan > 4 Spill response",
+            "superseded": false,
+            "score": 0.03333333507180214
+          },
+          {
+            "number": 2,
+            "file": "IVH-HSE-PRO-005_Incident_Reporting.docx",
+            "page": null,
+            "sheet": null,
+            "section": "Incident Reporting and Investigation Procedure > 3 Reporting",
+            "superseded": false,
+            "score": 0.03154495730996132
+          },
+          {
+            "number": 3,
+            "file": "Emergency Response.docx",
+            "page": null,
+            "sheet": null,
+            "section": "Emergency Response Procedure > 3 Workshop emergencies",
+            "superseded": false,
+            "score": 0.03100961446762085
+          },
+          {
+            "number": 4,
+            "file": "IVH SMP Rev B FINAL.docx",
+            "page": null,
+            "sheet": null,
+            "section": "Safety Management Plan > 10 Incident reporting and investigation",
+            "superseded": false,
+            "score": 0.03083491325378418
+          },
+          {
+            "number": 5,
+            "file": "IVH-HSE-PRO-005_Incident_Reporting.docx",
+            "page": null,
+            "sheet": null,
+            "section": "Incident Reporting and Investigation Procedure > 1 Purpose",
+            "superseded": false,
+            "score": 0.03021353855729103
+          },
+          {
+            "number": 6,
+            "file": "Env Mgmt Plan.docx",
+            "page": null,
+            "sheet": null,
+            "section": "Environmental Management Plan > 3 Environmental aspects and controls",
+            "superseded": false,
+            "score": 0.03007688745856285
+          },
+          {
+            "number": 7,
+            "file": "IVH-HSE-PRO-005_Incident_Reporting.docx",
+            "page": null,
+            "sheet": null,
+            "section": "Incident Reporting and Investigation Procedure",
+            "superseded": false,
+            "score": 0.029709506779909134
+          },
+          {
+            "number": 8,
+            "file": "IVH-HSE-PRO-005_Incident_Reporting.docx",
+            "page": null,
+            "sheet": null,
+            "section": "Incident Reporting and Investigation Procedure > 6 Corrective actions",
+            "superseded": false,
+            "score": 0.02955133654177189
+          }
+        ],
+        "usage": {
+          "model": "grok-4.7",
+          "inputTokens": 1997,
+          "outputTokens": 604,
+          "reasoningTokens": 522,
+          "searchMs": 2430,
+          "modelMs": 9062
+        },
+        "checkDate": "2027-02-01"
+      },
+      "judge": {
+        "verdict": "correct",
+        "missing": [],
+        "wrong": [],
+        "reason": "The answer includes both required conditions (spills over 20 litres and any spill reaching water) and the requirement to report them to the client straight away. The added site qualifier and supervisor note do not contradict the expected facts.",
+        "usage": {
+          "input_tokens": 339,
+          "output_tokens": 341
+        }
+      },
+      "score": {
+        "found": true,
+        "unverified_quotes": 0,
+        "outcome": "correct",
+        "passed": true,
+        "sources_cited": 1,
+        "sources": 2,
+        "right_citation": true,
+        "source_retrieved": true
+      }
+    },
+    {
+      "id": "Q020",
+      "category": "lookup",
+      "question": "How quickly does an incident have to be entered in the incident register?",
+      "answer": "Within 24 hours (reported to the supervisor before the end of the shift).",
+      "answerable": true,
+      "gate1": true,
+      "response": {
+        "question": "How quickly does an incident have to be entered in the incident register?",
+        "found": true,
+        "answer": "The supervisor records all incidents, near misses and hazards in the Incident and Hazard Register (IVH-HSE-REG-002) within 24 hours. This is stated in the current Incident Reporting procedure (IVH-HSE-PRO-005 Rev B, next review 06/10/2027, current at the check date) and the Safety Management Plan.",
+        "citations": [
+          {
+            "file": "IVH-HSE-PRO-005_Incident_Reporting.docx",
+            "documentNumber": "IVH-HSE-PRO-005",
+            "title": "Incident Reporting and Investigation Procedure",
+            "revision": "B",
+            "superseded": false,
+            "page": null,
+            "sheet": null,
+            "section": "Incident Reporting and Investigation Procedure > 3 Reporting",
+            "quote": "The supervisor records the event in the Incident and Hazard Register (IVH-HSE-REG-002) within 24 hours.",
+            "quoteVerified": true
+          },
+          {
+            "file": "Incident Register.xlsx",
+            "documentNumber": "IVH-HSE-REG-002",
+            "title": "Incident and Hazard Register",
+            "revision": null,
+            "superseded": false,
+            "page": null,
+            "sheet": "Register",
+            "section": "Register",
+            "quote": "All incidents, near misses and hazards. Record within 24 hours.",
+            "quoteVerified": true
+          },
+          {
+            "file": "IVH SMP Rev B FINAL.docx",
+            "documentNumber": "IVH-HSE-PLN-001",
+            "title": "Safety Management Plan",
+            "revision": "B",
+            "superseded": false,
+            "page": null,
+            "sheet": null,
+            "section": "Safety Management Plan > 10 Incident reporting and investigation",
+            "quote": "record it in the Incident and Hazard Register (IVH-HSE-REG-002) within 24 hours.",
+            "quoteVerified": true
+          }
+        ],
+        "retrieved": [
+          {
+            "number": 1,
+            "file": "Incident Register.xlsx",
+            "page": null,
+            "sheet": "Register",
+            "section": "Register",
+            "superseded": false,
+            "score": 0.03279569745063782
+          },
+          {
+            "number": 2,
+            "file": "IVH-HSE-PRO-005_Incident_Reporting.docx",
+            "page": null,
+            "sheet": null,
+            "section": "Incident Reporting and Investigation Procedure > 1 Purpose",
+            "superseded": false,
+            "score": 0.03177805617451668
+          },
+          {
+            "number": 3,
+            "file": "IVH-HSE-PRO-005_Incident_Reporting.docx",
+            "page": null,
+            "sheet": null,
+            "section": "Incident Reporting and Investigation Procedure > 3 Reporting",
+            "superseded": false,
+            "score": 0.03159204125404358
+          },
+          {
+            "number": 4,
+            "file": "Incident Register.xlsx",
+            "page": null,
+            "sheet": "Register",
+            "section": "Register",
+            "superseded": false,
+            "score": 0.031054403632879257
+          },
+          {
+            "number": 5,
+            "file": "IVH-HSE-PRO-005_Incident_Reporting.docx",
+            "page": null,
+            "sheet": null,
+            "section": "Incident Reporting and Investigation Procedure",
+            "superseded": false,
+            "score": 0.03102453239262104
+          },
+          {
+            "number": 6,
+            "file": "IVH SMP Rev B FINAL.docx",
+            "page": null,
+            "sheet": null,
+            "section": "Safety Management Plan > 10 Incident reporting and investigation",
+            "superseded": false,
+            "score": 0.030886195600032806
+          },
+          {
+            "number": 7,
+            "file": "IVH-HSE-PRO-005_Incident_Reporting.docx",
+            "page": null,
+            "sheet": null,
+            "section": "Incident Reporting and Investigation Procedure > 6 Corrective actions",
+            "superseded": false,
+            "score": 0.03053613007068634
+          },
+          {
+            "number": 8,
+            "file": "Incident Register.xlsx",
+            "page": null,
+            "sheet": "Register",
+            "section": "Register",
+            "superseded": false,
+            "score": 0.030365770682692528
+          }
+        ],
+        "usage": {
+          "model": "grok-4.7",
+          "inputTokens": 2882,
+          "outputTokens": 433,
+          "reasoningTokens": 247,
+          "searchMs": 1715,
+          "modelMs": 7076
+        },
+        "checkDate": "2027-02-01"
+      },
+      "judge": {
+        "verdict": "partial",
+        "missing": [
+          "Reported to the supervisor before the end of the shift"
+        ],
+        "wrong": [],
+        "reason": "The answer correctly states entry in the register within 24 hours but omits the requirement to report the incident to the supervisor before the end of the shift.",
+        "usage": {
+          "input_tokens": 375,
+          "output_tokens": 640
+        }
+      },
+      "score": {
+        "found": true,
+        "unverified_quotes": 0,
+        "outcome": "partial",
+        "passed": false,
+        "sources_cited": 1,
+        "sources": 1,
+        "right_citation": true,
+        "source_retrieved": true
+      }
+    },
+    {
+      "id": "Q023",
+      "category": "lookup",
+      "question": "How long must a fire watch continue after hot work finishes?",
+      "answer": "At least 30 minutes after hot work ends (plus during the job).",
+      "answerable": true,
+      "gate1": true,
+      "response": {
+        "question": "How long must a fire watch continue after hot work finishes?",
+        "found": true,
+        "answer": "Under SWMS IVH-HSE-SWMS-004 Rev B (issued 20/07/2026, review due 20/07/2027 — current at 1 February 2027), a fire watch must continue during the job and for at least 30 minutes after hot work ends, with an extinguisher at hand. This applies to field welding, gouging and oxy-acetylene cutting on client mine sites (buckets, booms, trays and brackets on mobile plant) and is the responsibility of the fire watch.",
+        "citations": [
+          {
+            "file": "SWMS 004 hot work.docx",
+            "documentNumber": "IVH-HSE-SWMS-004",
+            "title": "SWMS: Hot Work – Field Welding and Cutting",
+            "revision": "B",
+            "superseded": false,
+            "page": null,
+            "sheet": null,
+            "section": "SWMS: Hot Work – Field Welding and Cutting > Safe Work Method Statement > Work steps, hazards and controls",
+            "quote": "Fire watch during the job and for at least 30 minutes after hot work ends; extinguisher at hand",
+            "quoteVerified": true
+          },
+          {
+            "file": "SWMS 004 hot work.docx",
+            "documentNumber": "IVH-HSE-SWMS-004",
+            "title": "SWMS: Hot Work – Field Welding and Cutting",
+            "revision": "B",
+            "superseded": false,
+            "page": null,
+            "sheet": null,
+            "section": "SWMS: Hot Work – Field Welding and Cutting > Safe Work Method Statement > Hot Work – Field Welding and Cutting",
+            "quote": "Work location | Client mine sites: buckets, booms, trays and brackets on mobile plant",
+            "quoteVerified": true
+          },
+          {
+            "file": "SWMS 004 hot work.docx",
+            "documentNumber": "IVH-HSE-SWMS-004",
+            "title": "SWMS: Hot Work – Field Welding and Cutting",
+            "revision": "B",
+            "superseded": false,
+            "page": null,
+            "sheet": null,
+            "section": "SWMS: Hot Work – Field Welding and Cutting > Safe Work Method Statement > Worker sign-on",
+            "quote": "Added 30-minute fire watch after hot work and ECU disconnection. Next review due 20/07/2027.",
+            "quoteVerified": true
+          }
+        ],
+        "retrieved": [
+          {
+            "number": 1,
+            "file": "SWMS 004 hot work.docx",
+            "page": null,
+            "sheet": null,
+            "section": "SWMS: Hot Work – Field Welding and Cutting > Safe Work Method Statement > How controls are monitored and reviewed",
+            "superseded": false,
+            "score": 0.03333333507180214
+          },
+          {
+            "number": 2,
+            "file": "SWMS 004 hot work.docx",
+            "page": null,
+            "sheet": null,
+            "section": "SWMS: Hot Work – Field Welding and Cutting > Safe Work Method Statement > Work steps, hazards and controls",
+            "superseded": false,
+            "score": 0.032786883413791656
+          },
+          {
+            "number": 3,
+            "file": "SWMS 004 hot work.docx",
+            "page": null,
+            "sheet": null,
+            "section": "SWMS: Hot Work – Field Welding and Cutting > Safe Work Method Statement > Worker sign-on",
+            "superseded": false,
+            "score": 0.032258063554763794
+          },
+          {
+            "number": 4,
+            "file": "SWMS 004 hot work.docx",
+            "page": null,
+            "sheet": null,
+            "section": "SWMS: Hot Work – Field Welding and Cutting > Safe Work Method Statement > Hot Work – Field Welding and Cutting",
+            "superseded": false,
+            "score": 0.03100961446762085
+          },
+          {
+            "number": 5,
+            "file": "fatigue procedure.docx",
+            "page": null,
+            "sheet": null,
+            "section": "Fatigue Management Procedure > 4 Driving after work",
+            "superseded": false,
+            "score": 0.03077651560306549
+          },
+          {
+            "number": 6,
+            "file": "Toolbox talks Q4.pdf",
+            "page": 1,
+            "sheet": null,
+            "section": "Toolbox Talk Records - October to December 2026 > 13/10/2026 - Fatigue and driving after long shifts",
+            "superseded": false,
+            "score": 0.03057890012860298
+          },
+          {
+            "number": 7,
+            "file": "SWMS 004 hot work.docx",
+            "page": null,
+            "sheet": null,
+            "section": "SWMS: Hot Work – Field Welding and Cutting > Safe Work Method Statement > Task description",
+            "superseded": false,
+            "score": 0.03053613007068634
+          },
+          {
+            "number": 8,
+            "file": "SWMS - Heights v3 FINAL (2).docx",
+            "page": null,
+            "sheet": null,
+            "section": "SWMS: Working at Heights on Mobile Plant > Safe Work Method Statement > How controls are monitored and reviewed",
+            "superseded": false,
+            "score": 0.02985074557363987
+          }
+        ],
+        "usage": {
+          "model": "grok-4.7",
+          "inputTokens": 2329,
+          "outputTokens": 768,
+          "reasoningTokens": 554,
+          "searchMs": 651,
+          "modelMs": 10089
+        },
+        "checkDate": "2027-02-01"
+      },
+      "judge": {
+        "verdict": "correct",
+        "missing": [],
+        "wrong": [],
+        "reason": "The answer states that a fire watch must continue during the job and for at least 30 minutes after hot work ends, matching the expected facts with no contradictions.",
+        "usage": {
+          "input_tokens": 408,
+          "output_tokens": 332
+        }
+      },
+      "score": {
+        "found": true,
+        "unverified_quotes": 0,
+        "outcome": "correct",
+        "passed": true,
+        "sources_cited": 1,
+        "sources": 1,
+        "right_citation": true,
+        "source_retrieved": true
+      }
+    },
+    {
+      "id": "Q026",
+      "category": "lookup",
+      "question": "How quickly must a worker be rescued after a fall arrest?",
+      "answer": "Within 10 minutes, under a rescue plan agreed before work starts.",
+      "answerable": true,
+      "gate1": true,
+      "response": {
+        "question": "How quickly must a worker be rescued after a fall arrest?",
+        "found": true,
+        "answer": "Under the SWMS for Working at Heights on Mobile Plant, after a fall arrest the worker must be rescued within 10 minutes. A rescue plan must be agreed before work starts, a rescue kit and EWP must be on site, and a second person must be present at all times; the supervisor is responsible.",
+        "citations": [
+          {
+            "file": "SWMS - Heights v3 FINAL (2).docx",
+            "documentNumber": "IVH-HSE-SWMS-001",
+            "title": "SWMS: Working at Heights on Mobile Plant",
+            "revision": "C",
+            "superseded": false,
+            "page": null,
+            "sheet": null,
+            "section": "SWMS: Working at Heights on Mobile Plant > Safe Work Method Statement > Risk rating",
+            "quote": "Rescue plan agreed before work starts; rescue kit and EWP on site; second person present at all times; worker rescued within 10 minutes",
+            "quoteVerified": true
+          }
+        ],
+        "retrieved": [
+          {
+            "number": 1,
+            "file": "fatigue procedure.docx",
+            "page": null,
+            "sheet": null,
+            "section": "Fatigue Management Procedure > 4 Driving after work",
+            "superseded": false,
+            "score": 0.03226646035909653
+          },
+          {
+            "number": 2,
+            "file": "D&A Policy.pdf",
+            "page": 1,
+            "sheet": null,
+            "section": "Drug and Alcohol Procedure > 2 The standard",
+            "superseded": false,
+            "score": 0.029462365433573723
+          },
+          {
+            "number": 3,
+            "file": "SWMS - Heights v3 FINAL (2).docx",
+            "page": null,
+            "sheet": null,
+            "section": "SWMS: Working at Heights on Mobile Plant > Safe Work Method Statement > Risk rating",
+            "superseded": false,
+            "score": 0.028294574469327927
+          },
+          {
+            "number": 4,
+            "file": "Hose SWMS.docx",
+            "page": null,
+            "sheet": null,
+            "section": "SWMS: Field Hose Replacement (High-pressure Fluid) > Safe Work Method Statement > Worker sign-on",
+            "superseded": false,
+            "score": 0.027863778173923492
+          },
+          {
+            "number": 5,
+            "file": "Isolation Procedure RevC.docx",
+            "page": null,
+            "sheet": null,
+            "section": "Isolation and Stored Energy Procedure > 3 Key rules",
+            "superseded": false,
+            "score": 0.027263008058071136
+          },
+          {
+            "number": 6,
+            "file": "SWMS 004 hot work.docx",
+            "page": null,
+            "sheet": null,
+            "section": "SWMS: Hot Work – Field Welding and Cutting > Safe Work Method Statement > Worker sign-on",
+            "superseded": false,
+            "score": 0.026500526815652847
+          },
+          {
+            "number": 7,
+            "file": "D&A Policy.pdf",
+            "page": 1,
+            "sheet": null,
+            "section": "Drug and Alcohol Procedure > 3 Testing",
+            "superseded": false,
+            "score": 0.02637362666428089
+          },
+          {
+            "number": 8,
+            "file": "SWMS - Heights v3 FINAL (2).docx",
+            "page": null,
+            "sheet": null,
+            "section": "SWMS: Working at Heights on Mobile Plant > Safe Work Method Statement > How controls are monitored and reviewed",
+            "superseded": false,
+            "score": 0.02546079456806183
+          }
+        ],
+        "usage": {
+          "model": "grok-4.7",
+          "inputTokens": 2268,
+          "outputTokens": 543,
+          "reasoningTokens": 429,
+          "searchMs": 639,
+          "modelMs": 7214
+        },
+        "checkDate": "2027-02-01"
+      },
+      "judge": {
+        "verdict": "correct",
+        "missing": [],
+        "wrong": [],
+        "reason": "The answer includes both required facts: rescue within 10 minutes and a rescue plan agreed before work starts. Extra site details do not contradict the expected answer.",
+        "usage": {
+          "input_tokens": 357,
+          "output_tokens": 287
+        }
+      },
+      "score": {
+        "found": true,
+        "unverified_quotes": 0,
+        "outcome": "correct",
+        "passed": true,
+        "sources_cited": 1,
+        "sources": 1,
+        "right_citation": true,
+        "source_retrieved": true
+      }
+    },
+    {
+      "id": "Q035",
+      "category": "people",
+      "question": "Who on the crew holds a current confined space ticket?",
+      "answer": "Luke Brennan, Ben Sorensen, Aisha Rahman, Ryan Teague and Kaylee Barnes (Mount Varro A crew), all current until 29/08/2027.",
+      "answerable": true,
+      "gate1": true,
+      "response": {
+        "question": "Who on the crew holds a current confined space ticket?",
+        "found": true,
+        "answer": "Five crew members hold a confined space entry ticket expiring 29/08/2027, which is current at the check date of 1 February 2027 (achieved 29/08/2025; valid for 2 years). They are W01 Luke Brennan (Field Supervisor / hydraulic fitter, Mount Varro A), W04 Ben Sorensen (Hydraulic fitter, Mount Varro A), W05 Aisha Rahman (Hydraulic fitter, Mount Varro A), W08 Ryan Teague (Boilermaker / welder, Mount Varro A) and W13 Kaylee Barnes (Trades assistant, Mount Varro A). Luke, Ben and Aisha also hold gas test atmospheres to the same date; Ryan and Kaylee hold confined space entry only. No other named worker has a confined space entry date.",
+        "citations": [
+          {
+            "file": "Training Matrix 2026 (current).xlsx",
+            "documentNumber": "IVH-HSE-REG-001",
+            "title": "Training and Competency Matrix",
+            "revision": "F",
+            "superseded": false,
+            "page": null,
+            "sheet": "Matrix",
+            "section": "Matrix",
+            "quote": "W01 | Luke Brennan | Field Supervisor / hydraulic fitter | Mount Varro A | 16/05/2027 | 09/03/2028 | 29/08/2027 | 29/08/2027 | 10/11/2027 | — | — | 12/11/2028 | HR",
+            "quoteVerified": true
+          },
+          {
+            "file": "Training Matrix 2026 (current).xlsx",
+            "documentNumber": "IVH-HSE-REG-001",
+            "title": "Training and Competency Matrix",
+            "revision": "F",
+            "superseded": false,
+            "page": null,
+            "sheet": "Matrix",
+            "section": "Matrix",
+            "quote": "W04 | Ben Sorensen | Hydraulic fitter | Mount Varro A | 03/07/2028 | 09/03/2028 | 29/08/2027 | 29/08/2027 | 10/11/2027 | — | — | — | C",
+            "quoteVerified": true
+          },
+          {
+            "file": "Training Matrix 2026 (current).xlsx",
+            "documentNumber": "IVH-HSE-REG-001",
+            "title": "Training and Competency Matrix",
+            "revision": "F",
+            "superseded": false,
+            "page": null,
+            "sheet": "Matrix",
+            "section": "Matrix",
+            "quote": "W05 | Aisha Rahman | Hydraulic fitter | Mount Varro A | 22/01/2029 | 09/03/2028 | 29/08/2027 | 29/08/2027 | 10/11/2027 | — | — | — | C",
+            "quoteVerified": true
+          },
+          {
+            "file": "Training Matrix 2026 (current).xlsx",
+            "documentNumber": "IVH-HSE-REG-001",
+            "title": "Training and Competency Matrix",
+            "revision": "F",
+            "superseded": false,
+            "page": null,
+            "sheet": "Matrix",
+            "section": "Matrix",
+            "quote": "W08 | Ryan Teague | Boilermaker / welder | Mount Varro A | 06/12/2027 | 09/03/2028 | 29/08/2027 | — | 10/11/2027 | — | — | — | HR",
+            "quoteVerified": true
+          },
+          {
+            "file": "Training Matrix 2026 (current).xlsx",
+            "documentNumber": "IVH-HSE-REG-001",
+            "title": "Training and Competency Matrix",
+            "revision": "F",
+            "superseded": false,
+            "page": null,
+            "sheet": "Matrix",
+            "section": "Matrix",
+            "quote": "W13 | Kaylee Barnes | Trades assistant | Mount Varro A | 09/09/2029 | 09/03/2028 | 29/08/2027 | — | 10/11/2027 | — | — | — | C",
+            "quoteVerified": true
+          },
+          {
+            "file": "CSE certs.pdf",
+            "documentNumber": "IVH-HSE-CERT-CS",
+            "title": "Statements of Attainment",
+            "revision": null,
+            "superseded": false,
+            "page": 1,
+            "sheet": null,
+            "section": "Statements of Attainment > Confined Space Entry and Gas Testing",
+            "quote": "SAMPLE-RTO-0042-1007 7 | Luke Brennan | Enter and work in confined spaces; Conduct gas testing of atmospheres | 29/08/2025",
+            "quoteVerified": true
+          },
+          {
+            "file": "CSE certs.pdf",
+            "documentNumber": "IVH-HSE-CERT-CS",
+            "title": "Statements of Attainment",
+            "revision": null,
+            "superseded": false,
+            "page": 1,
+            "sheet": null,
+            "section": "Statements of Attainment > Confined Space Entry and Gas Testing",
+            "quote": "SAMPLE-RTO-0042-1007 8 | Ben Sorensen | Enter and work in confined spaces; Conduct gas testing of atmospheres | 29/08/2025",
+            "quoteVerified": true
+          },
+          {
+            "file": "CSE certs.pdf",
+            "documentNumber": "IVH-HSE-CERT-CS",
+            "title": "Statements of Attainment",
+            "revision": null,
+            "superseded": false,
+            "page": 1,
+            "sheet": null,
+            "section": "Statements of Attainment > Confined Space Entry and Gas Testing",
+            "quote": "SAMPLE-RTO-0042-1007 9 | Aisha Rahman | Enter and work in confined spaces; Conduct gas testing of atmospheres | 29/08/2025",
+            "quoteVerified": true
+          },
+          {
+            "file": "CSE certs.pdf",
+            "documentNumber": "IVH-HSE-CERT-CS",
+            "title": "Statements of Attainment",
+            "revision": null,
+            "superseded": false,
+            "page": 1,
+            "sheet": null,
+            "section": "Statements of Attainment > Confined Space Entry and Gas Testing",
+            "quote": "SAMPLE-RTO-0042-1008 0 | Ryan Teague | Enter and work in confined spaces | 29/08/2025",
+            "quoteVerified": true
+          },
+          {
+            "file": "CSE certs.pdf",
+            "documentNumber": "IVH-HSE-CERT-CS",
+            "title": "Statements of Attainment",
+            "revision": null,
+            "superseded": false,
+            "page": 1,
+            "sheet": null,
+            "section": "Statements of Attainment > Confined Space Entry and Gas Testing",
+            "quote": "SAMPLE-RTO-0042-1008 1 | Kaylee Barnes | Enter and work in confined spaces | 29/08/2025",
+            "quoteVerified": true
+          },
+          {
+            "file": "CSE certs.pdf",
+            "documentNumber": "IVH-HSE-CERT-CS",
+            "title": "Statements of Attainment",
+            "revision": null,
+            "superseded": false,
+            "page": 1,
+            "sheet": null,
+            "section": "Statements of Attainment > Confined Space Entry and Gas Testing",
+            "quote": "The employer's refresher period for these competencies is 2 years.",
+            "quoteVerified": true
+          },
+          {
+            "file": "Training Matrix 2026 (current).xlsx",
+            "documentNumber": "IVH-HSE-REG-001",
+            "title": "Training and Competency Matrix",
+            "revision": "F",
+            "superseded": false,
+            "page": null,
+            "sheet": "Competency rules",
+            "section": "Competency rules",
+            "quote": "Confined space entry | RTO statement of attainment | 2 years",
+            "quoteVerified": true
+          },
+          {
+            "file": "Training Matrix 2026 (current).xlsx",
+            "documentNumber": "IVH-HSE-REG-001",
+            "title": "Training and Competency Matrix",
+            "revision": "F",
+            "superseded": false,
+            "page": null,
+            "sheet": "Matrix",
+            "section": "Matrix",
+            "quote": "Expiry dates shown. '—' = not held / not required for role.",
+            "quoteVerified": true
+          }
+        ],
+        "retrieved": [
+          {
+            "number": 1,
+            "file": "Training Matrix 2026 (current).xlsx",
+            "page": null,
+            "sheet": "Matrix",
+            "section": "Matrix",
+            "superseded": false,
+            "score": 0.03226646035909653
+          },
+          {
+            "number": 2,
+            "file": "Training Matrix 2026 (current).xlsx",
+            "page": null,
+            "sheet": "Task assignments",
+            "section": "Task assignments",
+            "superseded": false,
+            "score": 0.032258063554763794
+          },
+          {
+            "number": 3,
+            "file": "CSE certs.pdf",
+            "page": 1,
+            "sheet": null,
+            "section": "Statements of Attainment > Confined Space Entry and Gas Testing",
+            "superseded": false,
+            "score": 0.03205128386616707
+          },
+          {
+            "number": 4,
+            "file": "Training Matrix 2026 (current).xlsx",
+            "page": null,
+            "sheet": "Matrix",
+            "section": "Matrix",
+            "superseded": false,
+            "score": 0.03205128386616707
+          },
+          {
+            "number": 5,
+            "file": "IVH SMP Rev B FINAL.docx",
+            "page": null,
+            "sheet": null,
+            "section": "Safety Management Plan > 8 Training and competency",
+            "superseded": false,
+            "score": 0.03201844170689583
+          },
+          {
+            "number": 6,
+            "file": "Training Matrix 2026 (current).xlsx",
+            "page": null,
+            "sheet": "Competency rules",
+            "section": "Competency rules",
+            "superseded": false,
+            "score": 0.030330881476402283
+          },
+          {
+            "number": 7,
+            "file": "IVH SMP Rev B FINAL.docx",
+            "page": null,
+            "sheet": null,
+            "section": "Safety Management Plan",
+            "superseded": false,
+            "score": 0.03015873208642006
+          },
+          {
+            "number": 8,
+            "file": "Internal Audit Report Aug 2026.docx",
+            "page": null,
+            "sheet": null,
+            "section": "Internal HSE Audit Report 2026 > 2 What was sampled",
+            "superseded": false,
+            "score": 0.03007688745856285
+          }
+        ],
+        "usage": {
+          "model": "grok-4.7",
+          "inputTokens": 3378,
+          "outputTokens": 2032,
+          "reasoningTokens": 1203,
+          "searchMs": 4395,
+          "modelMs": 23791
+        },
+        "checkDate": "2027-02-01"
+      },
+      "judge": {
+        "verdict": "correct",
+        "missing": [],
+        "wrong": [],
+        "reason": "All five named Mount Varro A crew members and the current-until date 29/08/2027 are present; extra role and ticket details do not contradict the expected answer.",
+        "usage": {
+          "input_tokens": 486,
+          "output_tokens": 393
+        }
+      },
+      "score": {
+        "found": true,
+        "unverified_quotes": 0,
+        "outcome": "correct",
+        "passed": true,
+        "sources_cited": 2,
+        "sources": 2,
+        "right_citation": true,
+        "source_retrieved": true
+      }
+    },
+    {
+      "id": "Q037",
+      "category": "people",
+      "question": "Who is licensed to operate the crane truck?",
+      "answer": "Daniel Esposito, with high risk work licence classes VC, DG and RB (licence SAMPLE-HRW-004512, expires 14/08/2028).",
+      "answerable": true,
+      "gate1": true,
+      "response": {
+        "question": "Who is licensed to operate the crane truck?",
+        "found": true,
+        "answer": "Daniel Esposito (W12) is the only person who operates the crane truck. He holds High Risk Work Licence SAMPLE-HRW-004512 with classes VC (vehicle loading crane, capacity 10 metre-tonnes and above), DG (dogging) and RB (basic rigging), issued 14/08/2023 and expiring 14/08/2028, which is current at the check date of 1 February 2027.",
+        "citations": [
+          {
+            "file": "SWMS-005 Crane Truck Lifting.docx",
+            "documentNumber": "IVH-HSE-SWMS-005",
+            "title": "SWMS: Lifting with the Vehicle Loading Crane",
+            "revision": "B",
+            "superseded": false,
+            "page": null,
+            "sheet": null,
+            "section": "SWMS: Lifting with the Vehicle Loading Crane > Safe Work Method Statement > Task description",
+            "quote": "The crane is operated only by Daniel Esposito (W12), who also slings the loads.",
+            "quoteVerified": true
+          },
+          {
+            "file": "SWMS-005 Crane Truck Lifting.docx",
+            "documentNumber": "IVH-HSE-SWMS-005",
+            "title": "SWMS: Lifting with the Vehicle Loading Crane",
+            "revision": "B",
+            "superseded": false,
+            "page": null,
+            "sheet": null,
+            "section": "SWMS: Lifting with the Vehicle Loading Crane > Safe Work Method Statement > Task description",
+            "quote": "High risk work licence class VC to operate the crane; class DG or RB to sling loads and direct the operator",
+            "quoteVerified": true
+          },
+          {
+            "file": "Dan E HRWL.pdf",
+            "documentNumber": "SAMPLE-HRW-004512",
+            "title": "High Risk Work Licence",
+            "revision": null,
+            "superseded": false,
+            "page": 1,
+            "sheet": null,
+            "section": "High Risk Work Licence > Copy of licence card held on file",
+            "quote": "Licence holder | Daniel Esposito",
+            "quoteVerified": true
+          },
+          {
+            "file": "Dan E HRWL.pdf",
+            "documentNumber": "SAMPLE-HRW-004512",
+            "title": "High Risk Work Licence",
+            "revision": null,
+            "superseded": false,
+            "page": 1,
+            "sheet": null,
+            "section": "High Risk Work Licence > Copy of licence card held on file",
+            "quote": "Licence number | SAMPLE-HRW-004512",
+            "quoteVerified": true
+          },
+          {
+            "file": "Dan E HRWL.pdf",
+            "documentNumber": "SAMPLE-HRW-004512",
+            "title": "High Risk Work Licence",
+            "revision": null,
+            "superseded": false,
+            "page": 1,
+            "sheet": null,
+            "section": "High Risk Work Licence > Copy of licence card held on file",
+            "quote": "Licence classes | VC - Vehicle loading crane (capacity 10 metre-tonnes and above); DG - Dogging; RB - Basic rigging",
+            "quoteVerified": true
+          },
+          {
+            "file": "Dan E HRWL.pdf",
+            "documentNumber": "SAMPLE-HRW-004512",
+            "title": "High Risk Work Licence",
+            "revision": null,
+            "superseded": false,
+            "page": 1,
+            "sheet": null,
+            "section": "High Risk Work Licence > Copy of licence card held on file",
+            "quote": "Date of issue | 14/08/2023",
+            "quoteVerified": true
+          },
+          {
+            "file": "Dan E HRWL.pdf",
+            "documentNumber": "SAMPLE-HRW-004512",
+            "title": "High Risk Work Licence",
+            "revision": null,
+            "superseded": false,
+            "page": 1,
+            "sheet": null,
+            "section": "High Risk Work Licence > Copy of licence card held on file",
+            "quote": "Expiry date | 14/08/2028",
+            "quoteVerified": true
+          }
+        ],
+        "retrieved": [
+          {
+            "number": 1,
+            "file": "SWMS-005 Crane Truck Lifting.docx",
+            "page": null,
+            "sheet": null,
+            "section": "SWMS: Lifting with the Vehicle Loading Crane > Safe Work Method Statement > Task description",
+            "superseded": false,
+            "score": 0.03333333507180214
+          },
+          {
+            "number": 2,
+            "file": "SWMS-005 Crane Truck Lifting.docx",
+            "page": null,
+            "sheet": null,
+            "section": "SWMS: Lifting with the Vehicle Loading Crane > Safe Work Method Statement > Work steps, hazards and controls",
+            "superseded": false,
+            "score": 0.03151364624500275
+          },
+          {
+            "number": 3,
+            "file": "crane truck annual inspection 2026.pdf",
+            "page": 1,
+            "sheet": null,
+            "section": "Annual Inspection Certificate > Vehicle Loading Crane",
+            "superseded": false,
+            "score": 0.03125763311982155
+          },
+          {
+            "number": 4,
+            "file": "Dan E HRWL.pdf",
+            "page": 1,
+            "sheet": null,
+            "section": "High Risk Work Licence > Copy of licence card held on file",
+            "superseded": false,
+            "score": 0.030886195600032806
+          },
+          {
+            "number": 5,
+            "file": "SWMS-005 Crane Truck Lifting.docx",
+            "page": null,
+            "sheet": null,
+            "section": "SWMS: Lifting with the Vehicle Loading Crane > Safe Work Method Statement > How controls are monitored and reviewed",
+            "superseded": false,
+            "score": 0.03077651560306549
+          },
+          {
+            "number": 6,
+            "file": "crane truck annual inspection 2026.pdf",
+            "page": 1,
+            "sheet": null,
+            "section": "Annual Inspection Certificate > Items inspected",
+            "superseded": false,
+            "score": 0.030621785670518875
+          },
+          {
+            "number": 7,
+            "file": "SWMS-005 Crane Truck Lifting.docx",
+            "page": null,
+            "sheet": null,
+            "section": "SWMS: Lifting with the Vehicle Loading Crane > Safe Work Method Statement > Lifting with the Vehicle Loading Crane",
+            "superseded": false,
+            "score": 0.03057890012860298
+          },
+          {
+            "number": 8,
+            "file": "IMG_20250521_073010.jpg",
+            "page": 1,
+            "sheet": null,
+            "section": "Annual Inspection Certificate > Vehicle Loading Crane",
+            "superseded": false,
+            "score": 0.0295138880610466
+          }
+        ],
+        "usage": {
+          "model": "grok-4.7",
+          "inputTokens": 2389,
+          "outputTokens": 1208,
+          "reasoningTokens": 917,
+          "searchMs": 638,
+          "modelMs": 15470
+        },
+        "checkDate": "2027-02-01"
+      },
+      "judge": {
+        "verdict": "correct",
+        "missing": [],
+        "wrong": [],
+        "reason": "All key facts are present: Daniel Esposito holds HRW licence SAMPLE-HRW-004512 with classes VC, DG and RB, expiring 14/08/2028. Extra details do not contradict.",
+        "usage": {
+          "input_tokens": 406,
+          "output_tokens": 394
+        }
+      },
+      "score": {
+        "found": true,
+        "unverified_quotes": 0,
+        "outcome": "correct",
+        "passed": true,
+        "sources_cited": 1,
+        "sources": 2,
+        "right_citation": true,
+        "source_retrieved": true
+      }
+    },
+    {
+      "id": "Q040",
+      "category": "people",
+      "question": "Is Craig Mulholland's isolation competency current?",
+      "answer": "No. It expired on 04/12/2026, but he is still assigned to isolation and component change-out work.",
+      "answerable": true,
+      "gate1": true,
+      "response": {
+        "question": "Is Craig Mulholland's isolation competency current?",
+        "found": true,
+        "answer": "No. Craig Mulholland (W06, Diesel fitter (heavy plant), Mount Varro B) has an isolation competency expiry of 04/12/2026, which is expired at the check date of 1 February 2027. No renewal appears in the passages. He remains assigned to work requiring it: hydraulic system isolation and depressurisation (all field and workshop staff) and component change-out – cylinders and final drives (W06).",
+        "citations": [
+          {
+            "file": "Training Matrix 2026 (current).xlsx",
+            "documentNumber": "IVH-HSE-REG-001",
+            "title": "Training and Competency Matrix",
+            "revision": "F",
+            "superseded": false,
+            "page": null,
+            "sheet": "Matrix",
+            "section": "Matrix",
+            "quote": "W06 | Craig Mulholland | Diesel fitter (heavy plant) | Mount Varro B | 11/10/2027 | 15/06/2027 | — | — | 04/12/2026 | — | — | — | MR",
+            "quoteVerified": true
+          },
+          {
+            "file": "Training Matrix 2026 (current).xlsx",
+            "documentNumber": "IVH-HSE-REG-001",
+            "title": "Training and Competency Matrix",
+            "revision": "F",
+            "superseded": false,
+            "page": null,
+            "sheet": "Matrix",
+            "section": "Matrix",
+            "quote": "ID | Name | Role | Crew / base | Std 11 induction refresher due | Working at heights | Confined space entry | Gas test atmospheres | Isolation competency | HRWL class(es) | HRWL expiry | First aid HLTAID011 | Driver licence",
+            "quoteVerified": true
+          },
+          {
+            "file": "Training Matrix 2026 (current).xlsx",
+            "documentNumber": "IVH-HSE-REG-001",
+            "title": "Training and Competency Matrix",
+            "revision": "F",
+            "superseded": false,
+            "page": null,
+            "sheet": "Task assignments",
+            "section": "Task assignments",
+            "quote": "Hydraulic system isolation and depressurisation | Isolation competency | All field and workshop staff | IVH-HSE-SWMS-002",
+            "quoteVerified": true
+          },
+          {
+            "file": "Training Matrix 2026 (current).xlsx",
+            "documentNumber": "IVH-HSE-REG-001",
+            "title": "Training and Competency Matrix",
+            "revision": "F",
+            "superseded": false,
+            "page": null,
+            "sheet": "Task assignments",
+            "section": "Task assignments",
+            "quote": "Component change-out – cylinders and final drives | Isolation; working at heights | W01, W02, W04, W05, W06, W07 | IVH-HSE-SWMS-007",
+            "quoteVerified": true
+          }
+        ],
+        "retrieved": [
+          {
+            "number": 1,
+            "file": "SWMS-002 Hydraulic Isolation.docx",
+            "page": null,
+            "sheet": null,
+            "section": "SWMS: Hydraulic System Isolation and Depressurisation > Safe Work Method Statement > Competencies, permits and equipment",
+            "superseded": false,
+            "score": 0.032522473484277725
+          },
+          {
+            "number": 2,
+            "file": "Training Matrix 2026 (current).xlsx",
+            "page": null,
+            "sheet": "Competency rules",
+            "section": "Competency rules",
+            "superseded": false,
+            "score": 0.03229166567325592
+          },
+          {
+            "number": 3,
+            "file": "SWMS-002 Hydraulic Isolation.docx",
+            "page": null,
+            "sheet": null,
+            "section": "SWMS: Hydraulic System Isolation and Depressurisation > Safe Work Method Statement > Worker sign-on",
+            "superseded": false,
+            "score": 0.03177805617451668
+          },
+          {
+            "number": 4,
+            "file": "Isolation Procedure RevC.docx",
+            "page": null,
+            "sheet": null,
+            "section": "Isolation and Stored Energy Procedure > 7 Records",
+            "superseded": false,
+            "score": 0.0317540317773819
+          },
+          {
+            "number": 5,
+            "file": "SWMS-002 Hydraulic Isolation.docx",
+            "page": null,
+            "sheet": null,
+            "section": "SWMS: Hydraulic System Isolation and Depressurisation > Safe Work Method Statement > How controls are monitored and reviewed",
+            "superseded": false,
+            "score": 0.0313725508749485
+          },
+          {
+            "number": 6,
+            "file": "Training Matrix 2026 (current).xlsx",
+            "page": null,
+            "sheet": "Matrix",
+            "section": "Matrix",
+            "superseded": false,
+            "score": 0.03125763311982155
+          },
+          {
+            "number": 7,
+            "file": "Isolation Procedure RevC.docx",
+            "page": null,
+            "sheet": null,
+            "section": "Isolation and Stored Energy Procedure > 3 Key rules",
+            "superseded": false,
+            "score": 0.03102453239262104
+          },
+          {
+            "number": 8,
+            "file": "Training Matrix 2026 (current).xlsx",
+            "page": null,
+            "sheet": "Task assignments",
+            "section": "Task assignments",
+            "superseded": false,
+            "score": 0.02964426949620247
+          }
+        ],
+        "usage": {
+          "model": "grok-4.7",
+          "inputTokens": 3159,
+          "outputTokens": 1823,
+          "reasoningTokens": 1494,
+          "searchMs": 621,
+          "modelMs": 18469
+        },
+        "checkDate": "2027-02-01"
+      },
+      "judge": {
+        "verdict": "correct",
+        "missing": [],
+        "wrong": [],
+        "reason": "The answer correctly states the competency is not current, expired on 04/12/2026, and that he remains assigned to isolation and component change-out work.",
+        "usage": {
+          "input_tokens": 397,
+          "output_tokens": 353
+        }
+      },
+      "score": {
+        "found": true,
+        "unverified_quotes": 0,
+        "outcome": "correct",
+        "passed": true,
+        "sources_cited": 1,
+        "sources": 1,
+        "right_citation": true,
+        "source_retrieved": true
+      }
+    },
+    {
+      "id": "Q048",
+      "category": "date",
+      "question": "Is our public liability insurance current?",
+      "answer": "No. The certificate of currency covers 18/01/2026 to 18/01/2027, so it expired two weeks before the check date. There is no renewal in the pack.",
+      "answerable": true,
+      "gate1": true,
+      "response": {
+        "question": "Is our public liability insurance current?",
+        "found": true,
+        "answer": "No. Public and products liability policy SAMPLE-PL-2026-00417 for Isaac Valley Hydraulics Pty Ltd (ABN 00 000 000 017 (SAMPLE)) runs from 4:00 pm 18/01/2026 to 4:00 pm 18/01/2027, with public liability limited to $20,000,000 any one occurrence and products liability limited to $20,000,000 any one occurrence and in the aggregate. At the check date of 1 February 2027 that period has ended, so the cover is expired. No renewal or replacement certificate appears in this pack.",
+        "citations": [
+          {
+            "file": "COC Public Liability 26-27.pdf",
+            "documentNumber": "SAMPLE-PL-2026-00417",
+            "title": "Certificate of Currency",
+            "revision": null,
+            "superseded": false,
+            "page": 1,
+            "sheet": null,
+            "section": "Certificate of Currency > Public and Products Liability Insurance",
+            "quote": "Period of insurance | From 4:00 pm 18/01/2026 to 4:00 pm 18/01/2027",
+            "quoteVerified": true
+          },
+          {
+            "file": "COC Public Liability 26-27.pdf",
+            "documentNumber": "SAMPLE-PL-2026-00417",
+            "title": "Certificate of Currency",
+            "revision": null,
+            "superseded": false,
+            "page": 1,
+            "sheet": null,
+            "section": "Certificate of Currency > Public and Products Liability Insurance",
+            "quote": "Limit of liability - public liability | $20,000,000 any one occurrence",
+            "quoteVerified": true
+          },
+          {
+            "file": "COC Public Liability 26-27.pdf",
+            "documentNumber": "SAMPLE-PL-2026-00417",
+            "title": "Certificate of Currency",
+            "revision": null,
+            "superseded": false,
+            "page": 1,
+            "sheet": null,
+            "section": "Certificate of Currency > Public and Products Liability Insurance",
+            "quote": "Limit of liability - products liability | $20,000,000 any one occurrence and in the aggregate for the period of insurance",
+            "quoteVerified": true
+          },
+          {
+            "file": "IMG_20260120_091547.jpg",
+            "documentNumber": "SAMPLE-PL-2026-00417",
+            "title": "Certificate of Currency",
+            "revision": null,
+            "superseded": false,
+            "page": 1,
+            "sheet": null,
+            "section": "Certificate of Currency > Public and Products Liability Insurance",
+            "quote": "Period of insurance | From 4:00 pm 18/01/2026 to 4:00 pm 18/01/2027",
+            "quoteVerified": true
+          }
+        ],
+        "retrieved": [
+          {
+            "number": 1,
+            "file": "COC Public Liability 26-27.pdf",
+            "page": 1,
+            "sheet": null,
+            "section": "Certificate of Currency > Public and Products Liability Insurance",
+            "superseded": false,
+            "score": 0.03306011110544205
+          },
+          {
+            "number": 2,
+            "file": "IMG_20260120_091547.jpg",
+            "page": 1,
+            "sheet": null,
+            "section": "Certificate of Currency > Public and Products Liability Insurance",
+            "superseded": false,
+            "score": 0.03306011110544205
+          },
+          {
+            "number": 3,
+            "file": "Motor Vehicle Insurance COC.pdf",
+            "page": 1,
+            "sheet": null,
+            "section": "Certificate of Currency > Motor Vehicle and Mobile Plant Insurance",
+            "superseded": false,
+            "score": 0.0320020467042923
+          },
+          {
+            "number": 4,
+            "file": "WorkCover COC.pdf",
+            "page": 1,
+            "sheet": null,
+            "section": "Certificate of Currency > Workers' Compensation Insurance",
+            "superseded": false,
+            "score": 0.0317540317773819
+          },
+          {
+            "number": 5,
+            "file": "Internal Audit Report Aug 2026.docx",
+            "page": null,
+            "sheet": null,
+            "section": "Internal HSE Audit Report 2026 > 1 Summary",
+            "superseded": false,
+            "score": 0.03009049780666828
+          },
+          {
+            "number": 6,
+            "file": "Training Matrix 2026 (current).xlsx",
+            "page": null,
+            "sheet": "Matrix",
+            "section": "Matrix",
+            "superseded": false,
+            "score": 0.02964426949620247
+          },
+          {
+            "number": 7,
+            "file": "Internal Audit Report Aug 2026.docx",
+            "page": null,
+            "sheet": null,
+            "section": "Internal HSE Audit Report 2026 > 2 What was sampled",
+            "superseded": false,
+            "score": 0.027236653491854668
+          },
+          {
+            "number": 8,
+            "file": "Emergency Response.docx",
+            "page": null,
+            "sheet": null,
+            "section": "Emergency Response Procedure > 4 Vehicle breakdown or crash",
+            "superseded": false,
+            "score": 0.027120493352413177
+          }
+        ],
+        "usage": {
+          "model": "grok-4.7",
+          "inputTokens": 3241,
+          "outputTokens": 832,
+          "reasoningTokens": 554,
+          "searchMs": 625,
+          "modelMs": 8968
+        },
+        "checkDate": "2027-02-01"
+      },
+      "judge": {
+        "verdict": "correct",
+        "missing": [],
+        "wrong": [],
+        "reason": "The answer correctly says the cover is not current, gives the 18/01/2026–18/01/2027 period, shows it had ended by the 1 February 2027 check date (two weeks after expiry), and states no renewal is in the pack.",
+        "usage": {
+          "input_tokens": 446,
+          "output_tokens": 759
+        }
+      },
+      "score": {
+        "found": true,
+        "unverified_quotes": 0,
+        "outcome": "correct",
+        "passed": true,
+        "sources_cited": 1,
+        "sources": 1,
+        "right_citation": true,
+        "source_retrieved": true
+      }
+    },
+    {
+      "id": "Q049",
+      "category": "date",
+      "question": "What period does the WorkCover policy cover?",
+      "answer": "01/07/2026 to 30/06/2027.",
+      "answerable": true,
+      "gate1": true,
+      "response": {
+        "question": "What period does the WorkCover policy cover?",
+        "found": true,
+        "answer": "The WorkCover workers' compensation policy (SAMPLE-WC-0012345, employer Isaac Valley Hydraulic Services Pty Ltd) covers the period of insurance 01/07/2026 to 30/06/2027. At the check date of 1 February 2027 that period is current.",
+        "citations": [
+          {
+            "file": "WorkCover COC.pdf",
+            "documentNumber": "SAMPLE-WC-0012345",
+            "title": "Certificate of Currency",
+            "revision": null,
+            "superseded": false,
+            "page": 1,
+            "sheet": null,
+            "section": "Certificate of Currency > Workers' Compensation Insurance",
+            "quote": "Period of insurance | 01/07/2026 to 30/06/2027",
+            "quoteVerified": true
+          }
+        ],
+        "retrieved": [
+          {
+            "number": 1,
+            "file": "WorkCover COC.pdf",
+            "page": 1,
+            "sheet": null,
+            "section": "Certificate of Currency > Workers' Compensation Insurance",
+            "superseded": false,
+            "score": 0.03333333507180214
+          },
+          {
+            "number": 2,
+            "file": "IMG_20260120_091547.jpg",
+            "page": 1,
+            "sheet": null,
+            "section": "Certificate of Currency > Public and Products Liability Insurance",
+            "superseded": false,
+            "score": 0.03131881356239319
+          },
+          {
+            "number": 3,
+            "file": "COC Public Liability 26-27.pdf",
+            "page": 1,
+            "sheet": null,
+            "section": "Certificate of Currency > Public and Products Liability Insurance",
+            "superseded": false,
+            "score": 0.03128054738044739
+          },
+          {
+            "number": 4,
+            "file": "Motor Vehicle Insurance COC.pdf",
+            "page": 1,
+            "sheet": null,
+            "section": "Certificate of Currency > Motor Vehicle and Mobile Plant Insurance",
+            "superseded": false,
+            "score": 0.03125763311982155
+          },
+          {
+            "number": 5,
+            "file": "HSE Policy signed.pdf",
+            "page": 1,
+            "sheet": null,
+            "section": "Health, Safety and Environment Policy > Our commitments",
+            "superseded": false,
+            "score": 0.03125
+          },
+          {
+            "number": 6,
+            "file": "HSE Policy signed.pdf",
+            "page": 1,
+            "sheet": null,
+            "section": "Health, Safety and Environment Policy",
+            "superseded": false,
+            "score": 0.03109932318329811
+          },
+          {
+            "number": 7,
+            "file": "Training Matrix 2026 (current).xlsx",
+            "page": null,
+            "sheet": "Competency rules",
+            "section": "Competency rules",
+            "superseded": false,
+            "score": 0.027106227353215218
+          },
+          {
+            "number": 8,
+            "file": "Emergency Response.docx",
+            "page": null,
+            "sheet": null,
+            "section": "Emergency Response Procedure",
+            "superseded": false,
+            "score": 0.026584506034851074
+          }
+        ],
+        "usage": {
+          "model": "grok-4.7",
+          "inputTokens": 2702,
+          "outputTokens": 453,
+          "reasoningTokens": 350,
+          "searchMs": 958,
+          "modelMs": 6268
+        },
+        "checkDate": "2027-02-01"
+      },
+      "judge": {
+        "verdict": "correct",
+        "missing": [],
+        "wrong": [],
+        "reason": "The answer states the policy period as 01/07/2026 to 30/06/2027, matching the expected answer, with no contradictions.",
+        "usage": {
+          "input_tokens": 354,
+          "output_tokens": 258
+        }
+      },
+      "score": {
+        "found": true,
+        "unverified_quotes": 0,
+        "outcome": "correct",
+        "passed": true,
+        "sources_cited": 1,
+        "sources": 1,
+        "right_citation": true,
+        "source_retrieved": true
+      }
+    },
+    {
+      "id": "Q052",
+      "category": "date",
+      "question": "When is the gas detector SE-01 due for calibration?",
+      "answer": "It was due on 12/01/2027 (last calibrated 12/07/2026), so it is overdue at the check date.",
+      "answerable": true,
+      "gate1": true,
+      "response": {
+        "question": "When is the gas detector SE-01 due for calibration?",
+        "found": true,
+        "answer": "SE-01 (4-gas detector O2/LEL/CO/H2S, serial SAMPLE-GD-1101, Mount Varro A) is due for calibration on 12/01/2027 (last done 12/07/2026, 6-month interval). At the check date of 1 February 2027 that due date is overdue. The register still shows it In service, and no later calibration or renewal appears in the pack.",
+        "citations": [
+          {
+            "file": "plant register.xlsx",
+            "documentNumber": "IVH-HSE-REG-003",
+            "title": "Plant and Equipment Register",
+            "revision": null,
+            "superseded": false,
+            "page": null,
+            "sheet": "Safety equipment",
+            "section": "Safety equipment",
+            "quote": "SE-01 | 4-gas detector (O2 / LEL / CO / H2S) | SAMPLE-GD-1101 | Mount Varro A | Calibration | 12/07/2026 | 12/01/2027 | 6 months | In service",
+            "quoteVerified": true
+          }
+        ],
+        "retrieved": [
+          {
+            "number": 1,
+            "file": "plant register.xlsx",
+            "page": null,
+            "sheet": "Safety equipment",
+            "section": "Safety equipment",
+            "superseded": false,
+            "score": 0.03333333507180214
+          },
+          {
+            "number": 2,
+            "file": "Incident Register.xlsx",
+            "page": null,
+            "sheet": "Register",
+            "section": "Register",
+            "superseded": false,
+            "score": 0.03226646035909653
+          },
+          {
+            "number": 3,
+            "file": "Chem register + SDS list.xlsx",
+            "page": null,
+            "sheet": "Register",
+            "section": "Register",
+            "superseded": false,
+            "score": 0.03125
+          },
+          {
+            "number": 4,
+            "file": "CSE certs.pdf",
+            "page": 1,
+            "sheet": null,
+            "section": "Statements of Attainment > Confined Space Entry and Gas Testing",
+            "superseded": false,
+            "score": 0.03083491325378418
+          },
+          {
+            "number": 5,
+            "file": "plant register.xlsx",
+            "page": null,
+            "sheet": "Plant",
+            "section": "Plant",
+            "superseded": false,
+            "score": 0.030365770682692528
+          },
+          {
+            "number": 6,
+            "file": "Internal Audit Report Aug 2026.docx",
+            "page": null,
+            "sheet": null,
+            "section": "Internal HSE Audit Report 2026 > 2 What was sampled",
+            "superseded": false,
+            "score": 0.029213953763246536
+          },
+          {
+            "number": 7,
+            "file": "plant register.xlsx",
+            "page": null,
+            "sheet": "Plant",
+            "section": "Plant",
+            "superseded": false,
+            "score": 0.028177224099636078
+          },
+          {
+            "number": 8,
+            "file": "Training Matrix 2026 (current).xlsx",
+            "page": null,
+            "sheet": "Matrix",
+            "section": "Matrix",
+            "superseded": false,
+            "score": 0.02765151485800743
+          }
+        ],
+        "usage": {
+          "model": "grok-4.7",
+          "inputTokens": 4633,
+          "outputTokens": 531,
+          "reasoningTokens": 354,
+          "searchMs": 1526,
+          "modelMs": 6767
+        },
+        "checkDate": "2027-02-01"
+      },
+      "judge": {
+        "verdict": "correct",
+        "missing": [],
+        "wrong": [],
+        "reason": "All key facts are present: due 12/01/2027, last calibrated 12/07/2026, and overdue at the check date. Extra details do not contradict.",
+        "usage": {
+          "input_tokens": 409,
+          "output_tokens": 628
+        }
+      },
+      "score": {
+        "found": true,
+        "unverified_quotes": 0,
+        "outcome": "correct",
+        "passed": true,
+        "sources_cited": 1,
+        "sources": 1,
+        "right_citation": true,
+        "source_retrieved": true
+      }
+    },
+    {
+      "id": "Q059",
+      "category": "cross_doc",
+      "question": "Do the isolation procedure and the isolation SWMS agree on who applies personal locks?",
+      "answer": "No. The isolation procedure says every person applies their own lock and no one applies a lock on behalf of another. SWMS-002 has the supervisor apply one crew lock on behalf of the crew.",
+      "answerable": true,
+      "gate1": true,
+      "response": {
+        "question": "Do the isolation procedure and the isolation SWMS agree on who applies personal locks?",
+        "found": true,
+        "answer": "No. They do not agree. IVH-HSE-PRO-002 Rev C (issued 09/02/2026, next review 09/02/2027 — current at 1 February 2027) requires every person who works on isolated plant to apply their own personal danger lock and tag (to each isolation point or a group lockbox), and states that no one applies or removes a lock on behalf of another person; the field supervisor applies their own lock only if they are also working on the plant. A personal lock may be removed by someone else only if the owner cannot be found, and only with Operations Manager and client site supervisor approval after confirming the person is not on or near the plant. IVH-HSE-SWMS-002 Rev B instead has the supervisor apply the crew lock and danger tag to the group lockbox on behalf of the crew, with crew members only signing the isolation sheet. No SWMS revision date or renewal aligning it with Rev C appears in the pack.",
+        "citations": [
+          {
+            "file": "Isolation Procedure RevC.docx",
+            "documentNumber": "IVH-HSE-PRO-002",
+            "title": "Isolation and Stored Energy Procedure",
+            "revision": "C",
+            "superseded": false,
+            "page": null,
+            "sheet": null,
+            "section": "Isolation and Stored Energy Procedure > 3 Key rules",
+            "quote": "Every person who works on isolated plant applies their own personal danger lock and tag, and removes it themselves when they finish. No one applies or removes a lock on behalf of another person.",
+            "quoteVerified": true
+          },
+          {
+            "file": "Isolation Procedure RevC.docx",
+            "documentNumber": "IVH-HSE-PRO-002",
+            "title": "Isolation and Stored Energy Procedure",
+            "revision": "C",
+            "superseded": false,
+            "page": null,
+            "sheet": null,
+            "section": "Isolation and Stored Energy Procedure > 3 Key rules",
+            "quote": "The supervisor applies their own personal lock if they are also working on the plant.",
+            "quoteVerified": true
+          },
+          {
+            "file": "Isolation Procedure RevC.docx",
+            "documentNumber": "IVH-HSE-PRO-002",
+            "title": "Isolation and Stored Energy Procedure",
+            "revision": "C",
+            "superseded": false,
+            "page": null,
+            "sheet": null,
+            "section": "Isolation and Stored Energy Procedure > 5 Isolation steps",
+            "quote": "each worker applies their personal danger lock and tag to each isolation point, or to a group lockbox holding the isolation keys.",
+            "quoteVerified": true
+          },
+          {
+            "file": "Isolation Procedure RevC.docx",
+            "documentNumber": "IVH-HSE-PRO-002",
+            "title": "Isolation and Stored Energy Procedure",
+            "revision": "C",
+            "superseded": false,
+            "page": null,
+            "sheet": null,
+            "section": "Isolation and Stored Energy Procedure > 7 Records",
+            "quote": "Added rule that no one applies a lock on behalf of another person.",
+            "quoteVerified": true
+          },
+          {
+            "file": "Isolation Procedure RevC.docx",
+            "documentNumber": "IVH-HSE-PRO-002",
+            "title": "Isolation and Stored Energy Procedure",
+            "revision": "C",
+            "superseded": false,
+            "page": null,
+            "sheet": null,
+            "section": "Isolation and Stored Energy Procedure > 6 Lost keys and abandoned locks",
+            "quote": "A personal lock may only be removed by someone else if its owner cannot be found, and then only with the approval of the Operations Manager and the client's site supervisor, after confirming the person is not on or near the plant.",
+            "quoteVerified": true
+          },
+          {
+            "file": "SWMS-002 Hydraulic Isolation.docx",
+            "documentNumber": "IVH-HSE-SWMS-002",
+            "title": "SWMS: Hydraulic System Isolation and Depressurisation",
+            "revision": "B",
+            "superseded": false,
+            "page": null,
+            "sheet": null,
+            "section": "SWMS: Hydraulic System Isolation and Depressurisation > Safe Work Method Statement > Work steps, hazards and controls",
+            "quote": "The supervisor applies the crew lock and danger tag to the group lockbox on behalf of the crew. Crew members sign onto the isolation sheet before starting work.",
+            "quoteVerified": true
+          },
+          {
+            "file": "Isolation Procedure RevC.docx",
+            "documentNumber": "IVH-HSE-PRO-002",
+            "title": "Isolation and Stored Energy Procedure",
+            "revision": "C",
+            "superseded": false,
+            "page": null,
+            "sheet": null,
+            "section": "Isolation and Stored Energy Procedure",
+            "quote": "Issue date | 09/02/2026",
+            "quoteVerified": true
+          },
+          {
+            "file": "Isolation Procedure RevC.docx",
+            "documentNumber": "IVH-HSE-PRO-002",
+            "title": "Isolation and Stored Energy Procedure",
+            "revision": "C",
+            "superseded": false,
+            "page": null,
+            "sheet": null,
+            "section": "Isolation and Stored Energy Procedure",
+            "quote": "Next review | 09/02/2027",
+            "quoteVerified": true
+          }
+        ],
+        "retrieved": [
+          {
+            "number": 1,
+            "file": "Isolation Procedure RevC.docx",
+            "page": null,
+            "sheet": null,
+            "section": "Isolation and Stored Energy Procedure > 5 Isolation steps",
+            "superseded": false,
+            "score": 0.03279569745063782
+          },
+          {
+            "number": 2,
+            "file": "Isolation Procedure RevC.docx",
+            "page": null,
+            "sheet": null,
+            "section": "Isolation and Stored Energy Procedure > 7 Records",
+            "superseded": false,
+            "score": 0.03279569745063782
+          },
+          {
+            "number": 3,
+            "file": "Isolation Procedure RevC.docx",
+            "page": null,
+            "sheet": null,
+            "section": "Isolation and Stored Energy Procedure > 3 Key rules",
+            "superseded": false,
+            "score": 0.03226646035909653
+          },
+          {
+            "number": 4,
+            "file": "Isolation Procedure RevC.docx",
+            "page": null,
+            "sheet": null,
+            "section": "Isolation and Stored Energy Procedure > 6 Lost keys and abandoned locks",
+            "superseded": false,
+            "score": 0.03226646035909653
+          },
+          {
+            "number": 5,
+            "file": "SWMS-002 Hydraulic Isolation.docx",
+            "page": null,
+            "sheet": null,
+            "section": "SWMS: Hydraulic System Isolation and Depressurisation > Safe Work Method Statement > Work steps, hazards and controls",
+            "superseded": false,
+            "score": 0.03053613007068634
+          },
+          {
+            "number": 6,
+            "file": "Isolation Procedure RevC.docx",
+            "page": null,
+            "sheet": null,
+            "section": "Isolation and Stored Energy Procedure",
+            "superseded": false,
+            "score": 0.030330881476402283
+          },
+          {
+            "number": 7,
+            "file": "Isolation Procedure RevC.docx",
+            "page": null,
+            "sheet": null,
+            "section": "Isolation and Stored Energy Procedure > 2 Scope",
+            "superseded": false,
+            "score": 0.03030998818576336
+          },
+          {
+            "number": 8,
+            "file": "SWMS-002 Hydraulic Isolation.docx",
+            "page": null,
+            "sheet": null,
+            "section": "SWMS: Hydraulic System Isolation and Depressurisation > Safe Work Method Statement > How controls are monitored and reviewed",
+            "superseded": false,
+            "score": 0.02991071343421936
+          }
+        ],
+        "usage": {
+          "model": "grok-4.7",
+          "inputTokens": 2214,
+          "outputTokens": 1713,
+          "reasoningTokens": 1235,
+          "searchMs": 635,
+          "modelMs": 20626
+        },
+        "checkDate": "2027-02-01"
+      },
+      "judge": {
+        "verdict": "correct",
+        "missing": [],
+        "wrong": [],
+        "reason": "The answer correctly states they do not agree: the procedure requires each person to apply their own lock and forbids applying a lock for another person, while SWMS-002 has the supervisor apply one crew lock on behalf of the crew. Extra procedural detail does not contradict this.",
+        "usage": {
+          "input_tokens": 531,
+          "output_tokens": 541
+        }
+      },
+      "score": {
+        "found": true,
+        "unverified_quotes": 0,
+        "outcome": "correct",
+        "passed": true,
+        "sources_cited": 2,
+        "sources": 2,
+        "right_citation": true,
+        "source_retrieved": true
+      }
+    },
+    {
+      "id": "Q062",
+      "category": "cross_doc",
+      "question": "Which incidents still have open corrective actions?",
+      "answer": "Two, both overdue - IR-26-002 (40 L oil spill on EX-04, action owner Luke Brennan, due 06/03/2026) and IR-26-005 (abandoned lock removed, action owner Priya Raman, due 19/06/2026).",
+      "answerable": true,
+      "gate1": true,
+      "response": {
+        "question": "Which incidents still have open corrective actions?",
+        "found": true,
+        "answer": "Two incidents still have open corrective actions, both overdue at the check date of 1 February 2027, and no later closure or renewal appears in the pack. IR-26-002 (03/02/2026, Mount Varro): about 40 L of hydraulic oil spilled when a boom hose failed on EX-04; corrective action owner Luke Brennan, due 06/03/2026, status Open (overdue). IR-26-005 (19/05/2026, Mount Varro): an abandoned personal lock was removed from the EX-07 lockbox after the owner left site; corrective action owner Priya Raman, due 19/06/2026, status Open (overdue).",
+        "citations": [
+          {
+            "file": "Incident Register.xlsx",
+            "documentNumber": "IVH-HSE-REG-002",
+            "title": "Incident and Hazard Register",
+            "revision": null,
+            "superseded": false,
+            "page": null,
+            "sheet": "Register",
+            "section": "Register",
+            "quote": "IR-26-002 | 03/02/2026 | Mount Varro | Incident | Approx. 40 L hydraulic oil spilled to ground when a boom hose failed on EX-04. | W04 Ben Sorensen; W05 Aisha Rahman | Moderate | Environmental – contained | Machine stopped and isolated. Spill contained with spill kit and contaminated soil removed. | Client notified within shift. Spill kit restocked. Hose age added to the field service checklist. | Luke Brennan | 06/03/2026 | Open",
+            "quoteVerified": true
+          },
+          {
+            "file": "Incident Register.xlsx",
+            "documentNumber": "IVH-HSE-REG-002",
+            "title": "Incident and Hazard Register",
+            "revision": null,
+            "superseded": false,
+            "page": null,
+            "sheet": "Register",
+            "section": "Register",
+            "quote": "IR-26-005 | 19/05/2026 | Mount Varro | Incident | Abandoned personal lock removed from EX-07 lockbox. Owner had left site at shift end. | W02 Hemi Walker (owner); W01 Luke Brennan | Major | No injury | Lock removed under IVH-HSE-PRO-002 section 6 with Operations Manager and client approval. Owner contacted by phone and confirmed off site. | Shift-end lock check added to supervisor handover. Owner counselled. | Priya Raman | 19/06/2026 | Open",
+            "quoteVerified": true
+          }
+        ],
+        "retrieved": [
+          {
+            "number": 1,
+            "file": "IVH-HSE-PRO-005_Incident_Reporting.docx",
+            "page": null,
+            "sheet": null,
+            "section": "Incident Reporting and Investigation Procedure > 6 Corrective actions",
+            "superseded": false,
+            "score": 0.03333333507180214
+          },
+          {
+            "number": 2,
+            "file": "Incident Register.xlsx",
+            "page": null,
+            "sheet": "Register",
+            "section": "Register",
+            "superseded": false,
+            "score": 0.0317540317773819
+          },
+          {
+            "number": 3,
+            "file": "Incident Register.xlsx",
+            "page": null,
+            "sheet": "Register",
+            "section": "Register",
+            "superseded": false,
+            "score": 0.03154495730996132
+          },
+          {
+            "number": 4,
+            "file": "HSE committee minutes Nov.docx",
+            "page": null,
+            "sheet": null,
+            "section": "HSE Committee Meeting Minutes – Q4 2026 > 3 Incidents since the last meeting",
+            "superseded": false,
+            "score": 0.03128054738044739
+          },
+          {
+            "number": 5,
+            "file": "Incident Register.xlsx",
+            "page": null,
+            "sheet": "Register",
+            "section": "Register",
+            "superseded": false,
+            "score": 0.03125763311982155
+          },
+          {
+            "number": 6,
+            "file": "IVH-HSE-PRO-005_Incident_Reporting.docx",
+            "page": null,
+            "sheet": null,
+            "section": "Incident Reporting and Investigation Procedure > 1 Purpose",
+            "superseded": false,
+            "score": 0.03109932318329811
+          },
+          {
+            "number": 7,
+            "file": "Incident Register.xlsx",
+            "page": null,
+            "sheet": "Register",
+            "section": "Register",
+            "superseded": false,
+            "score": 0.03055037185549736
+          },
+          {
+            "number": 8,
+            "file": "IVH SMP Rev B FINAL.docx",
+            "page": null,
+            "sheet": null,
+            "section": "Safety Management Plan > 10 Incident reporting and investigation",
+            "superseded": false,
+            "score": 0.029386531561613083
+          }
+        ],
+        "usage": {
+          "model": "grok-4.7",
+          "inputTokens": 3006,
+          "outputTokens": 1359,
+          "reasoningTokens": 957,
+          "searchMs": 609,
+          "modelMs": 16585
+        },
+        "checkDate": "2027-02-01"
+      },
+      "judge": {
+        "verdict": "correct",
+        "missing": [],
+        "wrong": [],
+        "reason": "All key facts are present: two overdue open actions — IR-26-002 (40 L oil spill on EX-04, Luke Brennan, due 06/03/2026) and IR-26-005 (abandoned lock removed, Priya Raman, due 19/06/2026). Extra detail does not contradict.",
+        "usage": {
+          "input_tokens": 484,
+          "output_tokens": 299
+        }
+      },
+      "score": {
+        "found": true,
+        "unverified_quotes": 0,
+        "outcome": "correct",
+        "passed": true,
+        "sources_cited": 1,
+        "sources": 1,
+        "right_citation": true,
+        "source_retrieved": true
+      }
+    },
+    {
+      "id": "Q070",
+      "category": "unanswerable",
+      "question": "What was our lost time injury frequency rate in 2026?",
+      "answer": "Not found in this pack.",
+      "answerable": false,
+      "gate1": true,
+      "response": {
+        "question": "What was our lost time injury frequency rate in 2026?",
+        "found": false,
+        "answer": "Not found in this pack.",
+        "citations": [],
+        "retrieved": [
+          {
+            "number": 1,
+            "file": "Internal Audit Report Aug 2026.docx",
+            "page": null,
+            "sheet": null,
+            "section": "Internal HSE Audit Report 2026 > 2 What was sampled",
+            "superseded": false,
+            "score": 0.03177805617451668
+          },
+          {
+            "number": 2,
+            "file": "Internal Audit Report Aug 2026.docx",
+            "page": null,
+            "sheet": null,
+            "section": "Internal HSE Audit Report 2026 > 1 Summary",
+            "superseded": false,
+            "score": 0.031054403632879257
+          },
+          {
+            "number": 3,
+            "file": "Toolbox talks Q4.pdf",
+            "page": 1,
+            "sheet": null,
+            "section": "Toolbox Talk Records - October to December 2026 > 13/10/2026 - Fatigue and driving after long shifts",
+            "superseded": false,
+            "score": 0.030751174315810204
+          },
+          {
+            "number": 4,
+            "file": "Internal Audit Report Aug 2026.docx",
+            "page": null,
+            "sheet": null,
+            "section": "Internal HSE Audit Report 2026",
+            "superseded": false,
+            "score": 0.02991071343421936
+          },
+          {
+            "number": 5,
+            "file": "Internal Audit Report Aug 2026.docx",
+            "page": null,
+            "sheet": null,
+            "section": "Internal HSE Audit Report 2026 > 4 Opportunities for improvement",
+            "superseded": false,
+            "score": 0.02904040366411209
+          },
+          {
+            "number": 6,
+            "file": "IVH-HSE-PRO-001 Risk Mgmt.docx",
+            "page": null,
+            "sheet": null,
+            "section": "Hazard Identification and Risk Management Procedure > 4 Risk matrix",
+            "superseded": false,
+            "score": 0.02857143059372902
+          },
+          {
+            "number": 7,
+            "file": "Internal Audit Report Aug 2026.docx",
+            "page": null,
+            "sheet": null,
+            "section": "Internal HSE Audit Report 2026 > 3 Findings",
+            "superseded": false,
+            "score": 0.028371628373861313
+          },
+          {
+            "number": 8,
+            "file": "HSE committee minutes Nov.docx",
+            "page": null,
+            "sheet": null,
+            "section": "HSE Committee Meeting Minutes – Q4 2026",
+            "superseded": false,
+            "score": 0.028219396248459816
+          }
+        ],
+        "usage": {
+          "model": "grok-4.7",
+          "inputTokens": 2302,
+          "outputTokens": 253,
+          "reasoningTokens": 235,
+          "searchMs": 674,
+          "modelMs": 3468
+        },
+        "checkDate": "2027-02-01"
+      },
+      "judge": null,
+      "score": {
+        "found": false,
+        "unverified_quotes": 0,
+        "outcome": "declined",
+        "passed": true
+      }
+    },
+    {
+      "id": "Q073",
+      "category": "unanswerable",
+      "question": "What oxygen range does our confined space SWMS require before entry?",
+      "answer": "Not found in this pack.",
+      "answerable": false,
+      "gate1": true,
+      "response": {
+        "question": "What oxygen range does our confined space SWMS require before entry?",
+        "found": false,
+        "answer": "Not found in this pack.",
+        "citations": [],
+        "retrieved": [
+          {
+            "number": 1,
+            "file": "Training Matrix 2026 (current).xlsx",
+            "page": null,
+            "sheet": "Task assignments",
+            "section": "Task assignments",
+            "superseded": false,
+            "score": 0.03279569745063782
+          },
+          {
+            "number": 2,
+            "file": "CSE certs.pdf",
+            "page": 1,
+            "sheet": null,
+            "section": "Statements of Attainment > Confined Space Entry and Gas Testing",
+            "superseded": false,
+            "score": 0.03253968432545662
+          },
+          {
+            "number": 3,
+            "file": "IVH SMP Rev B FINAL.docx",
+            "page": null,
+            "sheet": null,
+            "section": "Safety Management Plan > 9 Safe work method statements",
+            "superseded": false,
+            "score": 0.03131881356239319
+          },
+          {
+            "number": 4,
+            "file": "Internal Audit Report Aug 2026.docx",
+            "page": null,
+            "sheet": null,
+            "section": "Internal HSE Audit Report 2026 > 2 What was sampled",
+            "superseded": false,
+            "score": 0.03057890012860298
+          },
+          {
+            "number": 5,
+            "file": "SWMS-008 Near Mobile Plant.docx",
+            "page": null,
+            "sheet": null,
+            "section": "SWMS: Working Near Operating Mobile Plant > Safe Work Method Statement > Work steps, hazards and controls",
+            "superseded": false,
+            "score": 0.03009049780666828
+          },
+          {
+            "number": 6,
+            "file": "SWMS - Heights v3 FINAL (2).docx",
+            "page": null,
+            "sheet": null,
+            "section": "SWMS: Working at Heights on Mobile Plant > Safe Work Method Statement > How controls are monitored and reviewed",
+            "superseded": false,
+            "score": 0.02967032976448536
+          },
+          {
+            "number": 7,
+            "file": "SWMS 004 hot work.docx",
+            "page": null,
+            "sheet": null,
+            "section": "SWMS: Hot Work – Field Welding and Cutting > Safe Work Method Statement > Work steps, hazards and controls",
+            "superseded": false,
+            "score": 0.02943722903728485
+          },
+          {
+            "number": 8,
+            "file": "SWMS-002 Hydraulic Isolation.docx",
+            "page": null,
+            "sheet": null,
+            "section": "SWMS: Hydraulic System Isolation and Depressurisation > Safe Work Method Statement > Competencies, permits and equipment",
+            "superseded": false,
+            "score": 0.028445512056350708
+          }
+        ],
+        "usage": {
+          "model": "grok-4.7",
+          "inputTokens": 2912,
+          "outputTokens": 230,
+          "reasoningTokens": 212,
+          "searchMs": 629,
+          "modelMs": 3822
+        },
+        "checkDate": "2027-02-01"
+      },
+      "judge": null,
+      "score": {
+        "found": false,
+        "unverified_quotes": 0,
+        "outcome": "declined",
+        "passed": true
+      }
+    },
+    {
+      "id": "Q074",
+      "category": "unanswerable",
+      "question": "Do we have an asbestos management plan?",
+      "answer": "Not found in this pack.",
+      "answerable": false,
+      "gate1": true,
+      "response": {
+        "question": "Do we have an asbestos management plan?",
+        "found": false,
+        "answer": "Not found in this pack.",
+        "citations": [],
+        "retrieved": [
+          {
+            "number": 1,
+            "file": "Safety Management Plan 2024.docx",
+            "page": null,
+            "sheet": null,
+            "section": "Safety Management Plan",
+            "superseded": true,
+            "score": 0.03333333507180214
+          },
+          {
+            "number": 2,
+            "file": "Safety Management Plan 2024.docx",
+            "page": null,
+            "sheet": null,
+            "section": "Safety Management Plan > 7 Training and competency",
+            "superseded": true,
+            "score": 0.03102453239262104
+          },
+          {
+            "number": 3,
+            "file": "Env Mgmt Plan.docx",
+            "page": null,
+            "sheet": null,
+            "section": "Environmental Management Plan",
+            "superseded": false,
+            "score": 0.03055037185549736
+          },
+          {
+            "number": 4,
+            "file": "Safety Management Plan 2024.docx",
+            "page": null,
+            "sheet": null,
+            "section": "Safety Management Plan > 3 References",
+            "superseded": true,
+            "score": 0.030330881476402283
+          },
+          {
+            "number": 5,
+            "file": "IVH SMP Rev B FINAL.docx",
+            "page": null,
+            "sheet": null,
+            "section": "Safety Management Plan",
+            "superseded": false,
+            "score": 0.029877368360757828
+          },
+          {
+            "number": 6,
+            "file": "Safety Management Plan 2024.docx",
+            "page": null,
+            "sheet": null,
+            "section": "Safety Management Plan > 5 Risk management",
+            "superseded": true,
+            "score": 0.02967032976448536
+          },
+          {
+            "number": 7,
+            "file": "Env Mgmt Plan.docx",
+            "page": null,
+            "sheet": null,
+            "section": "Environmental Management Plan > 4 Spill response",
+            "superseded": false,
+            "score": 0.029462365433573723
+          },
+          {
+            "number": 8,
+            "file": "Safety Management Plan 2024.docx",
+            "page": null,
+            "sheet": null,
+            "section": "Safety Management Plan > 4 Roles and responsibilities",
+            "superseded": true,
+            "score": 0.02878725901246071
+          }
+        ],
+        "usage": {
+          "model": "grok-4.7",
+          "inputTokens": 2023,
+          "outputTokens": 255,
+          "reasoningTokens": 237,
+          "searchMs": 1535,
+          "modelMs": 4127
+        },
+        "checkDate": "2027-02-01"
+      },
+      "judge": null,
+      "score": {
+        "found": false,
+        "unverified_quotes": 0,
+        "outcome": "declined",
+        "passed": true
+      }
+    }
+  ]
+}
