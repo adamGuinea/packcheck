@@ -103,3 +103,29 @@ Why the test data and scoring work the way they do. Add a new entry rather than 
 **Decision.** When a prompt or setting is changed to fix failing questions, its effect is judged on the questions it wasn't changed for. For Gate 1 that's the other 59 questions, run before and after with `--all`.
 
 **Why.** Fixing the 20 Gate 1 questions while looking at their failures can teach to the test. In #15 the first set of prompt rules took Gate 1 from 13 to 19 but the other 59 from 46 to 44. One rule was helping the gate and hurting everything else. Only the held-out questions showed it. A change that helps the gate but not the rest isn't an improvement.
+
+## EV-16 The hand-made requirement lists are written from the documents, then checked by a person (#17)
+
+**Decision.** `eval/requirements/*.yaml` were drafted by Claude (the coding assistant) reading each principal document's parsed pages directly, not the extractor's output. They're ground truth only once the user has reviewed them, like `qa.yaml`.
+
+**Why.** Recall has to be measured against a list made without looking at what the extractor found, or the extractor's mistakes become the answer key. Drafting from the document itself keeps them independent. It's still a model's reading, though, so a person needs to review it.
+
+**Level of detail.**
+- **Queensland Hydro:** one item per question or required document. A question's "also describe how drivers are made aware" part stays in that question's item.
+- **MinRes:** what a contractor's documents could show (REQ-9). A process the workers follow is one item. Each training, assessment or certificate, each piece of equipment, and each record kept is an item of its own. Duties that only MinRes's own roles carry, and rules for the day, are left out.
+
+**Considered.** Hand-checking the extractor's output item by item. That's quicker, but it measures precision, not what was missed.
+
+## EV-17 Score extraction with a judge per page, seeing every extracted item and its evidence (#17)
+
+**Decision.** One judge call per page of the hand-made list. Each call carries that page's hand-made items and *every* extracted item (text and evidence), and returns found / partial / missing with the ids of every extracted item that states the requirement or part of it.
+
+**Why.**
+- **Every item, not just nearby pages.** An extracted item's page can differ from the hand-made one, and a process item (group isolation) spans several pages. Sending every item costs little: about USD 0.15 for Queensland Hydro and 0.50 for MinRes with grok-4.7.
+- **Evidence too.** In the first run the judge saw only each item's text. It marked six Queensland Hydro items partial because the "with records" or "examples" part was in the extractor's evidence list. With evidence included, Queensland Hydro went from 43 to 49 of 50 found.
+- **Every match, not just the best.** Asking only for the items it relied on left 33 of 91 MinRes items unmatched, many of them repeats of covered requirements. Asking for every match brought that to 19.
+
+**Limits.**
+- Unmatched is still an upper bound: some unmatched MinRes items plainly belong to a hand-made item (the high voltage and radiation ones).
+- When grok-4.7 judges grok-4.7's extraction, it's marking its own work (as EV-12). `--judge` picks another model.
+- Recall doesn't penalise repeated items: grok-4-20's 64 Queensland Hydro items, some of them duplicates, still found 43 of 50.

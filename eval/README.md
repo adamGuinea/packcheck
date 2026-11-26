@@ -121,7 +121,29 @@ It also reports unverified quotes (a citation's quote not found in its passage) 
 
 Each saved run is one file in `results/`, `<date>-<commit>-<subset>.json` (with `-dirty` when there were uncommitted changes). It holds the run (time, subset, question ids, git commit, check date, the chat, embedding and judge deployments), the summary, and every question's /ask response, judge verdict and score. Files are never overwritten. Why it's scored this way: [DECISIONS.md](DECISIONS.md) (EV-11 to EV-14).
 
-## Still to come
+## requirements/ and extraction.py
 
-- `requirements/`: hand-checked requirements from the two principal documents (#17)
+Hand-made lists of what each principal document asks of a contractor (#17), and a scorer for the requirement extractor (#16) against them.
+
+| File | Items | What it is |
+| --- | --- | --- |
+| `requirements/qh-hs-gui-001.yaml` | 50 | Queensland Hydro's prequal guide: one item per question or required document |
+| `requirements/minres-isolation.yaml` | 41 | MinRes isolation procedure, at the level a contractor's documents could show (REQ-9) |
+
+Each item has an id, the page it starts on, where it is in the document, the requirement in our own words, a category and any condition. They're in our own words with page references and no long quotes, so they can be committed (REQ-4). They're YAML rather than the JSON #17 first named, because they're edited by hand. How they were made, and what still needs a person: EV-16.
+
+```bash
+uv run python eval/extraction.py                         # both documents, using data/cache/requirements/<id>.json
+uv run python eval/extraction.py qh-hs-gui-001 --extracted data/cache/requirements/<model>/qh-hs-gui-001.json
+uv run python eval/extraction.py --judge grok-4-1-fast-reasoning --no-save
+```
+
+For each page of the hand-made list, a judge model (the configured chat model, or `--judge`) sees that page's hand-made items and every extracted item with its evidence, and marks each hand-made item found, partial or missing, naming the extracted items that state it (EV-17).
+
+- **Recall** is found out of all hand-made items, with and without partials.
+- **Unmatched** are extracted items no hand-made item was matched to: finer detail, requirements the hand-made list leaves out, or things that aren't requirements. The judge doesn't always name every item that covers part of a requirement, so treat this as an upper bound and read the list.
+
+Results go to `results/<date>-<commit>-extraction-<document>-<extraction model>.json`. Scoring both documents costs about USD 0.65 with grok-4.7 judging.
+
+## Still to come
 - The full harness (#26): every question, trends over time, model comparison (#27)

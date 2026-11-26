@@ -52,6 +52,6 @@ Why model calls work the way they do, in Python and .NET. Add a new entry rather
 
 **Why.** On all 79 questions, with grok-4.7 judging every run, the cheaper models passed 44 to 53, against grok-4.7's 68. That's far outside the ±2 between runs. They dropped conditions, paraphrased quotes, and (the non-reasoning ones) got facts wrong. One answered an unanswerable question. At about 1 US cent a question, grok-4.7's accuracy is worth the price. Details: [docs/model-comparison.md](../docs/model-comparison.md).
 
-**Open.** For requirement extraction, `grok-4-1-fast-reasoning` came close to grok-4.7 on the Queensland Hydro guide (48 items against 52) for about a twentieth of the cost, and in under a third of the time. Switching would need a per-task model setting, since today one `AZURE_OPENAI_CHAT_DEPLOYMENT` serves everything. Decide after #17 measures recall.
+**Extraction too (#17).** `grok-4-1-fast-reasoning` came close to grok-4.7 on the Queensland Hydro guide (94% recall against 98%) for about a twentieth of the cost. On the MinRes procedure it found 68% against 87%, so extraction stays on grok-4.7 as well.
 
 **Revisit** in #27 with other providers (Claude through Foundry, GPT once #39 is fixed), and if a cheaper model is tuned with its own prompt.

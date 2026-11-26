@@ -1,0 +1,315 @@
+# Hand-made list of what the MinRes Isolation and Tagging Procedure asks of a contractor (#17).
+#
+# Source: MinRes Isolation and Tagging Procedure MRL-SAF-PRO-0034 Rev 17 (data/public/sources.yaml,
+# id minres-isolation), checked against the version recorded in data/public/sources.lock.json.
+# Written from the document itself, not from the extractor's output, so the extractor can be
+# scored against it (eval/extraction.py).
+#
+# In our own words with page references: no long quotes from the copyrighted document (REQ-4).
+#
+# Level of detail (REQ-9): what a contractor's documents could show, not each step of the work.
+#   - A process the contractor's workers must follow (group isolation, personal locks, commissioning
+#     tags) is one item: its own procedure or SWMS covers it, or it commits to MinRes's.
+#   - Each training, assessment, licence or certificate a role must hold is its own item.
+#   - Equipment workers must have, and records that must be kept, are items of their own.
+#   - Left out: duties only MinRes's own roles carry (site managers, its Asset Management Group,
+#     writing contractor scopes of work, its own inspections), definitions, tag designs, and
+#     rules for the day that no document could show (tag disposal, which pen to use, key counts).
+#
+# Fields as in qh-hs-gui-001.yaml.
+
+document: minres-isolation
+requirements:
+  # --- Scope and principles -----------------------------------------------------
+  - id: H-MR-01
+    page: 5
+    where: 2 Scope
+    requirement: Follow the MinRes isolation and tagging procedure whenever workers work on or enter the footprint of plant at MinRes sites.
+    category: Isolation and stored energy
+    condition: ""
+
+  - id: H-MR-02
+    page: 5
+    where: 3.1 Identify energy sources; 3.7 Specialised isolation
+    requirement: Have competent people identify every energy source before isolating, including stored energy (accumulators, pressure vessels, springs, capacitors, rotating plant).
+    category: Isolation and stored energy
+    condition: ""
+
+  - id: H-MR-03
+    page: 5
+    where: 3.2 Undertake risk assessment
+    requirement: Document the isolations for each task in its risk assessment (JHA, SWMS or approved work instruction), including whether the isolation controls are suitable.
+    category: Safe work method statements
+    condition: ""
+
+  - id: H-MR-04
+    page: 5
+    where: 3.3 Isolation techniques (runs onto page 6)
+    requirement: Isolate using positive isolation (physical separation) or proven isolation (tested as effective), not just a switched-off control.
+    category: Isolation and stored energy
+    condition: ""
+
+  - id: H-MR-05
+    page: 7
+    where: 3.4 Verifying isolation device integrity in fluid services
+    requirement: Pressure test isolation devices in fluid services at or above the highest operating pressure, and record the steps in the isolation permit.
+    category: Isolation and stored energy
+    condition: Isolations in fluid (hydraulic, process) services; pressure relief devices exempt
+
+  - id: H-MR-06
+    page: 7
+    where: 3.5 Validation of zero energy state; 6.12
+    requirement: Prove zero energy (test for dead) after isolating and before work starts.
+    category: Isolation and stored energy
+    condition: ""
+
+  - id: H-MR-07
+    page: 7
+    where: 3.6 Isolate and secure energy sources
+    requirement: Have an authorised, competent person check and approve the isolation points, devices and lockout hardware for the task.
+    category: Isolation and stored energy
+    condition: ""
+
+  - id: H-MR-08
+    page: 8
+    where: 3.7 Specialised isolation
+    requirement: For equipment with stored energy not shown on drawings, take the isolation steps from the manufacturer's manuals into the risk assessment and isolation permit.
+    category: Isolation and stored energy
+    condition: Specialised equipment with stored energy (accumulators, hydraulically raised equipment and similar)
+
+  # --- Training and competency -------------------------------------------------
+  - id: H-MR-09
+    page: 9
+    where: 4 Training
+    requirement: Train workers who isolate or work under an isolation, to their level of authority, including the hazards of energy sources.
+    category: Training and competency
+    condition: ""
+
+  - id: H-MR-10
+    page: 9
+    where: 4 Training
+    requirement: Have workers show they understand how to positively isolate the plant they work on.
+    category: Training and competency
+    condition: ""
+
+  - id: H-MR-11
+    page: 9
+    where: 4 Training
+    requirement: Refresh Lock Holder, Master Isolation Officer and Group Isolation Officer training at least every five years, or sooner if the procedure changes significantly.
+    category: Training and competency
+    condition: ""
+
+  - id: H-MR-12
+    page: 9
+    where: 4.1 Training records
+    requirement: Keep a record of each worker's isolation training, in MinRes's training system and on the worker's training file.
+    category: Training and competency
+    condition: ""
+
+  - id: H-MR-13
+    page: 12
+    where: 6.2 Group Isolation Permit Coordinator; 6.4 Group Isolation Officer
+    requirement: Have anyone who coordinates or carries out group isolations pass the MinRes Group Isolation Officer assessment (written and practical) and be authorised for it.
+    category: Training and competency
+    condition: For workers doing group isolations
+
+  - id: H-MR-14
+    page: 12
+    where: 6.3 The Permit Holder
+    requirement: Have permit holders know the plant and be competent to lead work under a group isolation.
+    category: Training and competency
+    condition: For workers acting as permit holders
+
+  - id: H-MR-15
+    page: 18
+    where: 7 Electrical isolations within an MCC
+    requirement: Have electrical isolators working in MinRes motor control centres or substations trained to the right isolation level and inducted to that MCC.
+    category: Training and competency
+    condition: For electrical isolations in a MinRes MCC or substation
+
+  - id: H-MR-16
+    page: 18
+    where: 7 Electrical isolations within an MCC
+    requirement: Have electrical isolators hold a current low voltage rescue and CPR certificate.
+    category: Training and competency
+    condition: For electrical isolations in a MinRes MCC or substation
+
+  - id: H-MR-17
+    page: 18
+    where: 7 Electrical isolations within an MCC
+    requirement: Have electrical isolators complete arc flash awareness training.
+    category: Training and competency
+    condition: For electrical isolations in a MinRes MCC or substation
+
+  - id: H-MR-18
+    page: 15
+    where: 6.10 Special precautions; 8 High voltage; 9 Radiation
+    requirement: Have high voltage and radiation isolations done only by suitably qualified, nominated people, under MinRes's high voltage and radiation procedures.
+    category: Isolation and stored energy
+    condition: Work near high voltage (over 1000 V AC or 1500 V DC) or radiation sources
+
+  - id: H-MR-19
+    page: 21
+    where: 12.1 Lock Holders
+    requirement: Have every worker who applies a personal danger lock pass the MinRes Lock Holder assessment (written and practical).
+    category: Training and competency
+    condition: ""
+
+  - id: H-MR-20
+    page: 24
+    where: 13.2 Application; 13.4 Master Isolation Officers
+    requirement: Have contractor workers act as Master Isolation Officers only if they've passed the MinRes Master Isolation in-field assessment and are authorised for their area.
+    category: Training and competency
+    condition: For workers acting as Master Isolation Officers
+
+  - id: H-MR-21
+    page: 27
+    where: 14.2 Commissioning tag requirements
+    requirement: Have work on energised plant done only by workers assessed as competent and authorised for it, led by a trained commissioning controller.
+    category: Training and competency
+    condition: Testing or commissioning energised plant
+
+  - id: H-MR-22
+    page: 33
+    where: 21.2 Superintendents and supervisors
+    requirement: Have contractor workers complete the procedure review and isolation training or verification of competency, and be supervised when isolating.
+    category: Training and competency
+    condition: ""
+
+  - id: H-MR-23
+    page: 34
+    where: 21.3 Workers
+    requirement: Have workers operate or repair only plant they're trained, assessed and authorised for.
+    category: Training and competency
+    condition: ""
+
+  # --- Processes the contractor's workers follow ----------------------------------
+  - id: H-MR-24
+    page: 11
+    where: 6 Group isolation (to 6.21)
+    requirement: Follow the group isolation process for larger jobs, under a group isolation permit and permit board that every worker locks onto and signs.
+    category: Isolation and stored energy
+    condition: Jobs with more than 5 people or more than 5 isolation points
+
+  - id: H-MR-25
+    page: 23
+    where: 13 Master isolation (to 13.8)
+    requirement: Follow the master isolation process for smaller multi-person jobs, with a Master Isolation Officer's lock and each worker's own lock on a scissor hasp.
+    category: Isolation and stored energy
+    condition: Jobs with 5 or fewer people and 5 or fewer isolation points
+
+  - id: H-MR-26
+    page: 21
+    where: 12 Personal danger lock and tag (to 12.5)
+    requirement: Have every person working on plant apply their own personal danger lock and tag, and remove only their own.
+    category: Isolation and stored energy
+    condition: ""
+
+  - id: H-MR-27
+    page: 21
+    where: 12.1.1 Mobile plant pre-start inspections; 5 flowchart; 10 Mobile plant isolation points
+    requirement: Do mobile plant pre-starts by isolating at the battery isolator with a personal lock, by a trained Lock Holder (for light vehicles, keys out of the ignition).
+    category: Plant and vehicle inspections
+    condition: Pre-start inspections on mobile plant
+
+  - id: H-MR-28
+    page: 19
+    where: 10.3 Transmission isolation point; 12.4
+    requirement: Don't treat e-stops, pull cords, ignition switches or the transmission isolator as positive isolation.
+    category: Isolation and stored energy
+    condition: ""
+
+  - id: H-MR-29
+    page: 20
+    where: 11 Out of service tags
+    requirement: Tag faulty plant out of service, and leave the tag until a competent, authorised person has inspected it and cleared it for service.
+    category: Plant and vehicle inspections
+    condition: ""
+
+  - id: H-MR-30
+    page: 27
+    where: 14 Commissioning tag
+    requirement: Use commissioning tags only for testing and commissioning, with a work instruction or JHA and exclusive control of the area; never as an isolation tag.
+    category: Isolation and stored energy
+    condition: Testing or commissioning energised plant
+
+  - id: H-MR-31
+    page: 28
+    where: 15 Live work hazard control
+    requirement: For live work on MinRes mobile plant, do a documented risk assessment, keep people out of the active footprint as far as practicable, and work to a safe work instruction or JHA.
+    category: Isolation and stored energy
+    condition: Live work on MinRes mobile plant
+
+  - id: H-MR-32
+    page: 34
+    where: 21.3 Workers; 6.21; 12.5
+    requirement: Report isolation and tagging non-conformances to the supervisor straight away; removing someone else's lock is investigated as an incident.
+    category: Incident management
+    condition: ""
+
+  # --- Equipment ---------------------------------------------------------------------
+  - id: H-MR-33
+    page: 21
+    where: 12.2 Purpose of a personal danger lock and tag
+    requirement: Issue each worker uniquely keyed personal danger locks and personal danger tags suited to their role.
+    category: Isolation and stored energy
+    condition: ""
+
+  - id: H-MR-34
+    page: 24
+    where: 13.2 Application; 13.3
+    requirement: Use scissor hasps so more than one lock can be placed on an isolation point.
+    category: Isolation and stored energy
+    condition: When more than one person works on the plant
+
+  # --- Records -------------------------------------------------------------------------
+  - id: H-MR-35
+    page: 21
+    where: 12.2; 13.3
+    requirement: Keep a lock register of the personal and master locks issued, including re-issues after a lost lock.
+    category: Isolation and stored energy
+    condition: ""
+
+  - id: H-MR-36
+    page: 13
+    where: 6.7 Group isolation requirements; 6.11; 6.17
+    requirement: Keep completed group isolation permits with the names and signatures of everyone who locked on, and the used group tags attached.
+    category: Permits to work
+    condition: For group isolations
+
+  - id: H-MR-37
+    page: 26
+    where: 13.9 Isolation verification (task specific)
+    requirement: Complete the task-specific isolation verification form for master isolations with more than one isolation point, initialled by each Lock Holder and the Master Isolation Officer.
+    category: Isolation and stored energy
+    condition: Master isolations with more than one isolation point
+
+  - id: H-MR-38
+    page: 30
+    where: 18 Re-torque tag
+    requirement: After changing a wheel or rim, tag the vehicle for re-torque and keep the completed tag for audit.
+    category: Plant and vehicle inspections
+    condition: When wheels or rims are changed on vehicles
+
+  # --- Added after the first scoring run (#17): requirements the extractor found that this list
+  # first left out. Kept with new ids so earlier results still line up.
+  - id: H-MR-39
+    page: 13
+    where: 6.7 Group isolation requirements
+    requirement: Have a permit to work, including any critical hold points, in place for work done under a group isolation.
+    category: Permits to work
+    condition: For group isolations
+
+  - id: H-MR-40
+    page: 23
+    where: 12.4 Placement of a personal danger lock and tag
+    requirement: Don't lock onto an isolation point that is damaged or not working; tell the supervisor and do a JHA so positive isolation can still be achieved.
+    category: Isolation and stored energy
+    condition: ""
+
+  - id: H-MR-41
+    page: 16
+    where: 6.15 Working on the plant
+    requirement: Stop work and treat the isolation permit as void if a fault is found with the permit, the isolations or the lock board, and raise new permits.
+    category: Isolation and stored energy
+    condition: For work under a group isolation

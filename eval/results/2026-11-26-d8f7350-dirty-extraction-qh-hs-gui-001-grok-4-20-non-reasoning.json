@@ -1,0 +1,447 @@
+{
+  "document": "qh-hs-gui-001",
+  "extracted_file": "data/cache/requirements/grok-4-20-non-reasoning/qh-hs-gui-001.json",
+  "extraction": {
+    "model": "grok-4-20-non-reasoning",
+    "prompt_version": 4,
+    "extracted_at": "2026-11-26T11:06:40+00:00"
+  },
+  "judge": "grok-4.7",
+  "usage": {
+    "calls": 13,
+    "input_tokens": 43007,
+    "output_tokens": 19517
+  },
+  "summary": {
+    "hand_made": 50,
+    "extracted": 64,
+    "found": 43,
+    "partial": 5,
+    "missing": 2,
+    "recall": 0.86,
+    "recall_with_partial": 0.96,
+    "unmatched_extracted": 0,
+    "unmatched_ids": []
+  },
+  "verdicts": [
+    {
+      "id": "H-QH-01",
+      "verdict": "found",
+      "matched": [
+        "QH-001"
+      ],
+      "reason": "QH-001 requires supply of public liability and/or professional indemnity certificates of currency, with a certificate copy as evidence."
+    },
+    {
+      "id": "H-QH-02",
+      "verdict": "found",
+      "matched": [
+        "QH-002"
+      ],
+      "reason": "QH-002 requires a WorkCover workers' compensation certificate of currency and evidence by a copy of that certificate."
+    },
+    {
+      "id": "H-QH-03",
+      "verdict": "missing",
+      "matched": [],
+      "reason": "No extracted item states an obligation to provide the HSE documents requested by the tender's returnable schedules. Later items are specific HSE system questions, not that submission requirement."
+    },
+    {
+      "id": "H-QH-04",
+      "verdict": "found",
+      "matched": [
+        "QH-003",
+        "QH-027"
+      ],
+      "reason": "QH-003 requires evidence that mobile plant operators are deemed competent to operate the relevant plant, and QH-027 requires VOC records showing plant operators have been assessed as competent on that plant. EWP operators are included within mobile plant operators."
+    },
+    {
+      "id": "H-QH-05",
+      "verdict": "partial",
+      "matched": [
+        "QH-006"
+      ],
+      "reason": "QH-006 asks for lost time injury details or Nil, but does not limit disclosure to the last 3 years."
+    },
+    {
+      "id": "H-QH-06",
+      "verdict": "partial",
+      "matched": [
+        "QH-007"
+      ],
+      "reason": "QH-007 asks for workers' compensation claim details or Nil, but omits the last-3-years period."
+    },
+    {
+      "id": "H-QH-07",
+      "verdict": "partial",
+      "matched": [
+        "QH-008"
+      ],
+      "reason": "QH-008 covers safety-regulator notices (improvement, prohibition, infringement) or Nil, but not the last-3-years limit."
+    },
+    {
+      "id": "H-QH-08",
+      "verdict": "partial",
+      "matched": [
+        "QH-009"
+      ],
+      "reason": "QH-009 covers environmental-regulator notices or Nil, but does not state the last-3-years timeframe."
+    },
+    {
+      "id": "H-QH-09",
+      "verdict": "found",
+      "matched": [
+        "QH-004"
+      ],
+      "reason": "QH-004 requires a written health and safety policy, with a senior-management-signed copy as evidence."
+    },
+    {
+      "id": "H-QH-10",
+      "verdict": "found",
+      "matched": [
+        "QH-005",
+        "QH-017"
+      ],
+      "reason": "Both items require an independently certified or accredited WHS management system, citing ISO 45001 or the Federal Safety Commissioner scheme."
+    },
+    {
+      "id": "H-QH-11",
+      "verdict": "found",
+      "matched": [
+        "QH-010",
+        "QH-018"
+      ],
+      "reason": "QH-010 and QH-018 both require access to competent health and safety advice, with evidence of an internal H&S resource or a consultancy contract."
+    },
+    {
+      "id": "H-QH-12",
+      "verdict": "found",
+      "matched": [
+        "QH-011",
+        "QH-019"
+      ],
+      "reason": "QH-011 and QH-019 require a method to record work hazards and risks, evidenced by a hazard identification and risk assessment procedure, completed assessments, and risk registers."
+    },
+    {
+      "id": "H-QH-13",
+      "verdict": "found",
+      "matched": [
+        "QH-012",
+        "QH-020"
+      ],
+      "reason": "QH-012 and QH-020 require a process to identify risks and implement controls, evidenced by JSAs, SWMS, SOPs, hazard reports, and inspection checklists."
+    },
+    {
+      "id": "H-QH-14",
+      "verdict": "found",
+      "matched": [
+        "QH-013",
+        "QH-021"
+      ],
+      "reason": "QH-013 and QH-021 require safe operating procedures or specific safety instructions, evidenced by examples of JSAs, SOPs, and SWMS."
+    },
+    {
+      "id": "H-QH-15",
+      "verdict": "found",
+      "matched": [
+        "QH-014",
+        "QH-022"
+      ],
+      "reason": "QH-014 and QH-022 require a permit to work system for high-risk work such as hot work or excavation, including completed permits for each type used."
+    },
+    {
+      "id": "H-QH-16",
+      "verdict": "found",
+      "matched": [
+        "QH-015",
+        "QH-023"
+      ],
+      "reason": "QH-015 and QH-023 require a process to record, review, and follow up incidents, evidenced by an investigation procedure and a report form with an investigation section."
+    },
+    {
+      "id": "H-QH-17",
+      "verdict": "found",
+      "matched": [
+        "QH-016",
+        "QH-024"
+      ],
+      "reason": "QH-016 and QH-024 require procedures for maintaining, inspecting, and assessing the hazards of plant the company operates."
+    },
+    {
+      "id": "H-QH-18",
+      "verdict": "found",
+      "matched": [
+        "QH-025"
+      ],
+      "reason": "QH-025 requires procedures for storing and handling hazardous substances and expects a hazardous substances procedure and chemical manifest, which is the chemical register."
+    },
+    {
+      "id": "H-QH-19",
+      "verdict": "found",
+      "matched": [
+        "QH-026"
+      ],
+      "reason": "QH-026 requires records of all employee training and expects training records and registers of qualifications, tickets, licences and inductions."
+    },
+    {
+      "id": "H-QH-20",
+      "verdict": "found",
+      "matched": [
+        "QH-003",
+        "QH-027"
+      ],
+      "reason": "QH-027 requires verification-of-competency records for plant and machinery operators, and QH-003 requires evidence that mobile plant operators have been deemed competent."
+    },
+    {
+      "id": "H-QH-21",
+      "verdict": "found",
+      "matched": [
+        "QH-028"
+      ],
+      "reason": "QH-028 requires a process for consulting employees on health and safety, with safety committee records and toolbox and pre-start meeting records."
+    },
+    {
+      "id": "H-QH-22",
+      "verdict": "found",
+      "matched": [
+        "QH-029"
+      ],
+      "reason": "QH-029 requires a process for employees to report workplace hazards and expects a hazard/corrective action register."
+    },
+    {
+      "id": "H-QH-23",
+      "verdict": "found",
+      "matched": [
+        "QH-030"
+      ],
+      "reason": "QH-030 requires regular health and safety inspections at workplaces and expects inspection records."
+    },
+    {
+      "id": "H-QH-24",
+      "verdict": "found",
+      "matched": [
+        "QH-031"
+      ],
+      "reason": "QH-031 requires a process to check, review and improve health and safety performance, including an internal audit process and audits or reviews from the previous 12 months."
+    },
+    {
+      "id": "H-QH-25",
+      "verdict": "found",
+      "matched": [
+        "QH-032"
+      ],
+      "reason": "QH-032 requires a written environmental policy, with evidence of a copy signed by senior management."
+    },
+    {
+      "id": "H-QH-26",
+      "verdict": "found",
+      "matched": [
+        "QH-033"
+      ],
+      "reason": "QH-033 requires a commitment to comply with Queensland Hydro's environmental policies and EMS, evidenced by a signed statement."
+    },
+    {
+      "id": "H-QH-27",
+      "verdict": "found",
+      "matched": [
+        "QH-034"
+      ],
+      "reason": "QH-034 requires a documented environmental management plan covering actions, controls and responsibilities for environmental risk."
+    },
+    {
+      "id": "H-QH-28",
+      "verdict": "missing",
+      "matched": [],
+      "reason": "No extracted item requires a method for recording environmental hazards and risks. Nearby items cover safety hazard registers or identifying environmental risks, not this recording obligation."
+    },
+    {
+      "id": "H-QH-29",
+      "verdict": "found",
+      "matched": [
+        "QH-035"
+      ],
+      "reason": "QH-035 requires a process to identify environmental risks and implement controls, with SWMS and inspection checklists as evidence."
+    },
+    {
+      "id": "H-QH-30",
+      "verdict": "found",
+      "matched": [
+        "QH-036"
+      ],
+      "reason": "QH-036 requires a documented process for handling and disposing of hazardous materials and waste from the work."
+    },
+    {
+      "id": "H-QH-31",
+      "verdict": "found",
+      "matched": [
+        "QH-037"
+      ],
+      "reason": "QH-037 requires a commitment to reduce energy use and promote sustainability, with examples of initiatives as evidence."
+    },
+    {
+      "id": "H-QH-32",
+      "verdict": "found",
+      "matched": [
+        "QH-038",
+        "QH-044"
+      ],
+      "reason": "QH-038 and QH-044 both require procedures to meet biosecurity requirements for the project location and scope of work, with weed declarations as evidence."
+    },
+    {
+      "id": "H-QH-33",
+      "verdict": "found",
+      "matched": [
+        "QH-039"
+      ],
+      "reason": "QH-039 requires a process for raising environmental awareness, and its evidence is toolbox and pre-start records (plus subcontractor correspondence)."
+    },
+    {
+      "id": "H-QH-34",
+      "verdict": "found",
+      "matched": [
+        "QH-040",
+        "QH-045"
+      ],
+      "reason": "QH-045 requires a documented environmental incident reporting and investigation process. QH-040 requires a documented incident reporting and investigation process whose evidence is specifically environmental incident procedures and reports."
+    },
+    {
+      "id": "H-QH-35",
+      "verdict": "found",
+      "matched": [
+        "QH-041",
+        "QH-046"
+      ],
+      "reason": "QH-041 and QH-046 both require a system ensuring driver licences are current and that drivers only drive vehicles covered by their licence class, in a heavy-vehicle context."
+    },
+    {
+      "id": "H-QH-36",
+      "verdict": "found",
+      "matched": [
+        "QH-042",
+        "QH-047"
+      ],
+      "reason": "QH-042 and QH-047 both require a system to track that vehicle registrations are current for businesses that operate or control heavy vehicles."
+    },
+    {
+      "id": "H-QH-37",
+      "verdict": "found",
+      "matched": [
+        "QH-043",
+        "QH-048"
+      ],
+      "reason": "QH-048 requires heavy vehicles to be maintained and roadworthy, including training drivers and others in daily checks, fault reporting and maintenance duties. QH-043 covers only the maintenance/servicing part."
+    },
+    {
+      "id": "H-QH-38",
+      "verdict": "found",
+      "matched": [
+        "QH-049"
+      ],
+      "reason": "QH-049 requires a system for awareness of and application for heavy vehicle gazette notices and permits, and for making drivers aware of the conditions."
+    },
+    {
+      "id": "H-QH-39",
+      "verdict": "found",
+      "matched": [
+        "QH-050"
+      ],
+      "reason": "QH-050 requires a system for awareness of and application for heavy vehicle routes or access permits, and for making drivers aware of routes and conditions."
+    },
+    {
+      "id": "H-QH-40",
+      "verdict": "found",
+      "matched": [
+        "QH-051"
+      ],
+      "reason": "QH-051 states a system to ensure heavy vehicles do not exceed mass and dimension limits, including making drivers and schedulers aware of weights and measurements."
+    },
+    {
+      "id": "H-QH-41",
+      "verdict": "found",
+      "matched": [
+        "QH-052",
+        "QH-055"
+      ],
+      "reason": "QH-052 and QH-055 both require a system ensuring containers carried on heavy vehicles have a compliant container weight declaration."
+    },
+    {
+      "id": "H-QH-42",
+      "verdict": "found",
+      "matched": [
+        "QH-053",
+        "QH-056"
+      ],
+      "reason": "QH-053 and QH-056 both require a system to ensure vehicles are loaded and unloaded safely."
+    },
+    {
+      "id": "H-QH-43",
+      "verdict": "partial",
+      "matched": [
+        "QH-054",
+        "QH-057"
+      ],
+      "reason": "QH-054 and QH-057 require notifying drivers of loading and unloading delays, but neither states that the delays are those that could affect drivers' hours or fatigue."
+    },
+    {
+      "id": "H-QH-44",
+      "verdict": "found",
+      "matched": [
+        "QH-058"
+      ],
+      "reason": "QH-058 requires a documented system ensuring loads are restrained appropriately and safely, which states the load-restraint obligation."
+    },
+    {
+      "id": "H-QH-45",
+      "verdict": "found",
+      "matched": [
+        "QH-059"
+      ],
+      "reason": "QH-059 requires a documented system so the business does not directly or indirectly cause or encourage heavy vehicle drivers to exceed posted speed limits."
+    },
+    {
+      "id": "H-QH-46",
+      "verdict": "found",
+      "matched": [
+        "QH-060"
+      ],
+      "reason": "QH-060 requires a documented system ensuring vehicle speed limiters work as intended and are not tampered with, which states the requirement."
+    },
+    {
+      "id": "H-QH-47",
+      "verdict": "found",
+      "matched": [
+        "QH-061"
+      ],
+      "reason": "QH-061 requires a documented system for scheduling and rostering drivers and vehicles, matching the requirement in full."
+    },
+    {
+      "id": "H-QH-48",
+      "verdict": "found",
+      "matched": [
+        "QH-062"
+      ],
+      "reason": "QH-062 requires a documented system for trip planning, which states the requirement."
+    },
+    {
+      "id": "H-QH-49",
+      "verdict": "found",
+      "matched": [
+        "QH-063"
+      ],
+      "reason": "QH-063 requires a documented system to ensure drivers are fit for duty; in this heavy-vehicle context that states the fitness-for-duty obligation."
+    },
+    {
+      "id": "H-QH-50",
+      "verdict": "found",
+      "matched": [
+        "QH-064"
+      ],
+      "reason": "QH-064 requires a documented system to ensure drivers comply with lawful driving hours, which states the obligation to keep drivers to lawful driving hours."
+    }
+  ],
+  "git": {
+    "commit": "d8f7350",
+    "dirty": true
+  },
+  "at": "2026-11-26T11:52:52+00:00"
+}

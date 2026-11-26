@@ -98,7 +98,18 @@ How the prompt got there:
 - evidence examples split into items, and conditions applied unevenly (REQ-8)
 - 315 step-by-step items from the MinRes procedure (REQ-9)
 
-Whether anything was missed is measured against a hand-made list in #17.
+**Recall against the hand-made lists (#17, EV-16, EV-17), grok-4.7 judging:**
+
+| Extraction | Queensland Hydro (50) | MinRes isolation (38) |
+| --- | --- | --- |
+| `grok-4.7` | 49 found (98%), 49 with partial | 33 found (87%), all 38 with partial; 19 of 91 items unmatched |
+| `grok-4-1-fast-reasoning` | 47 (94%), 48 with partial | 26 (68%), 37 with partial; 19 of 87 unmatched |
+| `grok-4-1-fast-non-reasoning` | 47 (94%), 49 with partial | not run |
+| `grok-4-20-non-reasoning` | 43 (86%), 48 with partial | not run |
+
+- **Queensland Hydro:** the one miss for grok-4.7 is the Section 3 "record environmental hazards and risks" question, which it folded into the Section 2 one.
+- **MinRes:** the partials are mostly a missing detail, such as a lock register for every lock, not just re-issues.
+- **The cheaper model on MinRes:** grok-4-1-fast-reasoning drops from 87% to 68% on the long procedure, though it's fine on the questionnaire. So extraction stays on grok-4.7 (LLM-8).
 
 ## Known limits
 

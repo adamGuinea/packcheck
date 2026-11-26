@@ -1,0 +1,381 @@
+# Hand-made list of what Queensland Hydro's prequalification guide asks of a contractor (#17).
+#
+# Source: HS-GUI-0001 Contractor Health and Safety Prequalification (data/public/sources.yaml,
+# id qh-hs-gui-001), checked against the version recorded in data/public/sources.lock.json.
+# Written from the document itself, not from the extractor's output, so the extractor can be
+# scored against it (eval/extraction.py).
+#
+# In our own words with page references: no long quotes from the copyrighted document (REQ-4).
+#
+# Level of detail: one item per question or required document. "Also describe how drivers are
+# made aware" parts of a Section 4 question are part of that question's item, not items of their
+# own. Process steps (how to submit, which sections a category answers) aren't requirements.
+#
+# Fields
+#   id         H-QH-nn, in page order
+#   page       page the requirement starts on
+#   where      where it is in the document
+#   requirement   what the contractor must have, do or provide, in our words
+#   category   from requirements/extract.py CATEGORIES
+#   condition  when it applies, if the document limits it; empty means every contractor in scope
+#
+# Scope set once for the whole document (page 1): Category 2 contractors (field work under
+# Queensland Hydro's systems, which is our supplier) answer every section; Category 3 answer
+# Section 1 only; Category 1 provide insurance and their tender's HSE documents.
+
+document: qh-hs-gui-001
+requirements:
+  - id: H-QH-01
+    page: 1
+    where: Category table, all categories
+    requirement: Provide certificates of currency for public liability and/or professional indemnity insurance.
+    category: Insurance – public liability
+    condition: ""
+
+  - id: H-QH-02
+    page: 1
+    where: Category table, all categories
+    requirement: Provide a WorkCover workers' compensation certificate of currency.
+    category: Insurance – workers' compensation
+    condition: ""
+
+  - id: H-QH-03
+    page: 1
+    where: Category table, Category 1
+    requirement: Provide the HSE documents the tender's returnable schedules ask for.
+    category: Other
+    condition: Category 1 (independent or principal contractors) only
+
+  - id: H-QH-04
+    page: 2
+    where: Verification of competencies
+    requirement: Show that mobile plant operators (including EWP operators) supplied under the contract have been assessed as competent on that plant.
+    category: Training and competency
+    condition: If the contractor supplies mobile plant operators
+
+  # --- Section 1: past performance, previous 3 years ------------------------
+  - id: H-QH-05
+    page: 3
+    where: Section 1, past safety performance
+    requirement: Disclose lost time injuries in the last 3 years, or state nil.
+    category: Past performance
+    condition: ""
+
+  - id: H-QH-06
+    page: 3
+    where: Section 1, past safety performance
+    requirement: Disclose workers' compensation claims in the last 3 years, or state nil.
+    category: Past performance
+    condition: ""
+
+  - id: H-QH-07
+    page: 3
+    where: Section 1, past safety performance
+    requirement: Disclose notices from a safety regulator (improvement, prohibition, infringement) in the last 3 years, or state nil.
+    category: Past performance
+    condition: ""
+
+  - id: H-QH-08
+    page: 3
+    where: Section 1, past environmental performance
+    requirement: Disclose notices from an environmental regulator in the last 3 years, or state nil.
+    category: Past performance
+    condition: ""
+
+  # --- Section 2: health and safety system ------------------------------------
+  - id: H-QH-09
+    page: 3
+    where: Section 2, WHS policy and management system
+    requirement: Have a written health and safety policy (a copy signed by senior management is the example evidence).
+    category: HSE policy and leadership
+    condition: ""
+
+  - id: H-QH-10
+    page: 3
+    where: Section 2, WHS policy and management system
+    requirement: Have a WHS management system that is independently certified or accredited, such as to ISO 45001 or under the Federal Safety Commissioner's scheme.
+    category: Safety management system
+    condition: ""
+
+  - id: H-QH-11
+    page: 4
+    where: Section 2, WHS policy and management system
+    requirement: Have access to competent health and safety advice, in-house or from a consultancy.
+    category: Safety management system
+    condition: ""
+
+  - id: H-QH-12
+    page: 4
+    where: Section 2, risk management
+    requirement: Have a way of recording the hazards and risks of the work (a hazard identification and risk assessment procedure, completed assessments, risk registers).
+    category: Safety management system
+    condition: ""
+
+  - id: H-QH-13
+    page: 4
+    where: Section 2, risk management
+    requirement: Have a process for identifying risks and putting controls in place (JSAs, SWMS, SOPs, hazard reports, inspection checklists).
+    category: Safety management system
+    condition: ""
+
+  - id: H-QH-14
+    page: 4
+    where: Section 2, safe work practices
+    requirement: Have safe operating procedures or safety instructions for the work (JSAs, SOPs, SWMS).
+    category: Safe work method statements
+    condition: ""
+
+  - id: H-QH-15
+    page: 4
+    where: Section 2, safe work practices
+    requirement: Have a permit to work system for high risk work such as hot work or excavation, with completed permits of each type used.
+    category: Permits to work
+    condition: ""
+
+  - id: H-QH-16
+    page: 4
+    where: Section 2, safe work practices
+    requirement: Have a process for recording and reviewing incidents and following up (an incident reporting and investigation procedure, a report form with an investigation section).
+    category: Incident management
+    condition: ""
+
+  - id: H-QH-17
+    page: 4
+    where: Section 2, safe work practices
+    requirement: Have procedures for maintaining and inspecting the plant the company operates and assessing its hazards.
+    category: Plant and vehicle inspections
+    condition: ""
+
+  - id: H-QH-18
+    page: 5
+    where: Section 2, safe work practices
+    requirement: Have procedures for storing and handling hazardous substances, and a chemical register (manifest).
+    category: Hazardous chemicals
+    condition: ""
+
+  - id: H-QH-19
+    page: 5
+    where: Section 2, training
+    requirement: Keep records of the training employees have done (training records or a register of qualifications, tickets, licences and inductions).
+    category: Training and competency
+    condition: ""
+
+  - id: H-QH-20
+    page: 5
+    where: Section 2, training
+    requirement: Keep verification of competency records for workers who operate plant and machinery.
+    category: Training and competency
+    condition: For workers who operate plant and machinery
+
+  - id: H-QH-21
+    page: 5
+    where: Section 2, health and safety consultation
+    requirement: Have a process for consulting employees on health and safety (safety committee, toolbox and pre-start meeting records).
+    category: Consultation
+    condition: ""
+
+  - id: H-QH-22
+    page: 5
+    where: Section 2, health and safety inspections
+    requirement: Have a way for employees to report hazards (a hazard or corrective action register).
+    category: Safety management system
+    condition: ""
+
+  - id: H-QH-23
+    page: 5
+    where: Section 2, health and safety inspections
+    requirement: Carry out regular health and safety inspections of workplaces, with records.
+    category: Audit and review
+    condition: ""
+
+  - id: H-QH-24
+    page: 5
+    where: Section 2, health and safety inspections
+    requirement: Have a process for checking and improving health and safety performance (an internal audit process, with audits or reviews from the last 12 months).
+    category: Audit and review
+    condition: ""
+
+  # --- Section 3: environment ---------------------------------------------------
+  - id: H-QH-25
+    page: 6
+    where: Section 3, environmental policy and systems
+    requirement: Have a written environmental policy (signed by senior management is the example evidence).
+    category: Environment
+    condition: ""
+
+  - id: H-QH-26
+    page: 6
+    where: Section 3, environmental policy and systems
+    requirement: Commit to complying with Queensland Hydro's environmental policies and management system.
+    category: Environment
+    condition: ""
+
+  - id: H-QH-27
+    page: 6
+    where: Section 3, risk management
+    requirement: Have a documented environmental management plan with actions, controls and responsibilities for environmental risk.
+    category: Environment
+    condition: ""
+
+  - id: H-QH-28
+    page: 6
+    where: Section 3, risk management
+    requirement: Have a way of recording the environmental hazards and risks of the work.
+    category: Environment
+    condition: ""
+
+  - id: H-QH-29
+    page: 6
+    where: Section 3, risk management
+    requirement: Have a process for identifying environmental risks and putting controls in place (for example in SWMS or inspection checklists).
+    category: Environment
+    condition: ""
+
+  - id: H-QH-30
+    page: 6
+    where: Section 3, work practices
+    requirement: Have a documented process for handling and disposing of hazardous materials and waste from the work.
+    category: Environment
+    condition: ""
+
+  - id: H-QH-31
+    page: 6
+    where: Section 3, work practices
+    requirement: Commit to reducing energy use and promoting sustainability, with examples.
+    category: Environment
+    condition: ""
+
+  - id: H-QH-32
+    page: 6
+    where: Section 3, work practices (runs onto page 7)
+    requirement: Have procedures for meeting biosecurity requirements for the location and work, such as weed declarations.
+    category: Environment
+    condition: ""
+
+  - id: H-QH-33
+    page: 7
+    where: Section 3, environmental awareness
+    requirement: Have a process for raising environmental awareness with workers (toolbox and pre-start records).
+    category: Environment
+    condition: ""
+
+  - id: H-QH-34
+    page: 7
+    where: Section 3, incident management
+    requirement: Have a documented process for reporting and investigating environmental incidents.
+    category: Incident management
+    condition: ""
+
+  # --- Section 4: heavy vehicles and transport -----------------------------------
+  # Every Section 4 question applies only if the business can influence or control that activity.
+  - id: H-QH-35
+    page: 7
+    where: Section 4, driver licensing
+    requirement: Have a system to make sure heavy vehicle drivers' licences are current and cover the vehicles they drive.
+    category: Heavy vehicles and transport
+    condition: If the business employs or engages heavy vehicle drivers
+
+  - id: H-QH-36
+    page: 7
+    where: Section 4, vehicle registrations
+    requirement: Have a system to track that heavy vehicle registrations are current.
+    category: Heavy vehicles and transport
+    condition: If the business operates or engages heavy vehicles
+
+  - id: H-QH-37
+    page: 7
+    where: Section 4, vehicle maintenance (runs onto page 8)
+    requirement: Have a system to keep heavy vehicles maintained and roadworthy, including training drivers and others in daily checks, fault reporting and maintenance duties.
+    category: Heavy vehicles and transport
+    condition: If the business maintains heavy vehicles or must train drivers in maintenance duties
+
+  - id: H-QH-38
+    page: 8
+    where: Section 4, gazette notices and permits
+    requirement: Have a system to know about and apply for heavy vehicle notices and permits, and to make drivers aware of their conditions.
+    category: Heavy vehicles and transport
+    condition: If the business's heavy vehicles need notices or permits
+
+  - id: H-QH-39
+    page: 8
+    where: Section 4, routes and access (runs onto page 9)
+    requirement: Have a system to know about and apply for the heavy vehicle routes and access permits that apply, and to make drivers aware of route conditions.
+    category: Heavy vehicles and transport
+    condition: If the business's heavy vehicles must use set routes or access permits
+
+  - id: H-QH-40
+    page: 9
+    where: Section 4, mass and dimension
+    requirement: Have a system to make sure heavy vehicles don't exceed mass and dimension limits.
+    category: Heavy vehicles and transport
+    condition: If the business is involved with heavy vehicle mass or dimensions
+
+  - id: H-QH-41
+    page: 10
+    where: Section 4, container weight declarations
+    requirement: Have a system to make sure containers carried have a compliant container weight declaration.
+    category: Heavy vehicles and transport
+    condition: If the business is involved with containers
+
+  - id: H-QH-42
+    page: 10
+    where: Section 4, loading and unloading
+    requirement: Have a system to make sure vehicles are loaded and unloaded safely.
+    category: Heavy vehicles and transport
+    condition: If the business loads or unloads heavy vehicles
+
+  - id: H-QH-43
+    page: 10
+    where: Section 4, loading and unloading delays
+    requirement: Have a system to tell drivers about loading and unloading delays that could affect their hours or fatigue.
+    category: Heavy vehicles and transport
+    condition: If the business loads or unloads heavy vehicles and delays can occur
+
+  - id: H-QH-44
+    page: 11
+    where: Section 4, load restraint
+    requirement: Have a system to make sure loads are restrained properly.
+    category: Heavy vehicles and transport
+    condition: If the business restrains or packs loads on heavy vehicles
+
+  - id: H-QH-45
+    page: 11
+    where: Section 4, vehicle speed
+    requirement: Have a system to make sure the business doesn't cause or encourage heavy vehicle drivers to speed.
+    category: Heavy vehicles and transport
+    condition: If the business's conduct or arrangements could affect drivers' speed
+
+  - id: H-QH-46
+    page: 12
+    where: Section 4, speed limiters
+    requirement: Have a system to make sure speed limiters work and aren't tampered with.
+    category: Heavy vehicles and transport
+    condition: If the business's heavy vehicles have speed limiters
+
+  - id: H-QH-47
+    page: 12
+    where: Section 4, driver fatigue, scheduling and rostering
+    requirement: Have a system for scheduling and rostering drivers and vehicles.
+    category: Heavy vehicles and transport
+    condition: If the business schedules or rosters heavy vehicle drivers
+
+  - id: H-QH-48
+    page: 12
+    where: Section 4, driver fatigue, trip planning
+    requirement: Have a system for trip planning.
+    category: Heavy vehicles and transport
+    condition: If the business plans heavy vehicle trips
+
+  - id: H-QH-49
+    page: 12
+    where: Section 4, driver fatigue, fitness for duty (runs onto page 13)
+    requirement: Have a system to make sure heavy vehicle drivers are fit for duty.
+    category: Fitness for work
+    condition: If the business employs or engages heavy vehicle drivers
+
+  - id: H-QH-50
+    page: 13
+    where: Section 4, driver fatigue, driving hours
+    requirement: Have a system to make sure drivers keep to lawful driving hours.
+    category: Heavy vehicles and transport
+    condition: If the business employs or engages heavy vehicle drivers
