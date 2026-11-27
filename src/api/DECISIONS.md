@@ -171,3 +171,19 @@ The supplier's legal name comes from `PACKCHECK_SUPPLIER`.
 **Why.** In Gate 2's first run, "keep records of training" was Met because the training matrix exists, although it shows two assigned workers with expired competencies. With this rule, the next run caught three more defects: D06 and D16 (the expired competencies) and D10 (pre-starts stopping three months early). The number of findings that aren't Met stayed at 38.
 
 **Caution.** The rule was written knowing the planted defects. It's ordinary compliance practice, but the clean-pack run (docs/gate2.md, Phase 3 point 4) is the honest check that it doesn't invent problems.
+
+## GAP-9 Problems found in the pack are offered to every requirement; the rest are "outside the requirements" (#40)
+
+**Decision.** `POST /gaps` loads the audit's findings (`data/cache/audit/findings.json`: the document audit, missing references, SWMS-to-procedure contradictions, and expired items from the expiry register) and lists them all under "Known problems in the pack" in every requirement's prompt. The model takes any that bear on the requirement into account and lists their ids in `pack_findings`. The report lists each pack finding with the requirements that used it. A finding no requirement used is marked `outsideRequirements`. Without an audit file the gap check runs as before.
+
+**Why.** The audit finds problems once per pack (AUD-1), but the gap matrix is organised by the principal's requirements. Letting the model decide which problems bear on which requirement is more precise than matching categories: "Training and competency" covers six Queensland Hydro requirements, and an expired isolation ticket bears on only some. All the findings fit in every prompt (about 20 short lines, about 1,500 tokens). Listing the unused ones separately is what #40 asks for: a reviewer sees what no requirement covers, such as the emergency procedure past its review date (D14).
+
+**Cost.** About 70,000 more input tokens for Queensland Hydro: about USD 0.15 a run.
+
+## GAP-10 Search once for the requirement and once for each kind of evidence it expects (#40)
+
+**Decision.** Each requirement gets one search for its text and evidence together, as before (GAP-2), plus one for each of up to three expected kinds of evidence on its own. The results are taken in turn (the first of each search, then the second of each, and so on) without repeats, superseded revisions are dropped, and the model reads the first 10.
+
+**Why.** A single query is pulled towards the requirement's wording. In Gate 2, "show mobile plant operators are competent" never retrieved Dan Esposito's scanned licence, so the checker said no licence was in the pack (the D08 false positive). A search for one kind of evidence ("High risk work licence") finds that document directly. Taking results in turn keeps each search's best passages, so no one search crowds out the others.
+
+**Cost.** Up to four searches a requirement instead of one: a little embedding cost, and a second or two of latency. The model still reads 10 passages.

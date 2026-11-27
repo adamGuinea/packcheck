@@ -57,7 +57,8 @@ def test_outcomes():
 
     assert gate2.outcome(row("defect", True, True)) == "caught"
     assert gate2.outcome(row("defect", True, False)) == "missed"
-    assert gate2.outcome(row("defect", False, False)) == "out_of_scope"
+    assert gate2.outcome(row("defect", False, False)) == "missed", "a pack problem could have flagged it"
+    assert gate2.outcome(row("defect", False, True) | {"via_requirement": False}) == "caught_outside"
     assert gate2.outcome(row("decoy", True, True)) == "false_positive"
     assert gate2.outcome(row("expiring", True, False)) == "correctly_left"
 
@@ -65,11 +66,12 @@ def test_outcomes():
 def test_summary_passes_only_with_no_misses_or_false_positives():
     rows = [
         {"id": "D01", "kind": "defect", "in_scope": True, "flagged": True, "findings": ["QH-001"], "outcome": "caught"},
-        {"id": "D14", "kind": "defect", "in_scope": False, "flagged": False, "findings": [], "outcome": "out_of_scope"},
+        {"id": "D14", "kind": "defect", "in_scope": False, "flagged": True, "findings": ["P-002"]}
+        | {"outcome": "caught_outside"},
         {"id": "D18", "kind": "decoy", "in_scope": True, "flagged": False, "findings": [], "outcome": "correctly_left"},
     ]
     s = gate2.summarise(rows, ITEMS)
-    assert s["passed"] and (s["caught"], s["out_of_scope"], s["in_scope_defects"]) == (1, 1, 1)
+    assert s["passed"] and (s["caught"], s["caught_outside"], s["in_scope_defects"]) == (1, 1, 1)
     assert s["unmatched_ids"] == ["QH-005"], "not Met and not a planted defect: for a person to review"
     rows[0] = rows[0] | {"flagged": False, "findings": [], "outcome": "missed"}
     assert not gate2.summarise(rows, ITEMS)["passed"]
@@ -79,3 +81,15 @@ def test_every_defect_row_has_what_the_judge_needs():
     for d in gate2.load_defects():
         assert d["kind"] in {"defect", "decoy", "extraction", "expiring"}
         assert d["file"] and d["note"], d["id"]
+
+
+def test_pack_problems_reach_the_judge_and_can_flag_a_defect_outside_the_requirements():
+    pack = [
+        {"finding": {"id": "P-002", "status": "Partial", "check": "review", "file": "Emergency Response.docx",
+                     "reason": "Review was due 14/10/2026."}, "requirementIds": [], "outsideRequirements": True}
+    ]  # fmt: skip
+    chat, fake = chat_replying({"in_scope": False, "flagged": True, "findings": ["P-002"], "reason": "Overdue review."})
+    row, _ = gate2.judge_defect(chat, D01 | {"id": "D14"}, ITEMS, pack)
+    assert row["flagged"] and not row["via_requirement"] and gate2.outcome(row) == "caught_outside"
+    message = fake.chat.completions.calls[0]["messages"][1]["content"]
+    assert "- P-002 | Partial | review | Emergency Response.docx | used by: OUTSIDE" in message

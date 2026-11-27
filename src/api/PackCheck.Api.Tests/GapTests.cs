@@ -10,6 +10,12 @@ using PackCheck.Api.Gaps;
 
 namespace PackCheck.Api.Tests;
 
+internal sealed class FakeFindings(params PackFinding[] findings) : IPackFindingStore
+{
+    public Task<IReadOnlyList<PackFinding>> LoadAsync(CancellationToken cancellationToken = default) =>
+        Task.FromResult<IReadOnlyList<PackFinding>>(findings);
+}
+
 internal sealed class FakeStore(params Requirement[] requirements) : IRequirementStore
 {
     public Task<RequirementSet> LoadAsync(string document, CancellationToken cancellationToken = default) =>
@@ -75,7 +81,7 @@ public class GapServiceTests
         new(GapOptions.DefaultPassages, concurrency, "Isaac Valley Hydraulics Pty Ltd", "/nowhere", Pack.CheckDate);
 
     private static GapService Service(IChatClient chat, IPackSearch search, params Requirement[] requirements) =>
-        new(new FakeStore(requirements), search, chat, Options(), NullLogger<GapService>.Instance);
+        new(new FakeStore(requirements), search, chat, Options(), new NoPackFindings(), NullLogger<GapService>.Instance);
 
     [Fact]
     public async Task AFindingHasItsStatusReasonAndCheckedCitations()
@@ -127,6 +133,19 @@ public class GapServiceTests
     }
 
     [Fact]
+    public void EachKindOfEvidenceGetsASearchAndResultsAreInterleaved()
+    {
+        var two = Workcover with { Evidence = ["WorkCover certificate of currency", "Policy schedule"] };
+        Assert.Equal(["Supply a WorkCover certificate of currency. WorkCover certificate of currency; Policy schedule",
+            "WorkCover certificate of currency", "Policy schedule"], GapPrompt.Queries(two));
+        Assert.Equal(["Have a written health and safety policy."], GapPrompt.Queries(Policy));
+
+        var a = new[] { Pack.WorkCover, Pack.Matrix };
+        var b = new[] { Pack.SmpRevA, Pack.WorkCover };
+        Assert.Equal(["a-000", "b-000", "c-000"], GapService.Interleave([a, b]).Select(p => p.Id));
+    }
+
+    [Fact]
     public void TheSearchQueryIncludesTheExpectedEvidence()
     {
         Assert.Equal("Supply a WorkCover certificate of currency. WorkCover certificate of currency", GapPrompt.Query(Workcover));
@@ -153,13 +172,37 @@ public class GapServiceTests
         using var chat = new SequenceChat(MetReply);
         var requirements = Enumerable.Range(1, 9).Select(i => Workcover with { Id = $"QH-{i:000}" }).ToArray();
         var service = new GapService(new FakeStore(requirements), new FakeSearch(Pack.WorkCover), chat, Options(concurrency: 2),
-            NullLogger<GapService>.Instance);
+            new NoPackFindings(), NullLogger<GapService>.Instance);
 
         var report = await service.CheckAsync("qh");
 
         Assert.Equal(9, report.Items.Count);
         Assert.Equal(requirements.Select(r => r.Id), report.Items.Select(i => i.Id));
         Assert.InRange(chat.MaxInFlight, 1, 2);
+    }
+
+    [Fact]
+    public async Task KnownPackProblemsAreOfferedAndTheOnesNoRequirementUsesAreOutside()
+    {
+        var expired = new PackFinding("P-001", "expiry", "expiry", "Insurance – public liability", "Expired",
+            "Public liability expired on 18/01/2027.", "COC.pdf", null, 1, null, null, "18/01/2027", true);
+        var review = new PackFinding("P-002", "document", "review", "Emergency preparedness", "Partial",
+            "The emergency procedure was due for review 14/10/2026.", "Emergency Response.docx", null, null, null, null, "Review", true);
+        using var chat = new SequenceChat("""
+            {"applies": "yes", "status": "Expired", "reason": "Public liability expired.", "pack_findings": ["P-001", "P-999"],
+             "citations": [{"passage": 1, "quote": "1 July 2026 to 30 June 2027"}]}
+            """);
+        var service = new GapService(new FakeStore(Workcover), new FakeSearch(Pack.WorkCover), chat, Options(),
+            new FakeFindings(expired, review), NullLogger<GapService>.Instance);
+
+        var report = await service.CheckAsync("qh");
+
+        Assert.Contains("- P-002 [Emergency preparedness] Emergency Response.docx: The emergency procedure", chat.Calls[0][1].Text,
+            StringComparison.Ordinal);
+        Assert.Equal(["P-001"], Assert.Single(report.Items).PackFindings);
+        Assert.Equal(["QH-002"], report.PackFindings.Single(u => u.Finding.Id == "P-001").RequirementIds);
+        Assert.True(report.PackFindings.Single(u => u.Finding.Id == "P-002").OutsideRequirements);
+        Assert.Equal((2, 1), (report.Summary.PackFindings, report.Summary.OutsideRequirements));
     }
 
     [Fact]
@@ -217,6 +260,7 @@ public class GapEndpointTests(WebApplicationFactory<Program> factory) : IClassFi
     {
         services.AddSingleton(new GapOptions(10, 4, null, "/nowhere", Pack.CheckDate));
         services.AddSingleton<IRequirementStore>(new FakeStore());
+        services.AddSingleton<IPackFindingStore>(new NoPackFindings());
         services.AddSingleton<IPackSearch>(new FakeSearch(Pack.WorkCover));
         services.AddSingleton<IChatClient>(new SequenceChat("{}"));
     })).CreateClient();

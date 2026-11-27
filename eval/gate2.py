@@ -45,21 +45,22 @@ GAP_TIMEOUT_S = 3600
 
 JUDGE_SYSTEM = """You check a gap checker's findings against one planted problem in a supplier's compliance
 document pack.
-You're given the planted problem (its kind, the document, what's wrong and the expected status) and every finding the
-gap checker made for a principal contractor's requirements: the requirement, the status (Met, Partial, Missing,
-Expired), whether it applies, the reason, and the files it cites.
+You're given the planted problem (its kind, the document, what's wrong and the expected status), every finding the
+gap checker made for a principal contractor's requirements (the requirement, the status, whether it applies, the
+reason, and the files it cites), and the problems found in the pack by a document audit and an expiry register, each
+marked with the requirements that used it or as outside the principal's requirements.
 
 Decide:
 - in_scope: true if any requirement in the list asks about what the planted problem affects (the kind of document or
   record, or the obligation it fails), whether or not a finding caught it.
 - flagged:
-  - For kind "defect": true if at least one finding that isn't Met identifies this specific problem: its reason states
-    the problem or plainly rests on it. A finding that only cites the same document, or reports a different problem
-    with it, doesn't count.
+  - For kind "defect": true if at least one finding that isn't Met, or one of the problems found in the pack, identifies
+    this specific problem: its reason states the problem or plainly rests on it. One that only cites the same document,
+    or reports a different problem with it, doesn't count.
   - For kind "decoy", "extraction" or "expiring" (nothing is actually wrong at the check date): true if a finding
     treats it as a problem anyway. For example: relying on a superseded revision as current evidence, calling closed
     actions open, calling a current licence or certificate expired, missing or unreadable.
-- findings: the ids of the findings that flag it (empty if none).
+- findings: the ids of the findings and pack problems that flag it (empty if none).
 - reason: one sentence."""
 
 JUDGE_SCHEMA = {
@@ -96,24 +97,37 @@ def finding_line(item: dict) -> str:
     )
 
 
-def user_message(defect: dict, items: list[dict]) -> str:
+def pack_line(use: dict) -> str:
+    f = use["finding"]
+    used = ", ".join(use["requirementIds"]) or "OUTSIDE the principal's requirements"
+    return f"- {f['id']} | {f['status']} | {f['check']} | {f['file']} | used by: {used}\n  reason: {f['reason']}"
+
+
+def user_message(defect: dict, items: list[dict], pack: list[dict] | None = None) -> str:
     problem = (
         f"Planted problem {defect['id']} (kind: {defect['kind']}, expected status: {defect['expected_status']})\n"
         f"Document: {defect['file']} ({defect['document_number']}, {defect['title']})\n"
         f"Where: {defect['location']}\nWhat: {defect['note']}"
     )
-    return problem + "\n\nFindings:\n" + "\n".join(finding_line(i) for i in items)
+    text = problem + "\n\nFindings:\n" + "\n".join(finding_line(i) for i in items)
+    if pack:
+        text += "\n\nProblems found in the pack:\n" + "\n".join(pack_line(u) for u in pack)
+    return text
 
 
-def judge_defect(chat, defect: dict, items: list[dict]) -> tuple[dict, object]:
+def judge_defect(chat, defect: dict, items: list[dict], pack: list[dict] | None = None) -> tuple[dict, object]:
     result = chat.complete(
-        [{"role": "system", "content": JUDGE_SYSTEM}, {"role": "user", "content": user_message(defect, items)}],
+        [{"role": "system", "content": JUDGE_SYSTEM}, {"role": "user", "content": user_message(defect, items, pack)}],
         schema=JUDGE_SCHEMA,
         schema_name="defect_check",
     )
     known = {i["id"]: i for i in items}
+    for u in pack or []:
+        known[u["finding"]["id"]] = {"status": u["finding"]["status"], "outside": u["outsideRequirements"]}
     found = [f for f in result.data["findings"] if f in known]
     flagged = bool(result.data["flagged"]) and bool(found)
+    # Caught through a requirement: a requirement finding, or a pack problem a requirement used.
+    via_requirement = any(not known[f].get("outside") for f in found)
     return {
         "id": defect["id"],
         "kind": defect["kind"],
@@ -123,22 +137,26 @@ def judge_defect(chat, defect: dict, items: list[dict]) -> tuple[dict, object]:
         "flagged": flagged,
         "findings": found if flagged else [],
         "statuses": sorted({known[f]["status"] for f in found}) if flagged else [],
+        "via_requirement": flagged and via_requirement,
         "reason": result.data["reason"],
     }, result.usage
 
 
 def outcome(row: dict) -> str:
+    """A defect is caught through a requirement, or as a pack problem outside the principal's requirements (#40).
+    With the pack problems, every defect can be flagged, so one that isn't is missed whether or not it's in scope."""
     if row["kind"] in SHOULD_FLAG:
         if row["flagged"]:
-            return "caught"
-        return "missed" if row["in_scope"] else "out_of_scope"
+            return "caught" if row.get("via_requirement", True) else "caught_outside"
+        return "missed"
     return "false_positive" if row["flagged"] else "correctly_left"
 
 
-def summarise(rows: list[dict], items: list[dict]) -> dict:
+def summarise(rows: list[dict], items: list[dict], pack: list[dict] | None = None) -> dict:
     out = {k: sum(1 for r in rows if r["outcome"] == k) for k in OUTCOMES}
     matched = {f for r in rows if r["kind"] in SHOULD_FLAG for f in r["findings"]}
     unmatched = [i["id"] for i in items if i["status"] != "Met" and i["id"] not in matched]
+    unmatched += [u["finding"]["id"] for u in pack or [] if u["finding"]["id"] not in matched]
     in_scope = [r for r in rows if r["kind"] in SHOULD_FLAG and r["in_scope"]]
     return {
         **out,
@@ -147,38 +165,42 @@ def summarise(rows: list[dict], items: list[dict]) -> dict:
         "passed": out["missed"] == 0 and out["false_positive"] == 0,
         "findings": len(items),
         "not_met": sum(1 for i in items if i["status"] != "Met"),
+        "pack_findings": len(pack or []),
         "unmatched_not_met": len(unmatched),
         "unmatched_ids": unmatched,
     }
 
 
-OUTCOMES = ("caught", "missed", "out_of_scope", "false_positive", "correctly_left")
+OUTCOMES = ("caught", "caught_outside", "missed", "false_positive", "correctly_left")
 
 
 def score(chat, report: dict, defects: list[dict]) -> tuple[list[dict], list]:
     items = report["items"]
+    pack = report.get("packFindings") or []
     with ThreadPoolExecutor(WORKERS) as pool:
-        replies = list(pool.map(lambda d: judge_defect(chat, d, items), defects))
+        replies = list(pool.map(lambda d: judge_defect(chat, d, items, pack), defects))
     rows = [r | {"outcome": outcome(r)} for r, _ in replies]
     return rows, [u for _, u in replies]
 
 
-def report_lines(rows: list[dict], summary: dict, items: list[dict]) -> list[str]:
+def report_lines(rows: list[dict], summary: dict, items: list[dict], pack: list[dict] | None = None) -> list[str]:
     lines = []
     for r in rows:
         found = f" -> {', '.join(r['findings'])} ({', '.join(r['statuses'])})" if r["findings"] else ""
         lines.append(f"{r['outcome'].upper():<15} {r['id']} [{r['kind']}, expected {r['expected_status']}]{found}")
-        if r["outcome"] in ("missed", "false_positive", "out_of_scope"):
+        if r["outcome"] in ("missed", "false_positive"):
             lines.append(f"                {r['reason'][:160]}")
     by_id = {i["id"]: i for i in items}
+    for u in pack or []:
+        by_id[u["finding"]["id"]] = u["finding"] | {"applies": "outside" if u["outsideRequirements"] else "used"}
     lines.append(
-        f"\nDefects: {summary['caught']} caught, {summary['missed']} missed, {summary['out_of_scope']} out of scope "
-        f"(of {summary['defects']}; {summary['in_scope_defects']} in scope). "
+        f"\nDefects: {summary['caught']} caught through a requirement, {summary['caught_outside']} caught outside the "
+        f"requirements, {summary['missed']} missed (of {summary['defects']}; {summary['in_scope_defects']} in scope). "
         f"Decoy, extraction and expiring rows: {summary['false_positive']} flagged, {summary['correctly_left']} left."
     )
     lines.append(f"Gate 2 {'PASSED' if summary['passed'] else 'NOT PASSED'}")
     lines.append(
-        f"\n{summary['unmatched_not_met']} of {summary['not_met']} findings that aren't Met match no planted defect "
+        f"\n{summary['unmatched_not_met']} findings that aren't Met and pack problems match no planted defect "
         "(a person decides: real gap or mistake):"
     )
     for i in summary["unmatched_ids"]:
@@ -213,8 +235,9 @@ def main(argv: list[str]) -> int:
         print(f"Gap report: {source.relative_to(ROOT)}")
 
     rows, usages = score(chat, report, load_defects())
-    summary = summarise(rows, report["items"])
-    print("\n".join(report_lines(rows, summary, report["items"])))
+    pack = report.get("packFindings") or []
+    summary = summarise(rows, report["items"], pack)
+    print("\n".join(report_lines(rows, summary, report["items"], pack)))
 
     if "--no-save" not in argv:
         git = git_state()
@@ -238,6 +261,11 @@ def main(argv: list[str]) -> int:
             },
             "summary": summary,
             "defects": rows,
+            "pack_findings": [
+                {k: u["finding"][k] for k in ("id", "source", "check", "category", "status", "reason", "file")}
+                | {"requirement_ids": u["requirementIds"], "outside": u["outsideRequirements"]}
+                for u in pack
+            ],
             # Findings without the requirement text, which comes from a copyrighted document (REQ-4).
             "findings": [
                 {k: i[k] for k in ("id", "category", "status", "applies", "reason")}

@@ -53,7 +53,8 @@ public sealed partial class FileRequirementStore(GapOptions options) : IRequirem
 /// Requirements are checked in parallel, up to <see cref="GapOptions.Concurrency"/> at a time. A requirement that
 /// fails (a bad reply, a rate limit) comes back as Error instead of failing the whole run.
 /// </summary>
-public sealed partial class GapService(IRequirementStore store, IPackSearch search, IChatClient chat, GapOptions options, ILogger<GapService> logger)
+public sealed partial class GapService(IRequirementStore store, IPackSearch search, IChatClient chat, GapOptions options,
+    IPackFindingStore packFindings, ILogger<GapService> logger)
 {
     private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
 
@@ -75,48 +76,68 @@ public sealed partial class GapService(IRequirementStore store, IPackSearch sear
         }
 
         var principal = $"{set.Source.Title} ({set.Source.Publisher})";
+        var known = await packFindings.LoadAsync(cancellationToken).ConfigureAwait(false);
         var items = new GapItem[requirements.Count];
         await Parallel.ForEachAsync(
             Enumerable.Range(0, requirements.Count),
             new ParallelOptions { MaxDegreeOfParallelism = options.Concurrency, CancellationToken = cancellationToken },
-            async (i, ct) => items[i] = await CheckOneSafelyAsync(requirements[i], principal, ct).ConfigureAwait(false)).ConfigureAwait(false);
+            async (i, ct) => items[i] = await CheckOneSafelyAsync(requirements[i], principal, known, ct).ConfigureAwait(false)).ConfigureAwait(false);
 
+        // Each pack finding with the requirements that took it into account; the rest are outside the principal's
+        // requirements (GAP-9).
+        var uses = known
+            .Select(f =>
+            {
+                var ids = items.Where(x => x.PackFindings.Contains(f.Id)).Select(x => x.Id).ToList();
+                return new PackFindingUse(f, ids, ids.Count == 0);
+            })
+            .ToList();
         var summary = new GapSummary(
             items.Length,
             Count(items.Select(x => x.Status), [.. GapStatus.Findings, GapStatus.Error]),
             Count(items.Select(x => x.Applies), Applies.All),
             items.Sum(x => x.Citations.Count(c => !c.QuoteVerified)),
+            uses.Count,
+            uses.Count(u => u.OutsideRequirements),
             items.Sum(x => x.Usage.InputTokens),
             items.Sum(x => x.Usage.OutputTokens),
             (long)Stopwatch.GetElapsedTime(started).TotalMilliseconds);
         return new GapReport(document, set.Source.Title, set.Source.Publisher, set.Model, set.PromptVersion, options.Supplier,
-            options.CheckDate, summary, items);
+            options.CheckDate, summary, items, uses);
     }
 
-    private async Task<GapItem> CheckOneSafelyAsync(Requirement requirement, string principal, CancellationToken cancellationToken)
+    private async Task<GapItem> CheckOneSafelyAsync(Requirement requirement, string principal, IReadOnlyList<PackFinding> known,
+        CancellationToken cancellationToken)
     {
         try
         {
-            return await CheckOneAsync(requirement, principal, cancellationToken).ConfigureAwait(false);
+            return await CheckOneAsync(requirement, principal, known, cancellationToken).ConfigureAwait(false);
         }
         catch (Exception e) when (e is not OperationCanceledException)
         {
             LogFailed(logger, requirement.Id, e);
             return new GapItem(requirement.Id, requirement.Text, requirement.Category, requirement.Condition, requirement.Page,
-                GapStatus.Error, Applies.Unclear, "This requirement couldn't be checked.", [], [], GapUsage.None,
+                GapStatus.Error, Applies.Unclear, "This requirement couldn't be checked.", [], [], [], GapUsage.None,
                 $"{e.GetType().Name}: {e.Message.Split('\n')[0]}");
         }
     }
 
-    public async Task<GapItem> CheckOneAsync(Requirement requirement, string principal, CancellationToken cancellationToken = default)
+    public async Task<GapItem> CheckOneAsync(Requirement requirement, string principal, IReadOnlyList<PackFinding>? known = null,
+        CancellationToken cancellationToken = default)
     {
+        known ??= [];
         ArgumentNullException.ThrowIfNull(requirement);
         var started = Stopwatch.GetTimestamp();
-        // Superseded revisions are never evidence that a requirement is met (GAP-7), so leave them out, keeping
-        // the number of passages the model reads the same.
-        var found = await search.SearchAsync(GapPrompt.Query(requirement), options.Passages + SupersededAllowance, cancellationToken)
-            .ConfigureAwait(false);
-        var passages = found.Where(p => !p.Superseded).Take(options.Passages).ToList();
+        // One search for the requirement, and one for each kind of evidence it expects (GAP-10), merged in turn so
+        // each search's best passages come first. Superseded revisions are never evidence that a requirement is met
+        // (GAP-7), so they're left out, keeping the number of passages the model reads the same.
+        var results = new List<IReadOnlyList<Passage>>();
+        foreach (var query in GapPrompt.Queries(requirement))
+        {
+            results.Add(await search.SearchAsync(query, options.Passages + SupersededAllowance, cancellationToken).ConfigureAwait(false));
+        }
+
+        var passages = Interleave(results).Where(p => !p.Superseded).Take(options.Passages).ToList();
         var searchMs = (long)Stopwatch.GetElapsedTime(started).TotalMilliseconds;
         var retrieved = passages
             .Select((p, i) => new RetrievedPassage(i + 1, p.File, AskService.PageFor(p), p.Sheet, p.Section, p.Superseded, p.Score))
@@ -131,7 +152,7 @@ public sealed partial class GapService(IRequirementStore store, IPackSearch sear
         var response = await chat.GetResponseAsync(
             [
                 new ChatMessage(ChatRole.System, GapPrompt.System(options.CheckDate, options.Supplier)),
-                new ChatMessage(ChatRole.User, GapPrompt.User(requirement, principal, passages)),
+                new ChatMessage(ChatRole.User, GapPrompt.User(requirement, principal, passages, known)),
             ],
             chatOptions,
             cancellationToken).ConfigureAwait(false);
@@ -145,8 +166,26 @@ public sealed partial class GapService(IRequirementStore store, IPackSearch sear
             .Select(c => AskService.ToCitation(passages[c.Passage - 1], c.Quote))
             .ToList();
         return new GapItem(requirement.Id, requirement.Text, requirement.Category, requirement.Condition, requirement.Page,
-            reply.Status, reply.Applies, reply.Reason.Trim(), citations, retrieved,
+            reply.Status, reply.Applies, reply.Reason.Trim(), citations,
+            (reply.PackFindings ?? []).Where(id => known.Any(f => f.Id == id)).Distinct().ToList(), retrieved,
             new GapUsage(response.ModelId, usage.InputTokens, usage.OutputTokens, usage.ReasoningTokens, searchMs, modelMs), null);
+    }
+
+    /// <summary>The first result of each search, then the second of each, and so on, without repeats.</summary>
+    public static IEnumerable<Passage> Interleave(IReadOnlyList<IReadOnlyList<Passage>> results)
+    {
+        ArgumentNullException.ThrowIfNull(results);
+        var seen = new HashSet<string>(StringComparer.Ordinal);
+        for (var rank = 0; results.Any(r => rank < r.Count); rank++)
+        {
+            foreach (var r in results)
+            {
+                if (rank < r.Count && seen.Add(r[rank].Id))
+                {
+                    yield return r[rank];
+                }
+            }
+        }
     }
 
     private static Dictionary<string, int> Count(IEnumerable<string> values, IEnumerable<string> keys)
@@ -183,7 +222,8 @@ public sealed partial class GapService(IRequirementStore store, IPackSearch sear
     [LoggerMessage(Level = LogLevel.Warning, Message = "Gap check failed for {RequirementId}")]
     private static partial void LogFailed(ILogger logger, string requirementId, Exception exception);
 
-    private sealed record Reply(string Applies, string Status, string Reason, IReadOnlyList<ReplyCitation> Citations);
+    private sealed record Reply(string Applies, string Status, string Reason, IReadOnlyList<ReplyCitation> Citations,
+        [property: System.Text.Json.Serialization.JsonPropertyName("pack_findings")] IReadOnlyList<string>? PackFindings);
 
     private sealed record ReplyCitation(int Passage, string Quote);
 }

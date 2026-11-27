@@ -41,13 +41,18 @@ public static class GapPrompt
           when the requirement itself asks for something the passages don't show (a record as well as a procedure).
         - A passage marked SUPERSEDED is an older revision. It doesn't show the requirement is met; judge from current
           revisions. (Search leaves superseded revisions out, so you shouldn't see any.)
+        - Known problems in the pack: you may be given problems already found by a document audit and the expiry
+          register (expired certificates, overdue reviews, missing sign-offs, missing documents, contradictions). If one
+          is about evidence this requirement relies on, take it into account in the status and reason, and list its id
+          in pack_findings. Leave out the ones that don't bear on this requirement.
         - reason: one sentence naming the document and the fact that decides the status.
         - citations: the passages your finding relies on: the passage number and a short quote copied exactly,
           character for character. For "Missing", cite only passages that show the gap (such as a register listing
           something that isn't in the pack); otherwise none.
         """;
 
-    public static string User(Requirement requirement, string principal, IReadOnlyList<Passage> passages)
+    public static string User(Requirement requirement, string principal, IReadOnlyList<Passage> passages,
+        IReadOnlyList<PackFinding>? known = null)
     {
         ArgumentNullException.ThrowIfNull(requirement);
         ArgumentNullException.ThrowIfNull(passages);
@@ -67,6 +72,16 @@ public static class GapPrompt
             sb.AppendLine().Append('[').Append(i + 1).Append("] ").AppendLine(AskPrompt.Header(passages[i])).AppendLine(passages[i].Content.Trim());
         }
 
+        if (known is { Count: > 0 })
+        {
+            sb.AppendLine().AppendLine("Known problems in the pack:");
+            foreach (var f in known)
+            {
+                sb.Append("- ").Append(f.Id).Append(" [").Append(f.Category).Append("] ").Append(f.File).Append(": ")
+                    .AppendLine(f.Reason);
+            }
+        }
+
         return sb.ToString();
     }
 
@@ -79,6 +94,26 @@ public static class GapPrompt
             : requirement.Text;
     }
 
+    /// <summary>How many of the expected kinds of evidence get a search of their own (GAP-10).</summary>
+    public const int EvidenceSearches = 3;
+
+    /// <summary>The searches for a requirement: the requirement with its evidence, then each kind of evidence alone.</summary>
+    public static IReadOnlyList<string> Queries(Requirement requirement)
+    {
+        ArgumentNullException.ThrowIfNull(requirement);
+        var queries = new List<string> { Query(requirement) };
+        if (requirement.Evidence is { Count: > 1 } evidence)
+        {
+            queries.AddRange(evidence.Where(e => !string.IsNullOrWhiteSpace(e)).Take(EvidenceSearches));
+        }
+        else if (requirement.Evidence is { Count: 1 } one && !string.IsNullOrWhiteSpace(one[0]))
+        {
+            queries.Add(one[0]);
+        }
+
+        return queries.Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+    }
+
     /// <summary>Strict JSON Schema for the finding (LLM-4).</summary>
     public static readonly JsonElement Schema = JsonElement.Parse("""
         {
@@ -87,6 +122,7 @@ public static class GapPrompt
             "applies": { "type": "string", "enum": ["yes", "no", "unclear"] },
             "status": { "type": "string", "enum": ["Met", "Partial", "Missing", "Expired"] },
             "reason": { "type": "string", "description": "one sentence: the document and the fact that decides it" },
+            "pack_findings": { "type": "array", "items": { "type": "string" }, "description": "ids of known problems that bear on it" },
             "citations": {
               "type": "array",
               "items": {
@@ -100,7 +136,7 @@ public static class GapPrompt
               }
             }
           },
-          "required": ["applies", "status", "reason", "citations"],
+          "required": ["applies", "status", "reason", "pack_findings", "citations"],
           "additionalProperties": false
         }
         """);

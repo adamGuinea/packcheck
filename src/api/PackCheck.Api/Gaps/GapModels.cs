@@ -58,6 +58,7 @@ public sealed record GapItem(
     string Applies,
     string Reason,
     IReadOnlyList<Citation> Citations,
+    IReadOnlyList<string> PackFindings,
     IReadOnlyList<RetrievedPassage> Retrieved,
     GapUsage Usage,
     string? Error);
@@ -72,6 +73,8 @@ public sealed record GapSummary(
     IReadOnlyDictionary<string, int> ByStatus,
     IReadOnlyDictionary<string, int> ByApplies,
     int UnverifiedQuotes,
+    int PackFindings,
+    int OutsideRequirements,
     long InputTokens,
     long OutputTokens,
     long ElapsedMs);
@@ -86,7 +89,8 @@ public sealed record GapReport(
     string? Supplier,
     DateOnly CheckDate,
     GapSummary Summary,
-    IReadOnlyList<GapItem> Items);
+    IReadOnlyList<GapItem> Items,
+    IReadOnlyList<PackFindingUse> PackFindings);
 
 /// <summary>
 /// Gap check settings. Passages: how many search results the model reads per requirement (GAP-2). Concurrency: how

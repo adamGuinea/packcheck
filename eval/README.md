@@ -155,7 +155,7 @@ uv run python eval/gate2.py --document minres-isolation
 uv run python eval/gate2.py --report data/cache/gaps/qh-hs-gui-001.json --no-save   # score a saved gap report
 ```
 
-One judge call per row of `defects.csv` decides whether any requirement covers it (in scope) and whether a finding identifies it (EV-18). Defects come out caught, missed or out of scope. Decoy, extraction and expiring rows come out as a false positive or correctly left. It passes with no misses and no false positives (exit code 0). Findings that aren't Met and match no defect are listed for a person to review. Results go to `results/<date>-<commit>-gate2-<document>.json`, without the requirement text (REQ-4). Scoring costs about USD 0.40. Results and what to tune: [docs/gate2.md](../docs/gate2.md).
+One judge call per row of `defects.csv` decides whether any requirement covers it (in scope), and whether a finding or a problem found in the pack (the document audit and expiry register) identifies it (EV-18, EV-20). Defects come out caught through a requirement, caught outside the requirements, or missed. Decoy, extraction and expiring rows come out as a false positive or correctly left. It passes with no misses and no false positives (exit code 0). Findings that aren't Met and match no defect are listed for a person to review. Results go to `results/<date>-<commit>-gate2-<document>.json`, without the requirement text (REQ-4). Scoring costs about USD 0.40. Results and what to tune: [docs/gate2.md](../docs/gate2.md).
 
 ## expiry_register.py
 

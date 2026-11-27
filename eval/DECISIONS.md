@@ -155,3 +155,9 @@ A defect is then caught, missed or out of scope. A decoy, extraction or expiring
 **Why.** "Never state a date that isn't in the document" is a fact about text, so it can be checked exactly, with no judge to trust. Checking the saved register, not just the build's own checks, catches a bug in either. A defect's status at the check date is also exact once the right item is found, and file plus holder finds it without a judge.
 
 **Seen.** 100 of 100 dates in their documents, and 8 of 8 defects right, including D08 (a licence only readable by OCR, current) and D11 (expiring in 59 days).
+
+## EV-20 Gate 2 also counts problems found in the pack; a defect that isn't flagged is missed, in scope or not (#40)
+
+**Decision.** The Gate 2 judge also sees the gap report's pack findings (the document audit and expiry register, GAP-9), each marked with the requirements that used it or as outside the principal's requirements. A defect is caught through a requirement, caught outside the requirements, or missed. "Out of scope" no longer excuses a miss: with the audit, a problem the principal doesn't ask about can still be flagged, as #40 asks. Decoys are checked against the pack findings too.
+
+**Why.** EV-18's "out of scope" was right for a checker that only followed the principal's requirements. With the audit, the pack is checked for problems any principal would care about, and listing them as outside the requirements is part of the result. "In scope" is still reported, so it shows which defects the principal's own document would have caught.

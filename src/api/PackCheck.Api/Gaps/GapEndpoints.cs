@@ -6,6 +6,7 @@ public static class GapEndpoints
     {
         services.AddSingleton(_ => GapOptions.FromConfiguration(configuration, contentRoot));
         services.AddSingleton<IRequirementStore, FileRequirementStore>();
+        services.AddSingleton<IPackFindingStore>(_ => FilePackFindingStore.FromConfiguration(configuration, contentRoot));
         services.AddSingleton<GapService>();
         return services;
     }

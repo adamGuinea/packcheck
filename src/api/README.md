@@ -129,6 +129,10 @@ How it works, for each requirement:
 2. **Finding:** the chat model reads the requirement, its condition, the expected evidence and the numbered passages, and replies in a strict schema: `applies` (yes / no / unclear), `status` (Met / Partial / Missing / Expired), `reason` and `citations` (GAP-3, GAP-4).
 3. **Check:** citations are mapped to file and page and quotes verified, the same as /ask.
 
+**Known problems in the pack** (GAP-9): if the document audit has been built (`uv run python -m audit`), every requirement's prompt also lists the problems it found, including expired items from the expiry register. The model takes those that bear on the requirement into account and lists their ids in `packFindings`. The report's `packFindings` list gives each problem with the requirements that used it. One no requirement used is marked `outsideRequirements`: a problem the principal's document doesn't ask about, which a reviewer should still see.
+
+Each requirement gets one search for its text and evidence, and one for each kind of evidence it expects (GAP-10).
+
 Requirements run four at a time (`PACKCHECK_GAP_CONCURRENCY`). One that fails (a rate limit, an unusable reply) comes back as `Error` with the message, and the rest still run (GAP-6).
 
 | Setting | Default | Meaning |
@@ -136,6 +140,7 @@ Requirements run four at a time (`PACKCHECK_GAP_CONCURRENCY`). One that fails (a
 | `PACKCHECK_SUPPLIER` | `Isaac Valley Hydraulics Pty Ltd` (appsettings.json) | The legal name the evidence should be in |
 | `PACKCHECK_REQUIREMENTS_DIR` | the repo's `data/cache/requirements` | Where the extracted requirements are |
 | `PACKCHECK_GAP_CONCURRENCY` | `4` | Requirements checked at once |
+| `PACKCHECK_AUDIT_FINDINGS` | the repo's `data/cache/audit/findings.json` | The document audit's findings, if built |
 | `PACKCHECK_CHECK_DATE` | today | The "as of" date, shared with /ask |
 
 Errors: 400 when `document` is empty, 404 when it hasn't been extracted or an id isn't one of its requirements.
