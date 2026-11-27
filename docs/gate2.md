@@ -2,7 +2,7 @@
 
 **The bar:** a full gap check of the synthetic pack against one principal document flags every planted defect (`eval/defects.csv`), and flags none of the decoys. False positives are listed, along with what to tune in Phase 3. Scored by `uv run python eval/gate2.py` (EV-18).
 
-**Where it stands (2026-11-27): not passed.** Against Queensland Hydro's prequalification guide, the gap checker catches **6 of the 14 defects that the guide asks about**, and flags 1 of the 4 rows it should leave alone. These figures are from unsaved runs. **Plan (agreed 2026-11-27):** keep #25 open. Build the expiry register (#19) and a document audit pass, feed both into the gap matrix, then do the official saved run.
+**Where it stands (2026-11-27): not passed.** Against Queensland Hydro's prequalification guide, the gap checker catches **6 of the 14 defects that the guide asks about**, and flags 1 of the 4 rows it should leave alone. These figures are from unsaved runs. **Plan (agreed 2026-11-27):** keep #25 open. Build the expiry register (#19) and the document audit pass (#40), feed both into the gap matrix, then do the official saved run.
 
 Setup for every run: Queensland Hydro HS-GUI-0001, 52 requirements extracted by grok-4.7 (prompt v4), grok-4.7 checking the gaps and judging, hybrid search, check date 1 February 2027.
 

@@ -1,5 +1,6 @@
 using PackCheck.Api;
 using PackCheck.Api.Ask;
+using PackCheck.Api.Expiries;
 using PackCheck.Api.Gaps;
 using PackCheck.Api.Models;
 
@@ -15,6 +16,7 @@ builder.Services.AddHealthChecks();
 builder.Services.AddPackCheckModels(builder.Configuration);
 builder.Services.AddPackCheckAsk(builder.Configuration);
 builder.Services.AddPackCheckGaps(builder.Configuration, builder.Environment.ContentRootPath);
+builder.Services.AddPackCheckExpiries(builder.Configuration, builder.Environment.ContentRootPath);
 
 var app = builder.Build();
 
@@ -34,7 +36,10 @@ app.MapAsk();
 // The pack checked against a principal document's extracted requirements (#18).
 app.MapGaps();
 
-// Still to come: the expiry register (#19). Requirement extraction (#16) is a Python step (REQ-1).
+// Every expiry and due date in the pack, at the check date (#19).
+app.MapExpiries();
+
+// Requirement extraction (#16) and building the expiry register (#19) are Python steps (REQ-1, EXP-1).
 
 app.Run();
 

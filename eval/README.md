@@ -157,5 +157,14 @@ uv run python eval/gate2.py --report data/cache/gaps/qh-hs-gui-001.json --no-sav
 
 One judge call per row of `defects.csv` decides whether any requirement covers it (in scope) and whether a finding identifies it (EV-18). Defects come out caught, missed or out of scope. Decoy, extraction and expiring rows come out as a false positive or correctly left. It passes with no misses and no false positives (exit code 0). Findings that aren't Met and match no defect are listed for a person to review. Results go to `results/<date>-<commit>-gate2-<document>.json`, without the requirement text (REQ-4). Scoring costs about USD 0.40. Results and what to tune: [docs/gate2.md](../docs/gate2.md).
 
+## expiry_register.py
+
+Checks the expiry register (#19) with no model calls (EV-19): every item's quote is in its document with its printed date in the quote, and the dated planted defects have the right status at the check date (D01, D06, D12, D15, D16, D17 expired, D11 expiring, D08 current). Exit code 0 when both pass.
+
+```bash
+uv run python -m expiries                 # build the register first (about USD 0.30)
+uv run python eval/expiry_register.py
+```
+
 ## Still to come
 - The full harness (#26): every question, trends over time, model comparison (#27)

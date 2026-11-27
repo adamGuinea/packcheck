@@ -147,3 +147,11 @@ A defect is then caught, missed or out of scope. A decoy, extraction or expiring
 - The in-scope call is the judge's and moved between runs (D15, D17).
 - grok-4.7 judges grok-4.7's findings (EV-12).
 - The clean pack (`build.py --clean`), indexed separately, would give a proper false-positive baseline. Not built yet.
+
+## EV-19 The expiry register is checked without a model: dates against the pack, defects by file and holder (#19)
+
+**Decision.** `eval/expiry_register.py` makes no model calls. It looks up every item's quote again in the pack's chunks, and checks that the printed date is in the quote. Then, for each dated planted defect (D01, D06, D08, D11, D12, D15, D16, D17), it finds the register items for that defect's file and holder, and checks they all have the expected status. The defect-to-item mapping is written in the script (`EXPECTED`), from each defect's note.
+
+**Why.** "Never state a date that isn't in the document" is a fact about text, so it can be checked exactly, with no judge to trust. Checking the saved register, not just the build's own checks, catches a bug in either. A defect's status at the check date is also exact once the right item is found, and file plus holder finds it without a judge.
+
+**Seen.** 100 of 100 dates in their documents, and 8 of 8 defects right, including D08 (a licence only readable by OCR, current) and D11 (expiring in 59 days).

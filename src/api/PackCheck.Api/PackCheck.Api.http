@@ -29,3 +29,12 @@ POST {{baseUrl}}/gaps
 Content-Type: application/json
 
 { "document": "qh-hs-gui-001" }
+
+### Expiry register (#19): build it first with uv run python -m expiries
+GET {{baseUrl}}/expiries
+
+### Only what's expired at the check date
+GET {{baseUrl}}/expiries?status=expired
+
+### What expires in the next 30 days
+GET {{baseUrl}}/expiries?status=expiring&days=30

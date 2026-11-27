@@ -21,7 +21,7 @@ Being built in three two-week phases, tracked in [Issues](../../issues) and [Mil
 - [Gate 1](docs/gate1.md): Q&A results, what failed and why
 - [Gate 2](docs/gate2.md): gap checker against the planted defects, false positives, what to tune
 - [Model comparison](docs/model-comparison.md): cheaper Grok models against grok-4.7 (first pass)
-- Each area has a README (what it does, how to run it) and a DECISIONS file (why it's built that way): [ingestion](ingestion/README.md), [model client](llm/README.md), [requirement extraction](requirements/README.md), [evaluation](eval/README.md), [infrastructure](infra/README.md), [synthetic pack](tools/synthpack/README.md), [API and /ask](src/api/README.md)
+- Each area has a README (what it does, how to run it) and a DECISIONS file (why it's built that way): [ingestion](ingestion/README.md), [model client](llm/README.md), [requirement extraction](requirements/README.md), [expiry register](expiries/README.md), [evaluation](eval/README.md), [infrastructure](infra/README.md), [synthetic pack](tools/synthpack/README.md), [API and /ask](src/api/README.md)
 
 ## Planned architecture
 
@@ -41,6 +41,7 @@ Being built in three two-week phases, tracked in [Issues](../../issues) and [Mil
 | `ingestion/` | Parsing, chunking, embedding and indexing (Python) |
 | `llm/` | Model client: chat and embedding calls, usage logging (Python) |
 | `requirements/` | Requirement extraction from a principal's document (Python) |
+| `expiries/` | The expiry register: every expiry and due date in the pack (Python) |
 | `src/api/` | .NET API (`PackCheck.slnx`: `PackCheck.Api` and `PackCheck.Api.Tests`) |
 | `src/web/` | React front end |
 | `eval/` | Test set, seeded defects, evaluation harness and results |
@@ -97,6 +98,8 @@ uv run python eval/retrieval.py --compare  # retrieval recall@5 and hit@5: keywo
 uv run python -m llm                       # check the configured chat and embedding models answer
 uv run python eval/run_qa.py --gate1       # score POST /ask on the Gate 1 questions (start the API first)
 uv run python -m requirements             # extract both principal documents' requirements: data/cache/requirements/
+uv run python -m expiries                 # build the expiry register: data/cache/expiries/register.json
+uv run python eval/expiry_register.py     # check every register date is in its document, and the dated defects
 ```
 
 ### .NET: API

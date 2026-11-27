@@ -1,6 +1,6 @@
 # API
 
-The .NET (ASP.NET Core minimal API) back end the web app will call. **Today it has a health check, the model client (#13), POST /ask (#14) and POST /gaps (#18).** Each endpoint arrives with its issue.
+The .NET (ASP.NET Core minimal API) back end the web app will call. **Today it has a health check, the model client (#13), POST /ask (#14), POST /gaps (#18) and GET /expiries (#19).** Each endpoint arrives with its issue.
 
 ```bash
 cd src/api
@@ -24,7 +24,7 @@ PACKCHECK_LIVE_MODELS=1 dotnet test --filter "FullyQualifiedName~LiveModelTests"
 | `POST /ask` | #14 | Search the index, ask the model, return the answer with citations (file, page or section, quote), or "Not found in this pack." **Done.** |
 | requirement extraction | #16 | Not an endpoint for now: a Python step in [requirements/](../../requirements/README.md) writes the list, and the gap checker reads it (REQ-1). |
 | `POST /gaps` | #18 | Met / Partial / Missing / Expired for each of a principal document's requirements, with whether it applies, a reason and citations. **Done.** |
-| expiry register | #19 | Everything in the pack with an expiry date, as of the check date. |
+| `GET /expiries` | #19 | Every expiry and due date in the pack, expired / expiring / current at the check date, with its source and quote. **Done.** |
 
 ## POST /ask (#14)
 
@@ -156,3 +156,22 @@ Scoring every defect, and listing the false positives, is Gate 2 (#25).
 **Many of the Missing findings are real gaps in the pack, not mistakes.**
 - **Queensland Hydro:** the pack was never built to answer its questionnaire. It has no past-performance statement and no permit to work procedure, and the system is aligned to ISO 45001 but not certified.
 - **MinRes:** most of its 91 items are MinRes's own process (its assessments, its permit boards). Against a supplier's own pack, those mostly reduce to one action: commit to following MinRes's procedure on its sites.
+
+## GET /expiries (#19)
+
+The expiry register: every expiry and due date in the pack, built offline by `uv run python -m expiries` (EXP-1), with each item's status worked out here against the check date.
+
+```bash
+curl -s localhost:5080/expiries
+curl -s 'localhost:5080/expiries?status=expired'
+curl -s 'localhost:5080/expiries?days=30'
+```
+
+`days` is the "expiring" window (0 to 365, default 60). `status` filters to expired, expiring or current. The summary always counts the whole register. Items are soonest first, each with `what`, `holder`, `kind`, the printed `date`, the `due` date, `derived` (a worked-out SDS review date), `status`, `replacedBy`, the `quote` and `column` it comes from, and its `sources`. Field meanings: [expiries/README.md](../../expiries/README.md).
+
+| Setting | Default | Meaning |
+| --- | --- | --- |
+| `PACKCHECK_EXPIRY_REGISTER` | the repo's `data/cache/expiries/register.json` | The built register |
+| `PACKCHECK_CHECK_DATE` | today | The "as of" date, shared with /ask and /gaps |
+
+Errors: 400 for a bad `days` or `status`, 404 when the register hasn't been built.
