@@ -124,3 +124,124 @@ button {
   font-size: 1.5rem;
   font-weight: 600;
 }
+
+.small {
+  font-size: 0.85rem;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+button.link {
+  background: none;
+  border: none;
+  color: var(--accent);
+  padding: 0.15rem 0.4rem;
+  text-align: left;
+}
+
+.ask textarea {
+  width: 100%;
+  box-sizing: border-box;
+  font: inherit;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  resize: vertical;
+}
+
+.ask-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.examples {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+  margin-top: 1rem;
+}
+
+.answer {
+  margin-top: 1.25rem;
+  border-top: 1px solid var(--line);
+  padding-top: 1rem;
+}
+
+.answer-text {
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+.answer.not-found strong {
+  display: block;
+  font-size: 1.05rem;
+}
+
+.citations {
+  list-style: none;
+  padding: 0;
+  margin: 0.75rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.chip {
+  background: #eef3fa;
+  color: var(--text);
+  border: 1px solid #c9d8ec;
+  border-radius: 999px;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.9rem;
+}
+
+.chip.superseded {
+  background: #f3f3f3;
+  border-color: var(--line);
+}
+
+.chip-place {
+  color: var(--muted);
+}
+
+.chip-tag {
+  margin-left: 0.5rem;
+  font-size: 0.75rem;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0 0.4rem;
+}
+
+.chip-tag.warn {
+  color: var(--error);
+  border-color: var(--error);
+}
+
+.quote {
+  margin: 0.5rem 0 0.25rem 1rem;
+}
+
+.quote blockquote {
+  margin: 0 0 0.4rem;
+  padding-left: 0.75rem;
+  border-left: 3px solid var(--accent);
+}
+
+.quote blockquote.unverified {
+  border-left-color: var(--error);
+}

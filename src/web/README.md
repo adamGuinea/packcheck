@@ -1,6 +1,11 @@
 # Web app
 
-The React front end (#20): sign in with Entra ID, then the screens for the pack, questions, the gap matrix, expiries and results. Today the frame, sign-in and the Pack screen are built. The Pack screen shows the expiry summary from the API, which proves signed-in API calls work end to end. The other screens arrive with their issues: Ask (#21), Gap matrix (#23), Expiries (#37) and Results (#29).
+The React front end (#20): sign in with Entra ID, then the screens for the pack, questions, the gap matrix, expiries and results. Built so far:
+- **The frame and sign-in** (#20).
+- **Pack:** the expiry summary from the API.
+- **Ask (#21):** a question box; the answer; one citation chip per document and page (or sheet or section), which opens to show the quotes and flags any not found word for word; and a plain "Not found in this pack." state.
+
+The other screens arrive with their issues: Gap matrix (#23), Expiries (#37) and Results (#29). Clicking a citation to open the document at the cited page is #22.
 
 Why it's built this way: [DECISIONS.md](DECISIONS.md). Sign-in on the API side: [src/api/DECISIONS.md](../api/DECISIONS.md) (AUTH-1 to AUTH-3).
 
@@ -66,7 +71,7 @@ The web app uses MSAL (Microsoft's sign-in library). It sends you to Microsoft's
 | `src/auth.ts` | MSAL setup, and getting an API token |
 | `src/api.ts` | `apiFetch`: calls the API with the token and turns error replies into `ApiError` |
 | `src/App.tsx`, `src/Layout.tsx` | Routes, navigation, and the sign-in gate |
-| `src/pages/` | One file per screen |
+| `src/pages/` | One file per screen. `AskPage.tsx` also has `citationPlace` (page, sheet or section, as /ask cites them: ASK-5) and `groupCitations` (one chip per document and place) |
 
 ## Packages
 
