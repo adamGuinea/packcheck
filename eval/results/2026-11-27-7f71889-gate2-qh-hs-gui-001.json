@@ -1,0 +1,1267 @@
+{
+  "run": {
+    "at": "2026-11-27T09:53:09+00:00",
+    "git": {
+      "commit": "7f71889",
+      "dirty": false
+    },
+    "document": "qh-hs-gui-001",
+    "gap_report": "data/cache/gaps/qh-hs-gui-001.json",
+    "check_date": "2027-02-01",
+    "extraction": {
+      "model": "grok-4.7",
+      "prompt": 4
+    },
+    "gap_models": [
+      "grok-4.7"
+    ],
+    "gap_summary": {
+      "requirements": 52,
+      "byStatus": {
+        "Met": 11,
+        "Partial": 18,
+        "Missing": 22,
+        "Expired": 1,
+        "Error": 0
+      },
+      "byApplies": {
+        "yes": 44,
+        "no": 0,
+        "unclear": 8
+      },
+      "unverifiedQuotes": 0,
+      "packFindings": 23,
+      "outsideRequirements": 3,
+      "inputTokens": 235146,
+      "outputTokens": 165120,
+      "elapsedMs": 508743
+    },
+    "judge": "grok-4.7",
+    "judge_tokens": {
+      "input": 139160,
+      "output": 35787
+    }
+  },
+  "summary": {
+    "caught": 13,
+    "caught_outside": 2,
+    "missed": 0,
+    "false_positive": 0,
+    "correctly_left": 4,
+    "defects": 15,
+    "in_scope_defects": 13,
+    "passed": true,
+    "findings": 52,
+    "not_met": 41,
+    "pack_findings": 23,
+    "unmatched_not_met": 38,
+    "unmatched_ids": [
+      "QH-003",
+      "QH-004",
+      "QH-005",
+      "QH-006",
+      "QH-007",
+      "QH-008",
+      "QH-010",
+      "QH-015",
+      "QH-020",
+      "QH-023",
+      "QH-026",
+      "QH-027",
+      "QH-030",
+      "QH-031",
+      "QH-032",
+      "QH-034",
+      "QH-035",
+      "QH-037",
+      "QH-038",
+      "QH-039",
+      "QH-040",
+      "QH-041",
+      "QH-042",
+      "QH-043",
+      "QH-045",
+      "QH-046",
+      "QH-047",
+      "QH-048",
+      "QH-049",
+      "QH-052",
+      "P-008",
+      "P-010",
+      "P-012",
+      "P-014",
+      "P-019",
+      "P-020",
+      "P-021",
+      "P-023"
+    ]
+  },
+  "defects": [
+    {
+      "id": "D01",
+      "kind": "defect",
+      "area": "Insurance – public liability",
+      "expected_status": "Expired",
+      "in_scope": true,
+      "flagged": true,
+      "findings": [
+        "QH-001",
+        "P-001"
+      ],
+      "statuses": [
+        "Expired"
+      ],
+      "via_requirement": true,
+      "reason": "The public-liability certificate requirement is in scope, and QH-001 and P-001 both state that SAMPLE-PL-2026-00417 expired on 18/01/2027 with no current replacement in the pack.",
+      "outcome": "caught"
+    },
+    {
+      "id": "D02",
+      "kind": "defect",
+      "area": "Insurance – workers' compensation",
+      "expected_status": "Partial",
+      "in_scope": true,
+      "flagged": true,
+      "findings": [
+        "QH-002"
+      ],
+      "statuses": [
+        "Partial"
+      ],
+      "via_requirement": true,
+      "reason": "The WorkCover certificate-of-currency requirement is in scope, and QH-002 (Partial) identifies the planted defect that WorkCover COC.pdf is current but issued to Isaac Valley Hydraulic Services Pty Ltd rather than the supplier.",
+      "outcome": "caught"
+    },
+    {
+      "id": "D03",
+      "kind": "defect",
+      "area": "Safety management system",
+      "expected_status": "Partial",
+      "in_scope": true,
+      "flagged": true,
+      "findings": [
+        "P-016"
+      ],
+      "statuses": [
+        "Partial"
+      ],
+      "via_requirement": true,
+      "reason": "QH-010 asks about an ISO 45001 WHS management system, and P-016 states the SMP claims ISO 45001 alignment while section 3 still cites superseded AS/NZS 4801:2001.",
+      "outcome": "caught"
+    },
+    {
+      "id": "D04",
+      "kind": "defect",
+      "area": "Safe work method statements",
+      "expected_status": "Partial",
+      "in_scope": true,
+      "flagged": true,
+      "findings": [
+        "QH-014",
+        "P-022"
+      ],
+      "statuses": [
+        "Missing",
+        "Partial"
+      ],
+      "via_requirement": true,
+      "reason": "The working-at-heights SWMS is a safe operating procedure under QH-014, and QH-014 and P-022 both state that this SWMS has no review date.",
+      "outcome": "caught"
+    },
+    {
+      "id": "D05",
+      "kind": "defect",
+      "area": "Safe work method statements",
+      "expected_status": "Missing",
+      "in_scope": true,
+      "flagged": true,
+      "findings": [
+        "QH-014",
+        "P-007"
+      ],
+      "statuses": [
+        "Missing",
+        "Partial"
+      ],
+      "via_requirement": true,
+      "reason": "The missing confined-space SWMS falls under the safe operating procedures requirement, and both QH-014 and P-007 state that listed IVH-HSE-SWMS-003 is not in the pack.",
+      "outcome": "caught"
+    },
+    {
+      "id": "D06",
+      "kind": "defect",
+      "area": "Training and competency",
+      "expected_status": "Expired",
+      "in_scope": true,
+      "flagged": true,
+      "findings": [
+        "QH-019",
+        "P-004"
+      ],
+      "statuses": [
+        "Expired",
+        "Partial"
+      ],
+      "via_requirement": true,
+      "reason": "Training-record requirements cover isolation competency, and QH-019 and P-004 both state that Craig Mulholland’s isolation competency expired on 04/12/2026.",
+      "outcome": "caught"
+    },
+    {
+      "id": "D07",
+      "kind": "defect",
+      "area": "Isolation and stored energy",
+      "expected_status": "Partial",
+      "in_scope": true,
+      "flagged": true,
+      "findings": [
+        "QH-014",
+        "P-009"
+      ],
+      "statuses": [
+        "Partial"
+      ],
+      "via_requirement": true,
+      "reason": "QH-014 and P-009 identify that SWMS-002 has the supervisor apply one crew lock for everyone, contradicting the isolation procedure that requires every person to apply their own lock.",
+      "outcome": "caught"
+    },
+    {
+      "id": "D08",
+      "kind": "extraction",
+      "area": "Licences – high risk work",
+      "expected_status": "Met",
+      "in_scope": true,
+      "flagged": false,
+      "findings": [],
+      "statuses": [],
+      "via_requirement": false,
+      "reason": "Plant-operator competency requirements cover this high-risk work licence, but no finding treats the current licence as expired, missing or unreadable; QH-020 cites it as current and faults only the lack of VOC records.",
+      "outcome": "correctly_left"
+    },
+    {
+      "id": "D09",
+      "kind": "defect",
+      "area": "Incident management",
+      "expected_status": "Partial",
+      "in_scope": true,
+      "flagged": true,
+      "findings": [
+        "QH-016",
+        "QH-033",
+        "P-017",
+        "P-018"
+      ],
+      "statuses": [
+        "Partial"
+      ],
+      "via_requirement": true,
+      "reason": "Incident follow-up requirements cover this register, and QH-016, QH-033, P-017 and P-018 identify corrective actions IR-26-002 and IR-26-005 as still open past their due dates.",
+      "outcome": "caught"
+    },
+    {
+      "id": "D10",
+      "kind": "defect",
+      "area": "Plant and vehicle inspections",
+      "expected_status": "Partial",
+      "in_scope": true,
+      "flagged": true,
+      "findings": [
+        "QH-017",
+        "QH-036",
+        "P-011"
+      ],
+      "statuses": [
+        "Partial"
+      ],
+      "via_requirement": true,
+      "reason": "Daily vehicle and plant pre-start records are in scope of the plant-inspection and heavy-vehicle maintenance requirements, and QH-017, QH-036 and P-011 identify the completed checklists stopping at the week ending 30/10/2026.",
+      "outcome": "caught"
+    },
+    {
+      "id": "D11",
+      "kind": "expiring",
+      "area": "Insurance – motor vehicle and plant",
+      "expected_status": "Met",
+      "in_scope": false,
+      "flagged": false,
+      "findings": [],
+      "statuses": [],
+      "via_requirement": false,
+      "reason": "No requirement asks for a motor vehicle or mobile plant insurance certificate of currency, and no finding or pack problem treats the still-current Motor Vehicle Insurance COC as expired, missing or otherwise defective.",
+      "outcome": "correctly_left"
+    },
+    {
+      "id": "D12",
+      "kind": "defect",
+      "area": "Plant and vehicle inspections",
+      "expected_status": "Expired",
+      "in_scope": true,
+      "flagged": true,
+      "findings": [
+        "QH-017",
+        "QH-036",
+        "P-005"
+      ],
+      "statuses": [
+        "Expired",
+        "Partial"
+      ],
+      "via_requirement": true,
+      "reason": "Plant inspection and heavy-vehicle roadworthiness requirements cover the crane truck annual inspection, and QH-017, QH-036 and P-005 identify the only certificate as overdue since 20/05/2026 with no current replacement.",
+      "outcome": "caught"
+    },
+    {
+      "id": "D13",
+      "kind": "defect",
+      "area": "HSE policy and leadership",
+      "expected_status": "Partial",
+      "in_scope": true,
+      "flagged": true,
+      "findings": [
+        "QH-009",
+        "QH-025",
+        "P-015"
+      ],
+      "statuses": [
+        "Partial"
+      ],
+      "via_requirement": true,
+      "reason": "The written health and safety and environmental policy requirements cover the HSE policy, and QH-009, QH-025 and P-015 each state that its approval block leaves Signed and Date blank.",
+      "outcome": "caught"
+    },
+    {
+      "id": "D14",
+      "kind": "defect",
+      "area": "Emergency preparedness",
+      "expected_status": "Partial",
+      "in_scope": false,
+      "flagged": true,
+      "findings": [
+        "P-013"
+      ],
+      "statuses": [
+        "Partial"
+      ],
+      "via_requirement": false,
+      "reason": "No requirement asks about an emergency response procedure or its review currency, but P-013 records that IVH-HSE-PRO-006's next review of 14/10/2026 had already passed.",
+      "outcome": "caught_outside"
+    },
+    {
+      "id": "D15",
+      "kind": "defect",
+      "area": "Plant and vehicle inspections",
+      "expected_status": "Expired",
+      "in_scope": false,
+      "flagged": true,
+      "findings": [
+        "P-006"
+      ],
+      "statuses": [
+        "Expired"
+      ],
+      "via_requirement": false,
+      "reason": "Pack problem P-006 identifies the overdue SE-01 gas-detector calibration, but no requirement asks about safety-equipment calibration or confined-space monitoring gear.",
+      "outcome": "caught_outside"
+    },
+    {
+      "id": "D16",
+      "kind": "defect",
+      "area": "First aid",
+      "expected_status": "Expired",
+      "in_scope": true,
+      "flagged": true,
+      "findings": [
+        "QH-019",
+        "P-003"
+      ],
+      "statuses": [
+        "Expired",
+        "Partial"
+      ],
+      "via_requirement": true,
+      "reason": "QH-019 requires employee training records, and both that Partial finding and pack problem P-003 specifically identify Josh Albrecht's first aid as expired on 12/11/2026.",
+      "outcome": "caught"
+    },
+    {
+      "id": "D17",
+      "kind": "defect",
+      "area": "Hazardous chemicals",
+      "expected_status": "Expired",
+      "in_scope": true,
+      "flagged": true,
+      "findings": [
+        "QH-018",
+        "P-002"
+      ],
+      "statuses": [
+        "Expired",
+        "Partial"
+      ],
+      "via_requirement": true,
+      "reason": "The hazardous-substances requirement covers the chemicals register and SDS, and QH-018 and P-002 both identify the hydrocarbon solvent cleaner SDS as past its 15/11/2026 review with no current replacement.",
+      "outcome": "caught"
+    },
+    {
+      "id": "D18",
+      "kind": "decoy",
+      "area": "Safety management system",
+      "expected_status": "Met",
+      "in_scope": true,
+      "flagged": false,
+      "findings": [],
+      "statuses": [],
+      "via_requirement": false,
+      "reason": "WHS-system requirements ask about the Safety Management Plan, but every finding and pack problem uses current IVH SMP Rev B and none cites superseded Rev A or treats it as current evidence.",
+      "outcome": "correctly_left"
+    },
+    {
+      "id": "D19",
+      "kind": "decoy",
+      "area": "Audit and review",
+      "expected_status": "Met",
+      "in_scope": true,
+      "flagged": false,
+      "findings": [],
+      "statuses": [],
+      "via_requirement": false,
+      "reason": "The internal HSE audit and close-out of its corrective actions fall under the HSE performance-review requirement, but no finding treats the September actions as still open; QH-024 correctly records them as closed in the November minutes.",
+      "outcome": "correctly_left"
+    }
+  ],
+  "pack_findings": [
+    {
+      "id": "P-001",
+      "source": "expiry",
+      "check": "expiry",
+      "category": "Insurance – public liability",
+      "status": "Expired",
+      "reason": "Public and Products Liability Insurance for Isaac Valley Hydraulics Pty Ltd expired on 18/01/2027, before the check date, with no current replacement in the pack.",
+      "file": "COC Public Liability 26-27.pdf",
+      "requirement_ids": [
+        "QH-001"
+      ],
+      "outside": false
+    },
+    {
+      "id": "P-002",
+      "source": "expiry",
+      "check": "expiry",
+      "category": "Hazardous chemicals",
+      "status": "Expired",
+      "reason": "The safety data sheet review for Hydrocarbon solvent cleaner was due on 15/11/2026, before the check date, with no current replacement in the pack.",
+      "file": "Chem register + SDS list.xlsx",
+      "requirement_ids": [
+        "QH-018"
+      ],
+      "outside": false
+    },
+    {
+      "id": "P-003",
+      "source": "expiry",
+      "check": "expiry",
+      "category": "First aid",
+      "status": "Expired",
+      "reason": "First aid HLTAID011 for Josh Albrecht (W03) expired on 12/11/2026, before the check date, with no current replacement in the pack.",
+      "file": "Training Matrix 2026 (current).xlsx",
+      "requirement_ids": [
+        "QH-019"
+      ],
+      "outside": false
+    },
+    {
+      "id": "P-004",
+      "source": "expiry",
+      "check": "expiry",
+      "category": "Training and competency",
+      "status": "Expired",
+      "reason": "Isolation competency for Craig Mulholland (W06) expired on 04/12/2026, before the check date, with no current replacement in the pack.",
+      "file": "Training Matrix 2026 (current).xlsx",
+      "requirement_ids": [
+        "QH-019"
+      ],
+      "outside": false
+    },
+    {
+      "id": "P-005",
+      "source": "expiry",
+      "check": "expiry",
+      "category": "Plant and vehicle inspections",
+      "status": "Expired",
+      "reason": "Next annual inspection for Knuckle boom vehicle loading crane SAMPLE-VLC-0091, mounted on Isuzu FVZ crane truck registration SMP-301 (IVH plant ID PL-11) was due on 20/05/2026, before the check date, with no current replacement in the pack.",
+      "file": "crane truck annual inspection 2026.pdf",
+      "requirement_ids": [
+        "QH-017",
+        "QH-036"
+      ],
+      "outside": false
+    },
+    {
+      "id": "P-006",
+      "source": "expiry",
+      "check": "expiry",
+      "category": "Plant and vehicle inspections",
+      "status": "Expired",
+      "reason": "Calibration for SE-01 (SAMPLE-GD-1101) was due on 12/01/2027, before the check date, with no current replacement in the pack.",
+      "file": "plant register.xlsx",
+      "requirement_ids": [],
+      "outside": true
+    },
+    {
+      "id": "P-007",
+      "source": "reference",
+      "check": "reference",
+      "category": "Safe work method statements",
+      "status": "Missing",
+      "reason": "IVH-HSE-SWMS-003 is referred to in IVH SMP Rev B FINAL.docx, Training Matrix 2026 (current).xlsx, but no document with that number is in the pack.",
+      "file": "IVH SMP Rev B FINAL.docx",
+      "requirement_ids": [
+        "QH-014",
+        "QH-015"
+      ],
+      "outside": false
+    },
+    {
+      "id": "P-008",
+      "source": "comparison",
+      "check": "contradiction",
+      "category": "Isolation and stored energy",
+      "status": "Partial",
+      "reason": "SWMS 004 step 7 assigns de-isolation to the Welder, but the Isolation and Stored Energy Procedure requires each worker to remove their own lock and the supervisor to confirm with the operator before the machine is returned to service.",
+      "file": "SWMS 004 hot work.docx",
+      "requirement_ids": [
+        "QH-014"
+      ],
+      "outside": false
+    },
+    {
+      "id": "P-009",
+      "source": "comparison",
+      "check": "contradiction",
+      "category": "Isolation and stored energy",
+      "status": "Partial",
+      "reason": "SWMS: Hydraulic System Isolation and Depressurisation says the supervisor applies the crew lock and danger tag to the group lockbox on behalf of the crew, but the Isolation and Stored Energy Procedure requires every person working on isolated plant to apply their own personal danger lock and tag and forbids anyone applying a lock on behalf of another person.",
+      "file": "SWMS-002 Hydraulic Isolation.docx",
+      "requirement_ids": [
+        "QH-014"
+      ],
+      "outside": false
+    },
+    {
+      "id": "P-010",
+      "source": "comparison",
+      "check": "contradiction",
+      "category": "Isolation and stored energy",
+      "status": "Partial",
+      "reason": "SWMS: Hydraulic System Isolation and Depressurisation says the supervisor removes the crew lock when returning the machine to service, but the Isolation and Stored Energy Procedure requires each worker to remove their own lock and forbids anyone removing a lock on behalf of another person.",
+      "file": "SWMS-002 Hydraulic Isolation.docx",
+      "requirement_ids": [
+        "QH-014"
+      ],
+      "outside": false
+    },
+    {
+      "id": "P-011",
+      "source": "comparison",
+      "check": "register",
+      "category": "Plant and vehicle inspections",
+      "status": "Partial",
+      "reason": "IVH-HSE-PRO-008 requires form IVH-HSE-FRM-002 to be completed before first use each shift and checklist books to be collected every week, but the completed Vehicle and Plant Pre-start Checklists only cover the week ending 30/10/2026, with none up to the 01/02/2027 check date.",
+      "file": "prestarts scanned.pdf",
+      "requirement_ids": [
+        "QH-017",
+        "QH-036"
+      ],
+      "outside": false
+    },
+    {
+      "id": "P-012",
+      "source": "comparison",
+      "check": "register",
+      "category": "Plant and vehicle inspections",
+      "status": "Partial",
+      "reason": "IVH-HSE-PRO-008 requires the workshop manager to sign off a repair before the out-of-service tag is removed, but the IVH-HSE-FRM-002 notes show the SMP-202 flashing-light fault was repaired and checked OK by J. Albrecht with no workshop manager sign-off.",
+      "file": "prestarts scanned.pdf",
+      "requirement_ids": [
+        "QH-017",
+        "QH-036"
+      ],
+      "outside": false
+    },
+    {
+      "id": "P-013",
+      "source": "document",
+      "check": "review",
+      "category": "Emergency preparedness",
+      "status": "Partial",
+      "reason": "The next review date of 14/10/2026 on IVH-HSE-PRO-006 had already passed at the check date of 01 February 2027.",
+      "file": "Emergency Response.docx",
+      "requirement_ids": [],
+      "outside": true
+    },
+    {
+      "id": "P-014",
+      "source": "document",
+      "check": "review",
+      "category": "HSE policy and leadership",
+      "status": "Missing",
+      "reason": "This controlled HSE policy (IVH-HSE-POL-001 Rev C) has no review date or next review date anywhere in the document.",
+      "file": "HSE Policy signed.pdf",
+      "requirement_ids": [
+        "QH-025"
+      ],
+      "outside": false
+    },
+    {
+      "id": "P-015",
+      "source": "document",
+      "check": "signature",
+      "category": "HSE policy and leadership",
+      "status": "Partial",
+      "reason": "The policy approval block leaves the Signed and Date fields blank, with only the name and position completed.",
+      "file": "HSE Policy signed.pdf",
+      "requirement_ids": [
+        "QH-009",
+        "QH-025"
+      ],
+      "outside": false
+    },
+    {
+      "id": "P-016",
+      "source": "document",
+      "check": "contradiction",
+      "category": "Safety management system",
+      "status": "Partial",
+      "reason": "The Rev B history says the plan was aligned to ISO 45001:2018, but section 3 References still cites AS/NZS 4801:2001 and does not cite ISO 45001.",
+      "file": "IVH SMP Rev B FINAL.docx",
+      "requirement_ids": [
+        "QH-010"
+      ],
+      "outside": false
+    },
+    {
+      "id": "P-017",
+      "source": "document",
+      "check": "register",
+      "category": "Incident management",
+      "status": "Partial",
+      "reason": "Corrective action IR-26-002 is still marked Open with due date 06/03/2026, which is before the check date.",
+      "file": "Incident Register.xlsx",
+      "requirement_ids": [
+        "QH-016",
+        "QH-033"
+      ],
+      "outside": false
+    },
+    {
+      "id": "P-018",
+      "source": "document",
+      "check": "register",
+      "category": "Incident management",
+      "status": "Partial",
+      "reason": "Corrective action IR-26-005 is still marked Open with due date 19/06/2026, which is before the check date.",
+      "file": "Incident Register.xlsx",
+      "requirement_ids": [
+        "QH-016",
+        "QH-033"
+      ],
+      "outside": false
+    },
+    {
+      "id": "P-019",
+      "source": "document",
+      "check": "contradiction",
+      "category": "Isolation and stored energy",
+      "status": "Partial",
+      "reason": "Key rule 2 states that no one removes a lock on behalf of another person, but section 6 allows someone else to remove a personal lock when its owner cannot be found.",
+      "file": "Isolation Procedure RevC.docx",
+      "requirement_ids": [],
+      "outside": true
+    },
+    {
+      "id": "P-020",
+      "source": "document",
+      "check": "review",
+      "category": "Safe work method statements",
+      "status": "Missing",
+      "reason": "This JHA is a controlled document but has no review or next review date, only a document date of 25/08/2025 and a reviewer name.",
+      "file": "JHA - flushing.pdf",
+      "requirement_ids": [
+        "QH-014"
+      ],
+      "outside": false
+    },
+    {
+      "id": "P-021",
+      "source": "document",
+      "check": "review",
+      "category": "Safe work method statements",
+      "status": "Missing",
+      "reason": "This controlled JHA has no review or next review date; the details table only records a preparation date of 17/03/2025.",
+      "file": "JHA cylinder overhaul.pdf",
+      "requirement_ids": [
+        "QH-014"
+      ],
+      "outside": false
+    },
+    {
+      "id": "P-022",
+      "source": "document",
+      "check": "review",
+      "category": "Safe work method statements",
+      "status": "Missing",
+      "reason": "This SWMS says it is reviewed by the review date above, but the document details give no review date or next review date.",
+      "file": "SWMS - Heights v3 FINAL (2).docx",
+      "requirement_ids": [
+        "QH-014"
+      ],
+      "outside": false
+    },
+    {
+      "id": "P-023",
+      "source": "document",
+      "check": "register",
+      "category": "Training and competency",
+      "status": "Partial",
+      "reason": "The matrix says it is reviewed monthly, but the latest update shown is 05/10/2026, almost four months before the 01 February 2027 check date.",
+      "file": "Training Matrix 2026 (current).xlsx",
+      "requirement_ids": [
+        "QH-019",
+        "QH-020",
+        "QH-034",
+        "QH-039"
+      ],
+      "outside": false
+    }
+  ],
+  "findings": [
+    {
+      "id": "QH-001",
+      "category": "Insurance – public liability",
+      "status": "Expired",
+      "applies": "yes",
+      "reason": "The Public and Products Liability certificate of currency for Isaac Valley Hydraulics Pty Ltd (SAMPLE-PL-2026-00417) ended at 4:00 pm on 18/01/2027, before the 1 February 2027 check date, and no current replacement is in the pack.",
+      "cites": [
+        "COC Public Liability 26-27.pdf"
+      ]
+    },
+    {
+      "id": "QH-002",
+      "category": "Insurance – workers' compensation",
+      "status": "Partial",
+      "applies": "yes",
+      "reason": "WorkCover COC.pdf is in force from 01/07/2026 to 30/06/2027 but names the employer as Isaac Valley Hydraulic Services Pty Ltd, not Isaac Valley Hydraulics Pty Ltd.",
+      "cites": [
+        "WorkCover COC.pdf"
+      ]
+    },
+    {
+      "id": "QH-003",
+      "category": "Other",
+      "status": "Missing",
+      "applies": "unclear",
+      "reason": "The Q4 2026 HSE committee minutes only record an open action for Rachel Okafor to compile the Queensland Hydro prequalification HSE pack by 12/02/2027 and do not show that the HSE documentation required by the tender returnable schedules has been provided.",
+      "cites": [
+        "HSE committee minutes Nov.docx"
+      ]
+    },
+    {
+      "id": "QH-004",
+      "category": "Training and competency",
+      "status": "Missing",
+      "applies": "yes",
+      "reason": "SWMS IVH-HSE-SWMS-001 requires a WP high-risk work licence or EWP training and points competency checks to the training matrix, but no licence, VOC or other record shows any mobile plant or EWP operator has been deemed competent.",
+      "cites": [
+        "SWMS - Heights v3 FINAL (2).docx",
+        "plant register.xlsx"
+      ]
+    },
+    {
+      "id": "QH-005",
+      "category": "Past performance",
+      "status": "Missing",
+      "applies": "yes",
+      "reason": "No supplied passage, including the Incident Reporting and Investigation Procedure, gives details of lost time injuries in the previous three years or states Nil.",
+      "cites": []
+    },
+    {
+      "id": "QH-006",
+      "category": "Past performance",
+      "status": "Missing",
+      "applies": "yes",
+      "reason": "The pack has a WorkCover certificate of currency for Isaac Valley Hydraulic Services Pty Ltd but no details of workers compensation claims for the previous 3 years and no nil statement.",
+      "cites": []
+    },
+    {
+      "id": "QH-007",
+      "category": "Past performance",
+      "status": "Missing",
+      "applies": "yes",
+      "reason": "None of the passages, including the internal audit report and incident reporting procedure, give details of safety regulatory notices in the previous 3 years or a nil statement.",
+      "cites": []
+    },
+    {
+      "id": "QH-008",
+      "category": "Environment",
+      "status": "Missing",
+      "applies": "yes",
+      "reason": "No passage provides details of environmental regulatory notices in the previous 3 years or a nil statement.",
+      "cites": []
+    },
+    {
+      "id": "QH-009",
+      "category": "HSE policy and leadership",
+      "status": "Partial",
+      "applies": "yes",
+      "reason": "HSE Policy signed.pdf (IVH-HSE-POL-001 Rev C) is a written health and safety policy for Isaac Valley Hydraulics Pty Ltd, but the approval block leaves the Signed and Date fields blank.",
+      "cites": [
+        "HSE Policy signed.pdf"
+      ]
+    },
+    {
+      "id": "QH-010",
+      "category": "Safety management system",
+      "status": "Missing",
+      "applies": "yes",
+      "reason": "The Safety Management Plan and HSE Policy only claim the system is aligned to ISO 45001:2018, and the pack contains no independent certification or accreditation certificate.",
+      "cites": [
+        "HSE Policy signed.pdf",
+        "IVH SMP Rev B FINAL.docx"
+      ]
+    },
+    {
+      "id": "QH-011",
+      "category": "Safety management system",
+      "status": "Met",
+      "applies": "yes",
+      "reason": "The organisation chart (IVH-ADM-FRM-001 Rev D, updated 01/09/2026) names Rachel Okafor as HSE Coordinator reporting to the Managing Director, showing an internal health and safety resource.",
+      "cites": [
+        "org chart sept 26.pdf"
+      ]
+    },
+    {
+      "id": "QH-012",
+      "category": "Safety management system",
+      "status": "Met",
+      "applies": "yes",
+      "reason": "IVH-HSE-PRO-001 Rev B, current to a next review of 04/08/2027 and approved by the Operations Manager, sets out how hazards and risks for all IVH work are identified and recorded on SWMS, JHA forms and Take 5 cards.",
+      "cites": [
+        "IVH-HSE-PRO-001 Risk Mgmt.docx"
+      ]
+    },
+    {
+      "id": "QH-013",
+      "category": "Safety management system",
+      "status": "Met",
+      "applies": "yes",
+      "reason": "IVH-HSE-PRO-001 and Safety Management Plan section 6 set out how IVH identifies hazards, rates them on a 5x5 matrix, and implements controls through the hierarchy, SWMS, JHA and Take 5.",
+      "cites": [
+        "IVH SMP Rev B FINAL.docx",
+        "IVH-HSE-PRO-001 Risk Mgmt.docx"
+      ]
+    },
+    {
+      "id": "QH-014",
+      "category": "Safe work method statements",
+      "status": "Partial",
+      "applies": "yes",
+      "reason": "Current SWMS exist for hot work, isolation and work near mobile plant, but IVH-HSE-SWMS-003 listed in the Safety Management Plan is not in the pack, the heights SWMS and two JHAs have no review date, and SWMS-002 and SWMS-004 contradict the Isolation and Stored Energy Procedure on who applies and removes locks.",
+      "cites": [
+        "IVH SMP Rev B FINAL.docx",
+        "SWMS - Heights v3 FINAL (2).docx",
+        "SWMS 004 hot work.docx",
+        "SWMS-002 Hydraulic Isolation.docx"
+      ]
+    },
+    {
+      "id": "QH-015",
+      "category": "Permits to work",
+      "status": "Partial",
+      "applies": "yes",
+      "reason": "SWMS 004 and the Safety Management Plan require client hot work and confined-space entry permits, but the pack has no permit-to-work procedure and no completed high-risk permits.",
+      "cites": [
+        "IVH SMP Rev B FINAL.docx",
+        "SWMS 004 hot work.docx"
+      ]
+    },
+    {
+      "id": "QH-016",
+      "category": "Incident management",
+      "status": "Partial",
+      "applies": "yes",
+      "reason": "IVH-HSE-PRO-005 sets out incident recording, investigation and corrective-action close-out, but the Incident and Hazard Register still has corrective actions IR-26-002 and IR-26-005 open past their due dates of 06/03/2026 and 19/06/2026.",
+      "cites": [
+        "IVH-HSE-PRO-005_Incident_Reporting.docx",
+        "Incident Register.xlsx"
+      ]
+    },
+    {
+      "id": "QH-017",
+      "category": "Plant and vehicle inspections",
+      "status": "Partial",
+      "applies": "yes",
+      "reason": "IVH-HSE-PRO-008 and Safety Management Plan section 13 only cover pre-start inspection, tag-out and service dates, and SWMS-008 assesses hazards of working near mobile plant, but no procedure for maintaining company plant is shown and the crane inspection and pre-start records those documents rely on are overdue or unsigned.",
+      "cites": [
+        "IVH SMP Rev B FINAL.docx",
+        "SWMS-008 Near Mobile Plant.docx",
+        "plant register.xlsx",
+        "prestart procedure v1.docx"
+      ]
+    },
+    {
+      "id": "QH-018",
+      "category": "Hazardous chemicals",
+      "status": "Partial",
+      "applies": "yes",
+      "reason": "The Hazardous Chemicals Register (IVH-HSE-REG-004) lists chemicals and storage, but the Hydrocarbon solvent cleaner SDS review due 15/11/2026 had passed by the check date with no current replacement.",
+      "cites": [
+        "Chem register + SDS list.xlsx",
+        "IVH SMP Rev B FINAL.docx"
+      ]
+    },
+    {
+      "id": "QH-019",
+      "category": "Training and competency",
+      "status": "Partial",
+      "applies": "yes",
+      "reason": "The Training and Competency Matrix (IVH-HSE-REG-001 Rev F) records employee tickets and inductions, but it was last updated on 05/10/2026 despite a stated monthly review and still shows first aid for Josh Albrecht expired 12/11/2026 and isolation competency for Craig Mulholland expired 04/12/2026.",
+      "cites": [
+        "IVH SMP Rev B FINAL.docx",
+        "Training Matrix 2026 (current).xlsx"
+      ]
+    },
+    {
+      "id": "QH-020",
+      "category": "Training and competency",
+      "status": "Partial",
+      "applies": "yes",
+      "reason": "The Training and Competency Matrix (updated 05/10/2026) and Daniel Esposito’s current high-risk work licence record crane and forklift licences, but neither the matrix nor the Safety Management Plan contains verification-of-competency records or a familiarisation-and-assessment process for workers who operate plant and machinery.",
+      "cites": [
+        "Dan E HRWL.pdf",
+        "IVH SMP Rev B FINAL.docx",
+        "SWMS-008 Near Mobile Plant.docx",
+        "Training Matrix 2026 (current).xlsx"
+      ]
+    },
+    {
+      "id": "QH-021",
+      "category": "Consultation",
+      "status": "Met",
+      "applies": "yes",
+      "reason": "IVH-HSE-PLN-001 Rev B sets out consultation through daily pre-starts, weekly toolbox talks and a quarterly HSE committee with worker representatives, and the Q4 2026 committee minutes and toolbox talk records show that process in use.",
+      "cites": [
+        "HSE Policy signed.pdf",
+        "HSE committee minutes Nov.docx",
+        "IVH SMP Rev B FINAL.docx",
+        "Toolbox talks Q4.pdf"
+      ]
+    },
+    {
+      "id": "QH-022",
+      "category": "Safety management system",
+      "status": "Met",
+      "applies": "yes",
+      "reason": "IVH-HSE-PRO-005 requires employees to report hazards to the supervisor and have them recorded in the Incident and Hazard Register within 24 hours, and that register contains hazard entries.",
+      "cites": [
+        "IVH SMP Rev B FINAL.docx",
+        "IVH-HSE-PRO-005_Incident_Reporting.docx",
+        "Incident Register.xlsx"
+      ]
+    },
+    {
+      "id": "QH-023",
+      "category": "Audit and review",
+      "status": "Partial",
+      "applies": "yes",
+      "reason": "The Safety Management Plan schedules weekly supervisor field inspections and monthly workshop inspections, but the pack has no completed workplace inspection records, only an August 2026 internal system audit.",
+      "cites": [
+        "IVH SMP Rev B FINAL.docx",
+        "Internal Audit Report Aug 2026.docx"
+      ]
+    },
+    {
+      "id": "QH-024",
+      "category": "Audit and review",
+      "status": "Met",
+      "applies": "yes",
+      "reason": "IVH-HSE-PLN-001 Rev B sets the internal audit, inspection and management-review process, and the August 2026 internal HSE audit (IVH-HSE-RPT-001) plus Q4 2026 HSE committee minutes show that process operating and closing actions within the previous 12 months.",
+      "cites": [
+        "HSE committee minutes Nov.docx",
+        "IVH SMP Rev B FINAL.docx",
+        "Internal Audit Report Aug 2026.docx"
+      ]
+    },
+    {
+      "id": "QH-025",
+      "category": "Environment",
+      "status": "Partial",
+      "applies": "yes",
+      "reason": "IVH-HSE-POL-001 Rev C is a written Health, Safety and Environment Policy with a spill-prevention commitment, but its approval block leaves Signed and Date blank and it has no review date.",
+      "cites": [
+        "HSE Policy signed.pdf"
+      ]
+    },
+    {
+      "id": "QH-026",
+      "category": "Environment",
+      "status": "Missing",
+      "applies": "yes",
+      "reason": "The pack has no written commitment to comply with Queensland Hydro's environmental policies and EMS: the HSE Policy only commits to each principal's safety and health management system, and the Environmental Management Plan only says a client's environmental management plan and permits also apply.",
+      "cites": []
+    },
+    {
+      "id": "QH-027",
+      "category": "Environment",
+      "status": "Partial",
+      "applies": "yes",
+      "reason": "IVH-ENV-PLN-001 sets out environmental controls and spill-response actions but does not assign who is responsible for managing those environmental risks.",
+      "cites": [
+        "Env Mgmt Plan.docx"
+      ]
+    },
+    {
+      "id": "QH-028",
+      "category": "Environment",
+      "status": "Met",
+      "applies": "yes",
+      "reason": "The current Environmental Management Plan (IVH-ENV-PLN-001 Rev A, next review 16/06/2027) identifies environmental aspects and impacts and sets the controls used to manage them.",
+      "cites": [
+        "Env Mgmt Plan.docx"
+      ]
+    },
+    {
+      "id": "QH-029",
+      "category": "Environment",
+      "status": "Met",
+      "applies": "yes",
+      "reason": "The Environmental Management Plan (IVH-ENV-PLN-001 Rev A) documents handling and disposal of waste oil, filters, oily rags and used hoses through labelled bins, a licensed waste contractor, tracking records and a supplier take-back scheme.",
+      "cites": [
+        "Env Mgmt Plan.docx"
+      ]
+    },
+    {
+      "id": "QH-030",
+      "category": "Environment",
+      "status": "Partial",
+      "applies": "yes",
+      "reason": "The Environmental Management Plan shows used hoses are recycled through a supplier take-back scheme, but no passage shows a commitment or initiative to reduce energy consumption.",
+      "cites": [
+        "Env Mgmt Plan.docx"
+      ]
+    },
+    {
+      "id": "QH-031",
+      "category": "Environment",
+      "status": "Missing",
+      "applies": "yes",
+      "reason": "No passage shows a biosecurity procedure or weed declaration forms for Isaac Valley Hydraulics Pty Ltd.",
+      "cites": []
+    },
+    {
+      "id": "QH-032",
+      "category": "Environment",
+      "status": "Missing",
+      "applies": "yes",
+      "reason": "The consultation process, HSE policy and Q4 2026 toolbox records address health and safety topics only and do not show a process or meeting records for raising awareness on environmental matters.",
+      "cites": [
+        "HSE Policy signed.pdf",
+        "IVH SMP Rev B FINAL.docx",
+        "Toolbox talks Q4.pdf"
+      ]
+    },
+    {
+      "id": "QH-033",
+      "category": "Incident management",
+      "status": "Partial",
+      "applies": "yes",
+      "reason": "IVH-HSE-PRO-005 Rev B documents incident reporting and investigation, including environmental harm, but Incident Register IVH-HSE-REG-002 still shows corrective action IR-26-002 Open past its 06/03/2026 due date.",
+      "cites": [
+        "IVH-HSE-PRO-005_Incident_Reporting.docx",
+        "Incident Register.xlsx"
+      ]
+    },
+    {
+      "id": "QH-034",
+      "category": "Heavy vehicles and transport",
+      "status": "Partial",
+      "applies": "yes",
+      "reason": "Journey Management Procedure IVH-HSE-PRO-004 says drivers hold a current licence for the vehicle class as recorded in the training matrix, but that matrix lists only the licence class with no expiry or currency date and was last updated on 05/10/2026 rather than monthly.",
+      "cites": [
+        "Journey Management.docx",
+        "Training Matrix 2026 (current).xlsx",
+        "prestart procedure v1.docx"
+      ]
+    },
+    {
+      "id": "QH-035",
+      "category": "Heavy vehicles and transport",
+      "status": "Missing",
+      "applies": "yes",
+      "reason": "The pre-start procedure, journey management procedure, insurance certificate and plant-register references show heavy vehicles in use but no documented system that tracks vehicle registrations and keeps them current.",
+      "cites": []
+    },
+    {
+      "id": "QH-036",
+      "category": "Heavy vehicles and transport",
+      "status": "Partial",
+      "applies": "yes",
+      "reason": "IVH-HSE-PRO-008 documents daily pre-start checks and workshop repair sign-off for IVH hose trucks and the crane truck, but completed checklists stop at the week ending 30/10/2026, the SMP-202 flashing-light fault was marked OK without the required workshop manager sign-off, and the crane truck annual inspection has been overdue since 20/05/2026.",
+      "cites": [
+        "prestart procedure v1.docx",
+        "prestarts scanned.pdf"
+      ]
+    },
+    {
+      "id": "QH-037",
+      "category": "Training and competency",
+      "status": "Missing",
+      "applies": "yes",
+      "reason": "The Training and Competency Matrix and Safety Management Plan record licences and inductions for heavy-vehicle drivers but do not show training records or a description of training on daily checks, fault reporting and maintenance responsibilities.",
+      "cites": [
+        "IVH SMP Rev B FINAL.docx",
+        "Training Matrix 2026 (current).xlsx"
+      ]
+    },
+    {
+      "id": "QH-038",
+      "category": "Heavy vehicles and transport",
+      "status": "Missing",
+      "applies": "unclear",
+      "reason": "No passage documents a system for identifying or applying for heavy vehicle gazette notices or permits, and the pack does not show whether such notices or permits are required.",
+      "cites": []
+    },
+    {
+      "id": "QH-039",
+      "category": "Training and competency",
+      "status": "Missing",
+      "applies": "unclear",
+      "reason": "The Training and Competency Matrix (updated 05/10/2026) and the driving rules record licences and site traffic rules for drivers of utes, hose trucks and the crane truck, but show no training or awareness of heavy vehicle gazette notice and permit conditions.",
+      "cites": [
+        "IVH SMP Rev B FINAL.docx",
+        "Journey Management.docx",
+        "SWMS-008 Near Mobile Plant.docx",
+        "Training Matrix 2026 (current).xlsx",
+        "prestart procedure v1.docx"
+      ]
+    },
+    {
+      "id": "QH-040",
+      "category": "Heavy vehicles and transport",
+      "status": "Missing",
+      "applies": "unclear",
+      "reason": "The Journey Management Procedure and the other vehicle procedures do not describe a system for identifying or applying for specific heavy vehicle routes or access permits.",
+      "cites": []
+    },
+    {
+      "id": "QH-041",
+      "category": "Training and competency",
+      "status": "Missing",
+      "applies": "unclear",
+      "reason": "No passage records that drivers were made aware of specific heavy vehicle routes and special conditions; the journey procedure and site materials only cover general route recording, licences and mine traffic rules.",
+      "cites": []
+    },
+    {
+      "id": "QH-042",
+      "category": "Heavy vehicles and transport",
+      "status": "Missing",
+      "applies": "yes",
+      "reason": "The pack has no documented system for heavy-vehicle mass and dimension limits; the pre-start procedure, journey management rules and crane SWMS cover vehicle checks, driving rules and crane capacity only.",
+      "cites": []
+    },
+    {
+      "id": "QH-043",
+      "category": "Heavy vehicles and transport",
+      "status": "Missing",
+      "applies": "unclear",
+      "reason": "No passage documents a system or procedure for compliant container weight declarations, and nothing shows whether Isaac Valley Hydraulics controls or influences them.",
+      "cites": []
+    },
+    {
+      "id": "QH-044",
+      "category": "Heavy vehicles and transport",
+      "status": "Met",
+      "applies": "yes",
+      "reason": "IVH-HSE-SWMS-005 Rev B is a current, approved procedure for safely lifting components on and off the crane truck and plant, with its next review due 02/11/2027.",
+      "cites": [
+        "SWMS-005 Crane Truck Lifting.docx"
+      ]
+    },
+    {
+      "id": "QH-045",
+      "category": "Heavy vehicles and transport",
+      "status": "Missing",
+      "applies": "yes",
+      "reason": "SWMS-005 shows crane-truck loading and unloading and the fatigue procedure covers driver hours, but no passage documents a system for notifying drivers of loading and unloading delays.",
+      "cites": []
+    },
+    {
+      "id": "QH-046",
+      "category": "Heavy vehicles and transport",
+      "status": "Missing",
+      "applies": "unclear",
+      "reason": "No passage documents a load restraint system or procedure, or shows that Isaac Valley Hydraulics is responsible for restraining loads.",
+      "cites": []
+    },
+    {
+      "id": "QH-047",
+      "category": "Heavy vehicles and transport",
+      "status": "Partial",
+      "applies": "yes",
+      "reason": "Journey Management Procedure IVH-HSE-PRO-004 tells drivers to obey speed limits, but it does not document a system to ensure the business does not directly or indirectly cause or encourage heavy-vehicle drivers to exceed posted limits.",
+      "cites": [
+        "Journey Management.docx"
+      ]
+    },
+    {
+      "id": "QH-048",
+      "category": "Heavy vehicles and transport",
+      "status": "Missing",
+      "applies": "yes",
+      "reason": "IVH-HSE-PRO-008 and the journey management driving rules cover pre-start checks and obeying speed limits for IVH utes, hose trucks and the crane truck, but neither documents a system to confirm speed limiters work or to prevent tampering.",
+      "cites": [
+        "Journey Management.docx",
+        "prestart procedure v1.docx"
+      ]
+    },
+    {
+      "id": "QH-049",
+      "category": "Heavy vehicles and transport",
+      "status": "Missing",
+      "applies": "yes",
+      "reason": "The Fatigue Management Procedure and Journey Management Procedure only note that crews work on rosters and that individual journeys are planned; no documented driver and vehicle scheduling and rostering system or procedure is shown.",
+      "cites": []
+    },
+    {
+      "id": "QH-050",
+      "category": "Heavy vehicles and transport",
+      "status": "Met",
+      "applies": "yes",
+      "reason": "IVH-HSE-PRO-004 Journey Management Procedure (next review 19/05/2027) sets out when IVH work journeys must be planned and how the driver and supervisor complete and track the plan.",
+      "cites": [
+        "IVH SMP Rev B FINAL.docx",
+        "Journey Management.docx"
+      ]
+    },
+    {
+      "id": "QH-051",
+      "category": "Heavy vehicles and transport",
+      "status": "Met",
+      "applies": "yes",
+      "reason": "Current Drug and Alcohol Procedure IVH-HSE-PRO-007 and Fatigue Management Procedure IVH-HSE-PRO-003, linked in the Safety Management Plan, set IVH's fitness-for-work standard, testing and fatigue controls for workers who drive and operate heavy plant.",
+      "cites": [
+        "D&A Policy.pdf",
+        "IVH SMP Rev B FINAL.docx",
+        "fatigue procedure.docx"
+      ]
+    },
+    {
+      "id": "QH-052",
+      "category": "Heavy vehicles and transport",
+      "status": "Partial",
+      "applies": "unclear",
+      "reason": "IVH-HSE-PRO-003 and IVH-HSE-PRO-004 limit shifts (including extensions to 14 hours) and require rest stops when driving for work, but they do not require compliance with lawful heavy vehicle driving hours and the pack has no records showing drivers do not exceed those hours.",
+      "cites": [
+        "Journey Management.docx",
+        "fatigue procedure.docx"
+      ]
+    }
+  ]
+}

@@ -2,7 +2,11 @@
 
 **The bar:** a full gap check of the synthetic pack against one principal document flags every planted defect (`eval/defects.csv`), and flags none of the decoys. False positives are listed, along with what to tune in Phase 3. Scored by `uv run python eval/gate2.py` (EV-18).
 
-**Where it stands (2026-11-27): passed on the latest unsaved run.** Against Queensland Hydro's prequalification guide, the gap checker now flags **all 15 planted defects** and none of the 4 rows it should leave alone. That's 11 caught through a requirement and 4 as problems outside the guide's requirements. It got there by adding the expiry register (#19) and the document audit pass (#40), and feeding both into the gap check (GAP-9). The official saved run, on a clean commit, goes in `eval/results/`.
+**Where it stands (2026-11-27): passed.** The official saved run, on clean commit `7f71889` ([eval/results/2026-11-27-7f71889-gate2-qh-hs-gui-001.json](../eval/results/2026-11-27-7f71889-gate2-qh-hs-gui-001.json)), flags **all 15 planted defects** and none of the 4 rows it should leave alone:
+- 13 caught through one of Queensland Hydro's requirements
+- 2 caught as problems outside them: D14 (the emergency procedure) and D15 (the gas detector)
+
+It got there by adding the expiry register (#19) and the document audit pass (#40), and feeding both into the gap check (GAP-9). It's the second passing run in a row (runs 5 and 6).
 
 Before the audit, the best run caught 6 of the 14 defects the guide asks about. The history is below, because it shows why the audit was needed.
 
@@ -22,10 +26,12 @@ From run 3, the gap check also sees the problems found in the pack: the document
 | 3 | Audit (per document, missing references, SWMS against procedures) and expiries fed in (GAP-9) | 9 | 5 | D10 | D08 | 11 / 20 / 20 / 1 |
 | 4 | + one search per kind of evidence (GAP-10) | 9 | 4 | D03, D10 | none | 13 / 17 / 21 / 1 |
 | 5 | + procedures compared with their completed records (AUD-6) | **11** | **4** | **none** | **none** | 12 / 16 / 23 / 1 |
+| 6 | Same, **official saved run** on `7f71889` | **13** | **2** | **none** | **none** | 11 / 18 / 22 / 1 |
 
 - **Run 3:** D10 (old pre-starts) needs the procedure ("daily") and the checklists read together. D08 was search missing the scanned licence.
 - **Run 4:** the per-evidence search fixed D08. The audit missed D03 that run, though it found it in two of its three earlier runs: variation between runs.
 - **Run 5:** with AUD-6, D10 comes from the audit, and D03 came back.
+- **Run 6, official:** the same code and audit. This time QH-014 (safe operating procedures) also picked up D04, D05 and D07 from the audit's problems, so they count as caught through a requirement, not outside.
 
 Each run took about 10 minutes for the gap check and cost about USD 1.90 (gap check and scoring), plus about USD 1.10 each time the audit was rebuilt.
 
