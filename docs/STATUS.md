@@ -30,6 +30,7 @@ Phase 1 (corpus and ingestion) of three is done, apart from #39 (OpenAI deployme
 | #22 | Document viewer (`src/web/src/viewer/`, `GET /documents/{name}`) | Done: PDFs open at the cited page with the cited words highlighted (pdf.js), photos as images, Word and Excel as a download. The API serves only names in the pack (DOC-2) |
 | #23 | Gap matrix screen (`src/web/src/pages/GapsPage.tsx`; `/principals`, `/gaps/reports`, `/gaps/runs`) | Done: pick an extracted principal (the user's choice over uploading), opens on the latest saved check, runs a new one in the background with progress, status filter, evidence and pack problems, outside-the-requirements list |
 | #24, #37, #38 | Phase 2: export, expiries screen | Not started |
+| #41, #42 | Beyond the demo: upload a principal's document (#41); more than one supplier pack (#42) | Not started; no milestone yet. Today both are developer-only: a new principal goes through `sources.yaml` and `python -m requirements`, and only the one synthetic pack is supported |
 | #26–#34 | Phase 3: full eval harness, model comparison, deploy, demo | Not started |
 
 ## Models in use
