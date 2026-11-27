@@ -2,10 +2,15 @@ import { act, cleanup, fireEvent, render, screen, within } from "@testing-librar
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ApiError } from "../api";
-import { type GapItem, type GapReport, GapsPage, type Principal, visibleItems } from "./GapsPage";
+import { exportName, type GapItem, type GapReport, GapsPage, type Principal, visibleItems } from "./GapsPage";
 
 const apiFetch = vi.fn();
-vi.mock("../api", async (original) => ({ ...(await original<typeof import("../api")>()), apiFetch: (...a: unknown[]) => apiFetch(...a) }));
+const apiBlob = vi.fn();
+vi.mock("../api", async (original) => ({
+  ...(await original<typeof import("../api")>()),
+  apiFetch: (...a: unknown[]) => apiFetch(...a),
+  apiBlob: (...a: unknown[]) => apiBlob(...a),
+}));
 vi.mock("../viewer/DocumentViewer", () => ({
   DocumentViewer: ({ target }: { target: { file: string; page: number | null } }) => (
     <div role="dialog">viewing {target.file} at {String(target.page)}</div>
@@ -101,6 +106,7 @@ beforeEach(() => vi.spyOn(window, "confirm").mockReturnValue(true));
 afterEach(() => {
   cleanup();
   apiFetch.mockReset();
+  apiBlob.mockReset();
   vi.restoreAllMocks();
   vi.useRealTimers();
 });
@@ -134,6 +140,22 @@ describe("GapsPage", () => {
     const row = (await screen.findByText("Requirement QH-001")).closest("tr")!;
     fireEvent.click(within(row).getByRole("button", { name: "COC Public Liability 26-27.pdf" }));
     expect(screen.getByRole("dialog").textContent).toBe("viewing COC Public Liability 26-27.pdf at 1");
+  });
+
+  it("downloads the report as CSV or PDF with the API's file name", async () => {
+    routes({ "/principals": () => [PRINCIPAL], "/gaps/reports/qh-hs-gui-001": () => REPORT });
+    apiBlob.mockResolvedValue(new Blob(["x"]));
+    URL.createObjectURL = vi.fn(() => "blob:export");
+    URL.revokeObjectURL = vi.fn();
+    const clicked: string[] = [];
+    vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(function (this: HTMLAnchorElement) {
+      clicked.push(this.download);
+    });
+    show();
+    fireEvent.click(await screen.findByRole("button", { name: "Download PDF" }));
+    await screen.findByRole("button", { name: "Download PDF" });
+    await vi.waitFor(() => expect(clicked).toEqual(["packcheck-gaps-qh-hs-gui-001-2027-02-01.pdf"]));
+    expect(apiBlob).toHaveBeenCalledWith("/gaps/reports/qh-hs-gui-001/export.pdf");
   });
 
   it("says when nothing has been checked yet", async () => {
@@ -187,6 +209,12 @@ describe("lowerFirst", () => {
   it("lets a condition read on from 'Applies'", async () => {
     const { lowerFirst } = await import("./GapsPage");
     expect(lowerFirst("When verifying isolation devices")).toBe("when verifying isolation devices");
+  });
+});
+
+describe("exportName", () => {
+  it("matches the API's file name", () => {
+    expect(exportName({ document: "qh-hs-gui-001", checkDate: "2027-02-01" }, "csv")).toBe("packcheck-gaps-qh-hs-gui-001-2027-02-01.csv");
   });
 });
 

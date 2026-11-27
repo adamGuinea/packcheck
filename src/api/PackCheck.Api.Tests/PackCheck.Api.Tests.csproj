@@ -12,6 +12,10 @@
     <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" Version="11.0.0" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
     <PackageReference Include="xunit" Version="2.9.3" />
+    <!-- PDFsharp 6.2.4 (in the API) brings in 8.0.1, which has two denial-of-service advisories (CVE-2026-84008,
+         CVE-2026-70162). The API's web framework supplies a patched copy, but this project doesn't, so pin the patched
+         11.0.0 here (PDF-1). -->
+    <PackageReference Include="System.Security.Cryptography.Pkcs" Version="11.0.0" />
     <PackageReference Include="xunit.runner.visualstudio" Version="3.1.5" />
   </ItemGroup>
 

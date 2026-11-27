@@ -77,6 +77,31 @@ public static partial class GapEndpoints
         .WithName("LatestGapReport")
         .WithSummary("The latest saved gap matrix for a principal document");
 
+        // The latest saved check as a CSV file or a PDF report (#24, PDF-1 to PDF-3).
+        app.MapGet("/gaps/reports/{document}/export.{format}", async (string document, string format, IGapReportStore reports,
+            CancellationToken cancellationToken) =>
+        {
+            if (format is not ("csv" or "pdf"))
+            {
+                return Results.NotFound();
+            }
+
+            var report = DocumentIdPattern().IsMatch(document)
+                ? await reports.LatestAsync(document, cancellationToken).ConfigureAwait(false)
+                : null;
+            if (report is null)
+            {
+                return Results.Problem($"No saved check for '{document}' yet.", statusCode: StatusCodes.Status404NotFound, title: "No report");
+            }
+
+            return format == "csv"
+                ? Results.File(GapExport.Csv(report), "text/csv; charset=utf-8", GapExport.FileName(report, "csv"))
+                : Results.File(GapExport.Pdf(report), "application/pdf", GapExport.FileName(report, "pdf"));
+        })
+        .RequireAuthorization(Auth.AuthSetup.Policy)
+        .WithName("ExportGapReport")
+        .WithSummary("The latest saved gap matrix as CSV or PDF");
+
         // Start a check in the background, then poll it (GAP-11).
         app.MapPost("/gaps/runs", (GapRequest request, IRequirementStore store, GapRunner runner) =>
         {

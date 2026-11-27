@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import { ApiError, apiFetch } from "../api";
+import { ApiError, apiBlob, apiFetch } from "../api";
 import { type Citation, CitationChip, groupCitations, viewerTarget } from "../citations";
 import { DocumentViewer, type ViewerTarget } from "../viewer/DocumentViewer";
 
@@ -104,6 +104,24 @@ export function lowerFirst(s: string): string {
   return s ? s[0].toLowerCase() + s.slice(1) : s;
 }
 
+/** The file name the API gives an export (GapExport.FileName), for the browser's download. */
+export function exportName(report: Pick<GapReport, "document" | "checkDate">, format: "csv" | "pdf"): string {
+  return `packcheck-gaps-${report.document}-${report.checkDate}.${format}`;
+}
+
+/** Fetches an export with the token and hands it to the browser as a download (#24). */
+export async function download(report: GapReport, format: "csv" | "pdf"): Promise<void> {
+  const blob = await apiBlob(`/gaps/reports/${encodeURIComponent(report.document)}/export.${format}`);
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = exportName(report, format);
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 export function packTarget(f: PackFinding): ViewerTarget {
   return { file: f.file, page: f.page, sheet: f.sheet, section: f.section, quotes: f.quote ? [f.quote] : [] };
 }
@@ -117,6 +135,7 @@ export function GapsPage() {
   const [status, setStatus] = useState<string | null>(null);
   const [viewing, setViewing] = useState<ViewerTarget | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [exporting, setExporting] = useState<"csv" | "pdf" | null>(null);
   const selected = params.get("principal") ?? principals?.[0]?.id ?? null;
 
   const loadPrincipals = useCallback(
@@ -221,6 +240,24 @@ export function GapsPage() {
 
       {report && (
         <>
+          <div className="exports">
+            {(["csv", "pdf"] as const).map((format) => (
+              <button
+                key={format}
+                type="button"
+                className="secondary"
+                disabled={exporting !== null || running}
+                onClick={() => {
+                  setExporting(format);
+                  download(report, format)
+                    .catch((e: unknown) => setError(e instanceof Error ? e.message : String(e)))
+                    .finally(() => setExporting(null));
+                }}
+              >
+                {exporting === format ? "Preparing…" : `Download ${format.toUpperCase()}`}
+              </button>
+            ))}
+          </div>
           <p className="muted small">
             Checked {report.checkedAt ? date(report.checkedAt, true) : "(time not recorded)"}, as at the check date {date(report.checkDate)}
             {report.supplier ? `, for ${report.supplier}` : ""}.

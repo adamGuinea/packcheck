@@ -262,3 +262,44 @@ Against the real registration: the Azure CLI's token is accepted, and a token fo
 - **Timestamp:** reports now record `checkedAt`. Ones saved before this have none, and ones saved before the audit have no pack findings; both still load.
 
 **Why.** A check costs USD 1 to 2.50, so opening the screen mustn't run one. Showing the last saved check is free, and running a new one is a deliberate click, which asks first. Listing the extracted principals is how the screen offers a choice: the user chose picking an extracted principal over uploading one for #23. Uploading a new principal's PDF would need extraction in the API (REQ-1's "revisit").
+
+## PDF-1 PDFsharp and MigraDoc 6.2.4, the last MIT release; the crypto dependency pinned to a patched version (#24)
+
+**Decision.** The PDF export uses PDFsharp with its MigraDoc layout layer, pinned at exactly 6.2.4. The test project pins `System.Security.Cryptography.Pkcs` 11.0.0.
+
+**Why.**
+- **Licence.** The user chose an MIT library over QuestPDF, whose Community licence is free only below USD 1M a year in revenue.
+- **The version.** PDFsharp changed to AGPL-3.0 from 6.5.0 (October 2026), and the AGPL would require PackCheck's own source to be published under the AGPL when it's offered as a service. 6.2.4 (January 2026) is the last MIT version, so **don't upgrade it**: the project file says so beside the reference.
+- **The crypto pin.** 6.2.4 brings in `System.Security.Cryptography.Pkcs` 8.0.1, which has two denial-of-service advisories (CVE-2026-84008, CVE-2026-70162). The API's web framework supplies a patched copy, but the test project doesn't, so that's where the pin goes. `dotnet list package --vulnerable` reports nothing in either project.
+
+**Revisit if** a fix PackCheck needs only exists in PDFsharp 6.5 or later. Then it's AGPL, another MIT library, or QuestPDF.
+
+## PDF-2 Liberation Sans is embedded in the API for the PDF (#24)
+
+**Decision.** `Fonts/` holds Liberation Sans regular and bold (from the official 2.1.5 release, SIL Open Font License 1.1, licence included) as embedded resources. A font resolver gives them to PDFsharp, which embeds a subset of each in every PDF.
+
+**Why.** PDFsharp needs the font files themselves to measure and draw text, and doesn't find system fonts on every platform (Linux in Azure, for one). Embedding a known font makes the PDF look the same wherever it's made and opened. Liberation Sans is openly licensed and metric-compatible with Arial.
+
+## PDF-3 Exports are made by the API from the saved report; the CSV is safe to open in a spreadsheet (#24)
+
+**Decision.** `GET /gaps/reports/{document}/export.csv` and `/export.pdf` build the file from the latest saved report (GAP-12).
+
+The **CSV** has:
+- one row per requirement (gaps first, as on screen), then one per pack problem outside the principal's requirements
+- standard (RFC 4180) quoting, and a UTF-8 byte order mark so Excel reads it as UTF-8
+- any cell starting with `=`, `+`, `-`, `@` or a tab prefixed with `'`
+
+The **PDF** is A4 landscape, with:
+- the supplier, the principal, the check date and when it was checked
+- coloured summary counts
+- the matrix, its header repeated on each page
+- the problems outside the requirements
+- page numbers, and "A person still signs it off" on every page
+
+**Why.**
+- **Made from the saved report:** the export always matches what the screen showed, costs nothing, and can be downloaded again later.
+- **Formula defusing:** a reason or requirement that begins with "=" would be run as a formula when the CSV is opened in a spreadsheet, a known injection route.
+- **Landscape:** the five-column table needs it to fit. The size is set directly, because setting the orientation after choosing A4 still drew portrait pages.
+- **Word and Excel locations:** Word and Excel findings are placed by section or sheet, not a page number they don't really have (ASK-5).
+
+**Checked.** The saved Queensland Hydro report exported as a 7-page landscape PDF and a CSV through the signed-in API, and both download from the gap matrix screen.
