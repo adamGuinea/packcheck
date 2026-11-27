@@ -194,7 +194,7 @@ public class StrictSchemaOnTheWireTests
 
 public class AskEndpointTests(WebApplicationFactory<Program> factory) : IClassFixture<WebApplicationFactory<Program>>
 {
-    private HttpClient Client(string reply) => factory.WithWebHostBuilder(b => b.ConfigureTestServices(services =>
+    private HttpClient Client(string reply) => factory.WithWebHostBuilder(b => b.WithSignInOff().ConfigureTestServices(services =>
     {
         // Set everything the endpoint uses, so the test doesn't depend on a local .env (CI has none).
         services.AddSingleton(new AskOptions(8, Pack.CheckDate));

@@ -36,6 +36,7 @@ import os
 import statistics
 import subprocess
 import sys
+import time
 import urllib.error
 import urllib.request
 from collections import Counter
@@ -199,10 +200,36 @@ def summarise(rows: list[dict]) -> dict:
 # --- Running ---------------------------------------------------------------
 
 
+_token: dict = {}
+
+
+def api_headers() -> dict[str, str]:
+    """JSON headers, plus a bearer token when the API requires sign-in (AUTH-3): from `az login`, through the Azure CLI,
+    which the API's app registration pre-authorises."""
+    from ingestion.config import require
+
+    require()  # loads .env
+    headers = {"Content-Type": "application/json"}
+    api_client = os.environ.get("ENTRA_API_CLIENT_ID", "").strip()
+    if not api_client or "<" in api_client:
+        return headers
+    if not _token or _token["expires_on"] < time.time() + 300:
+        # The Azure CLI itself, not azure-identity's AzureCliCredential, which turns a named scope into ".../.default".
+        out = subprocess.run(
+            ["az", "account", "get-access-token", "--scope", f"api://{api_client}/access_as_user", "-o", "json"],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if out.returncode != 0:
+            raise SystemExit(f"No API token from the Azure CLI (az login?): {out.stderr.strip()[:300]}")
+        t = json.loads(out.stdout)
+        _token.update(value=t["accessToken"], expires_on=int(t["expires_on"]))
+    return headers | {"Authorization": f"Bearer {_token['value']}"}
+
+
 def ask(api: str, question: str, timeout: int = 180) -> dict:
-    req = urllib.request.Request(
-        f"{api}/ask", data=json.dumps({"question": question}).encode(), headers={"Content-Type": "application/json"}
-    )
+    req = urllib.request.Request(f"{api}/ask", data=json.dumps({"question": question}).encode(), headers=api_headers())
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return json.load(r)
 

@@ -179,6 +179,7 @@ public static class ExpiryEndpoints
                 return Results.Problem(e.Message, statusCode: StatusCodes.Status404NotFound, title: "No expiry register");
             }
         })
+        .RequireAuthorization(Auth.AuthSetup.Policy)
         .WithName("Expiries")
         .WithSummary("Every expiry and due date in the pack, with its status at the check date")
         .WithDescription("Built offline by `uv run python -m expiries`. Status: expired, expiring (within `days`, default 60) or current. Soonest first.");

@@ -10,7 +10,19 @@ dotnet run --project PackCheck.Api   # http://localhost:5080/health
 
 In Development, the OpenAPI document is at `/openapi/v1.json`. `PackCheck.Api/PackCheck.Api.http` has requests you can send from VS Code.
 
-In Development the API reads the repo's `.env` (values already set in the environment win), so it uses the same settings as the Python side. Run the tests that call the real models (about a cent) with:
+In Development the API reads the repo's `.env` (values already set in the environment win), so it uses the same settings as the Python side.
+
+**Sign-in.** With `ENTRA_TENANT_ID` and `ENTRA_API_CLIENT_ID` set, every endpoint except `/health` needs an Entra ID bearer token with the `access_as_user` scope (AUTH-1). Without them, the API is open, in Development only (AUTH-2). To call it from a terminal, get a token through the Azure CLI (AUTH-3):
+
+```bash
+TOKEN=$(az account get-access-token --scope "api://$ENTRA_API_CLIENT_ID/access_as_user" --query accessToken -o tsv)
+```
+
+```bash
+curl -s localhost:5080/expiries -H "Authorization: Bearer $TOKEN"
+```
+
+The eval scripts (`eval/run_qa.py`, `eval/gate2.py`) do this themselves. Run the tests that call the real models (about a cent) with:
 
 ```bash
 PACKCHECK_LIVE_MODELS=1 dotnet test --filter "FullyQualifiedName~LiveModelTests"

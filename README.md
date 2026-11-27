@@ -21,7 +21,7 @@ Being built in three two-week phases, tracked in [Issues](../../issues) and [Mil
 - [Gate 1](docs/gate1.md): Q&A results, what failed and why
 - [Gate 2](docs/gate2.md): gap checker against the planted defects, false positives, what to tune
 - [Model comparison](docs/model-comparison.md): cheaper Grok models against grok-4.7 (first pass)
-- Each area has a README (what it does, how to run it) and a DECISIONS file (why it's built that way): [ingestion](ingestion/README.md), [model client](llm/README.md), [requirement extraction](requirements/README.md), [expiry register](expiries/README.md), [document audit](audit/README.md), [evaluation](eval/README.md), [infrastructure](infra/README.md), [synthetic pack](tools/synthpack/README.md), [API and /ask](src/api/README.md)
+- Each area has a README (what it does, how to run it) and a DECISIONS file (why it's built that way): [ingestion](ingestion/README.md), [model client](llm/README.md), [requirement extraction](requirements/README.md), [expiry register](expiries/README.md), [document audit](audit/README.md), [evaluation](eval/README.md), [infrastructure](infra/README.md), [synthetic pack](tools/synthpack/README.md), [API and /ask](src/api/README.md), [web app](src/web/README.md)
 
 ## Planned architecture
 
@@ -59,6 +59,7 @@ Being built in three two-week phases, tracked in [Issues](../../issues) and [Mil
 | Tool | Version | Install on macOS |
 | --- | --- | --- |
 | .NET SDK | 11.0.100 or a later 11.0 feature band (pinned in `global.json`) | `brew install --cask dotnet-sdk` |
+| Node.js | 22.22.2 or later (CI uses 24) | `brew install node` |
 | uv | any recent | `brew install uv` |
 | Python | 3.14 (`.python-version`) | uv installs it for you |
 | Azure CLI | any recent, from ingestion (#10) onwards | `brew install azure-cli` |
@@ -115,9 +116,22 @@ dotnet run --project PackCheck.Api         # http://localhost:5080/health
 
 In Development, the OpenAPI document is at `/openapi/v1.json`. `PackCheck.Api/PackCheck.Api.http` has requests you can send from VS Code.
 
+### Web app
+
+Start the API first, then:
+
+```bash
+cd src/web
+npm install
+npm run dev                                # http://localhost:5173 (sends /api to the API on 5080)
+npm test
+```
+
+Sign-in uses two Entra app registrations whose IDs go in `.env`: see [src/web/README.md](src/web/README.md#sign-in).
+
 ### CI
 
-GitHub Actions runs both on every push to `main` and every pull request: lint, format and tests for each side, plus a check that `eval/` is up to date with its sources.
+GitHub Actions runs on every push to `main` and every pull request: lint, format and tests for the Python and .NET sides, tests and a build for the web app, and a check that `eval/` is up to date with its sources.
 
 ## Data
 

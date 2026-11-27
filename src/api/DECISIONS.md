@@ -187,3 +187,36 @@ The supplier's legal name comes from `PACKCHECK_SUPPLIER`.
 **Why.** A single query is pulled towards the requirement's wording. In Gate 2, "show mobile plant operators are competent" never retrieved Dan Esposito's scanned licence, so the checker said no licence was in the pack (the D08 false positive). A search for one kind of evidence ("High risk work licence") finds that document directly. Taking results in turn keeps each search's best passages, so no one search crowds out the others.
 
 **Cost.** Up to four searches a requirement instead of one: a little embedding cost, and a second or two of latency. The model still reads 10 passages.
+
+## AUTH-1 Entra ID bearer tokens with the access_as_user scope, checked by ASP.NET's JWT handler (#20)
+
+**Decision.**
+- **What's required:** with `ENTRA_TENANT_ID` and `ENTRA_API_CLIENT_ID` set, `/ask`, `/gaps` and `/expiries` require a bearer token that is from that tenant (v2 issuer), for this API (audience the client ID or `api://<client id>`), and carries the `access_as_user` scope (`scp`). `/health` stays open.
+- **Signing keys:** they come from Entra's published metadata.
+- **The registrations:** "PackCheck API" exposes the scope and asks for v2 tokens. "PackCheck Web", a single-page app with no secret, signs users in.
+
+**Why.**
+- **The handler:** the built-in JWT bearer handler is all that's needed to check a token, and Microsoft.Identity.Web adds more than a few lines save.
+- **The scope check:** it means a token Entra issued to the same user for some other API is refused.
+- **Tenant only:** single-tenant registrations mean only accounts in this tenant can sign in.
+
+**Tested.** `AuthTests` sign tokens with a test key:
+- no token: 401
+- the right scope: 200
+- a wrong or missing scope: 403
+- another API's audience, or expired: 401
+- `/health`: open
+
+Against the real registration: the Azure CLI's token is accepted, and a token for Azure Resource Manager is refused.
+
+## AUTH-2 No registration means an open API, in Development only (#20)
+
+**Decision.** Without the Entra settings, the API runs with every endpoint open, but only when `ASPNETCORE_ENVIRONMENT` is Development. In any other environment it refuses to start, naming the missing settings.
+
+**Why.** Tests and a fresh clone shouldn't need an Entra tenant to run. A deployed API, though, must never end up open because a setting was missed. Failing at startup makes that impossible rather than unlikely.
+
+## AUTH-3 Scripts get tokens from the Azure CLI, which the API pre-authorises (#20)
+
+**Decision.** The API's registration pre-authorises the Azure CLI's well-known client (04b07795-8ddb-461a-bbee-02f9e1bf7b46) for `access_as_user`. `eval/run_qa.py` and `eval/gate2.py` get a token with `az account get-access-token --scope api://<client id>/access_as_user`, using whoever is signed in with `az login`, and send it as a bearer token. A curl call can do the same.
+
+**Why.** The evaluation scripts call the API, and they must keep working once it requires sign-in. Everything else local already runs on `az login` (INF-2), so no new secret or service account is needed. The scripts call the `az` command directly, because azure-identity's `AzureCliCredential` turns a named scope into `.../.default`, which this API doesn't expose.

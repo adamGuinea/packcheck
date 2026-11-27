@@ -1,5 +1,6 @@
 using PackCheck.Api;
 using PackCheck.Api.Ask;
+using PackCheck.Api.Auth;
 using PackCheck.Api.Expiries;
 using PackCheck.Api.Gaps;
 using PackCheck.Api.Models;
@@ -13,6 +14,7 @@ if (builder.Environment.IsDevelopment())
 
 builder.Services.AddOpenApi();
 builder.Services.AddHealthChecks();
+builder.Services.AddPackCheckAuth(builder.Configuration, builder.Environment);
 builder.Services.AddPackCheckModels(builder.Configuration);
 builder.Services.AddPackCheckAsk(builder.Configuration);
 builder.Services.AddPackCheckGaps(builder.Configuration, builder.Environment.ContentRootPath);
@@ -27,7 +29,10 @@ if (app.Environment.IsDevelopment())
 
 // No HTTPS redirection: in Azure, TLS ends at the platform's ingress (#30).
 
-// Liveness check for local runs, CI and the Azure platform.
+app.UseAuthentication();
+app.UseAuthorization();
+
+// Liveness check for local runs, CI and the Azure platform. Open: no sign-in needed.
 app.MapHealthChecks("/health");
 
 // Questions about the pack, with citations (#14).

@@ -1,4 +1,6 @@
 @baseUrl = http://localhost:5080
+# With sign-in on (AUTH-1), add a header to each request below:
+#   Authorization: Bearer <token from: az account get-access-token --scope api://<ENTRA_API_CLIENT_ID>/access_as_user --query accessToken -o tsv>
 
 ### Health check
 GET {{baseUrl}}/health

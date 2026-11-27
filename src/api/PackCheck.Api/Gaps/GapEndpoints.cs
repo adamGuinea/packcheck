@@ -33,6 +33,7 @@ public static class GapEndpoints
                 return Results.Problem(e.Message, statusCode: StatusCodes.Status404NotFound, title: "Unknown document or requirement");
             }
         })
+        .RequireAuthorization(Auth.AuthSetup.Policy)
         .WithName("CheckGaps")
         .WithSummary("Check the pack against a principal document's requirements")
         .WithDescription("For each extracted requirement: search the pack, then the chat model gives Met / Partial / Missing / Expired, whether it applies, a reason and citations. Takes a few minutes for a whole document.");

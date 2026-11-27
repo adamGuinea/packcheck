@@ -256,7 +256,7 @@ public sealed class FileRequirementStoreTests : IDisposable
 
 public class GapEndpointTests(WebApplicationFactory<Program> factory) : IClassFixture<WebApplicationFactory<Program>>
 {
-    private HttpClient Client() => factory.WithWebHostBuilder(b => b.ConfigureTestServices(services =>
+    private HttpClient Client() => factory.WithWebHostBuilder(b => b.WithSignInOff().ConfigureTestServices(services =>
     {
         services.AddSingleton(new GapOptions(10, 4, null, "/nowhere", Pack.CheckDate));
         services.AddSingleton<IRequirementStore>(new FakeStore());

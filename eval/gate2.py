@@ -34,7 +34,7 @@ import sys
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
-from run_qa import API, ROOT, api_is_up, git_state, option, results_path
+from run_qa import API, ROOT, api_headers, api_is_up, git_state, option, results_path
 
 DEFECTS = ROOT / "eval" / "defects.csv"
 GAPS = ROOT / "data" / "cache" / "gaps"
@@ -83,7 +83,7 @@ def load_defects() -> list[dict]:
 
 def run_gap_check(api: str, document: str) -> dict:
     body = json.dumps({"document": document}).encode()
-    req = urllib.request.Request(f"{api}/gaps", data=body, headers={"Content-Type": "application/json"})
+    req = urllib.request.Request(f"{api}/gaps", data=body, headers=api_headers())
     with urllib.request.urlopen(req, timeout=GAP_TIMEOUT_S) as r:
         return json.loads(r.read())
 

@@ -2,7 +2,7 @@
 
 Where PackCheck is up to, what's blocked, and what comes next. **Read this first when picking the project up.** Update it whenever an issue closes or something gets blocked or unblocked.
 
-Last updated: 2026-11-27, **Gate 2 passed** (official saved run on `7f71889`: all 15 planted defects flagged, no false positives); #25 and #40 closed. Next: the React app (#20).
+Last updated: 2026-11-27, #20 closed: the React app with Entra ID sign-in runs end to end. Next: the ask screen (#21).
 
 ## Where we are
 
@@ -25,7 +25,8 @@ Phase 1 (corpus and ingestion) of three is done, apart from #39 (OpenAI deployme
 | #25 | Gate 2: every planted defect caught | Passed, official saved run on `7f71889`: all 15 defects (13 through a requirement, 2 outside the requirements), none of the 4 decoy, extraction and expiring rows flagged ([gate2.md](gate2.md)) |
 | #40 | Document audit pass (`audit/`) | Done (`7f71889`): 23 problems from 39 documents and 8 comparisons, fed into `POST /gaps` (GAP-9) |
 | #19 | Expiry register (`expiries/`, `GET /expiries`) | Done: 100 dates from 14 documents (6 expired, 11 expiring, 83 current), every date checked against its document; D01, D06, D08, D11, D12, D15, D16, D17 all right |
-| #20–#24, #37, #38 | Phase 2: React app, expiries screen | Not started |
+| #20 | React app with Entra ID sign-in (`src/web/`) | Done: Vite, React, TypeScript; MSAL sign-in; API requires tokens (AUTH-1 to AUTH-3). Checked end to end: the user signed in, and the Pack screen loaded the expiry summary from the API with the token |
+| #21–#24, #37, #38 | Phase 2: ask screen, PDF viewer, gap matrix, export, expiries screen | Not started |
 | #26–#34 | Phase 3: full eval harness, model comparison, deploy, demo | Not started |
 
 ## Models in use
@@ -59,7 +60,7 @@ Vector search fixed most of the wording misses ("forklift" against "LF", "mobile
 
 ## What's next
 
-1. **The rest of Phase 2** (Gate 2 passed, #25 and #40 closed): the React app (#20 to #24) and the expiries screen (#37), with #38 (human review of the pack) any time. To rerun Gate 2: build the audit (`uv run python -m audit`, after `uv run python -m expiries`), start the API, then `uv run python eval/gate2.py` (about USD 3 in all). The web app screens (#20 to #24) can run alongside, since the API's response shape is settled. Gap reports from `POST /gaps` go to `data/cache/gaps/` when saved by hand (not committed: they quote the requirements). The checker reads the extracted requirements in `data/cache/requirements/` (grok-4.7, prompt v4), rebuilt with `uv run python -m requirements` if missing (about USD 2 for both documents). It isn't committed (REQ-4), and extraction is a Python step for now (REQ-1). Gate 2 should check whether it catches what /ask missed: a blank signature (Q066, caught as D13), a SWMS that's listed but missing (Q061), an inspection with no certificate (Q051), and a plan that contradicts itself (Q060).
+1. **The rest of Phase 2** (Gate 2 passed; #20, #25 and #40 closed): the app's screens, ask (#21), PDF viewer (#22), gap matrix (#23), export (#24) and expiries (#37), with #38 (human review of the pack) any time. To rerun Gate 2: build the audit (`uv run python -m audit`, after `uv run python -m expiries`), start the API, then `uv run python eval/gate2.py` (about USD 3 in all). Gap reports from `POST /gaps` go to `data/cache/gaps/` when saved by hand (not committed: they quote the requirements). The checker reads the extracted requirements in `data/cache/requirements/` (grok-4.7, prompt v4), rebuilt with `uv run python -m requirements` if missing (about USD 2 for both documents). It isn't committed (REQ-4), and extraction is a Python step for now (REQ-1). Gate 2 should check whether it catches what /ask missed: a blank signature (Q066, caught as D13), a SWMS that's listed but missing (Q061), an inspection with no certificate (Q051), and a plan that contradicts itself (Q060).
 
 **Latest scores** (2026-11-26, Grok 4.7 answering and judging; only the last Gate 1 figure is a saved run):
 

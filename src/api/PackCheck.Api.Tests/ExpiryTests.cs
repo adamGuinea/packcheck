@@ -107,7 +107,7 @@ public sealed class FileExpiryStoreTests : IDisposable
 
 public class ExpiryEndpointTests(WebApplicationFactory<Program> factory) : IClassFixture<WebApplicationFactory<Program>>
 {
-    private HttpClient Client(IExpiryStore store) => factory.WithWebHostBuilder(b => b.ConfigureTestServices(services =>
+    private HttpClient Client(IExpiryStore store) => factory.WithWebHostBuilder(b => b.WithSignInOff().ConfigureTestServices(services =>
     {
         services.AddSingleton(new ExpiryOptions("/nowhere", ExpiryOptions.Days, Pack.CheckDate));
         services.AddSingleton(store);
