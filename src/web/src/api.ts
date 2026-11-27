@@ -32,3 +32,13 @@ export async function apiFetch<T>(path: string, init: RequestInit = {}, token: T
   }
   return (await response.json()) as T;
 }
+
+/** Fetches a file from the API with the bearer token, as a Blob (for the document viewer, #22). */
+export async function apiBlob(path: string, token: TokenSource = apiToken): Promise<Blob> {
+  const headers = new Headers();
+  const bearer = await token();
+  if (bearer) headers.set("Authorization", `Bearer ${bearer}`);
+  const response = await fetch(`${apiBase}${path}`, { headers });
+  if (!response.ok) throw new ApiError(response.status, response.statusText || `HTTP ${response.status}`);
+  return response.blob();
+}

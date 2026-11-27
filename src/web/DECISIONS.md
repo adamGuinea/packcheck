@@ -44,3 +44,17 @@ Why the web app works the way it does. Each entry says what was decided, why, wh
 - **Reproducibility:** exact pins and the lock file mean every install gets the same code.
 
 **Note.** npm 10's peer resolver crashes on this set of packages, so `.npmrc` sets `legacy-peer-deps`. The peer requirements were checked by hand against the pins: all are met.
+
+## WEB-5 pdf.js for PDFs, loaded only when one is opened; highlight the cited words through its text layer (#22)
+
+**Decision.** The document viewer draws a PDF page with pdf.js (`pdfjs-dist`) at the cited page, with pdf.js's text layer over it. The cited quotes are found among that page's text items and highlighted. pdf.js and its worker are imported only when a PDF is opened, so they're a separate download (about 450 kB, plus the worker), not part of the first page load. Photos are shown as images. Word and Excel can't be drawn in a browser, so the viewer names the cited section or sheet, shows the quotes, and offers the file as a download.
+
+**Why.**
+- **Why pdf.js:** the browser's own PDF viewer can open at a page, but it can't highlight words, and it can't be given a file fetched with a token, other than as an object URL whose page fragment browsers handle inconsistently. pdf.js gives control of both.
+- **Matching the quote:** it comes from Document Intelligence's text, and the PDF's text layer differs from that in spacing, case, dashes and table markup (" | " between cells). So both are flattened the same way, and a quote stitched from several table cells falls back to its longest cell of 12 characters or more (`quoteMatch.ts`).
+- **What a scan gets:** a scanned PDF has no text layer, so nothing can be highlighted. The viewer says so, and the quotes are always listed under the page.
+- **Only the trimmed CSS:** the text layer's CSS is a short copy of pdf.js's rules, not its whole 6,000-line viewer stylesheet.
+
+**Checked in the browser.** The public liability certificate opened at page 1 with the four cited rows highlighted, and the phone photo of it opened as an image.
+
+**Revisit if** Word and Excel citations need showing in place: they'd have to be converted to PDF at ingestion, or their cited passage shown as text.

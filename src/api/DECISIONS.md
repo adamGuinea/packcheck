@@ -220,3 +220,23 @@ Against the real registration: the Azure CLI's token is accepted, and a token fo
 **Decision.** The API's registration pre-authorises the Azure CLI's well-known client (04b07795-8ddb-461a-bbee-02f9e1bf7b46) for `access_as_user`. `eval/run_qa.py` and `eval/gate2.py` get a token with `az account get-access-token --scope api://<client id>/access_as_user`, using whoever is signed in with `az login`, and send it as a bearer token. A curl call can do the same.
 
 **Why.** The evaluation scripts call the API, and they must keep working once it requires sign-in. Everything else local already runs on `az login` (INF-2), so no new secret or service account is needed. The scripts call the `az` command directly, because azure-identity's `AzureCliCredential` turns a named scope into `.../.default`, which this API doesn't expose.
+
+## DOC-1 The API serves the pack's own files, from data/synthetic locally (#22)
+
+**Decision.** `GET /documents` lists the pack's document names, and `GET /documents/{name}` returns one file, for the web app's document viewer. Locally the files come from `data/synthetic/` (`PACKCHECK_PACK_DIR` to change it). Both need sign-in.
+
+**Why.** A citation names a file and a page, so the viewer needs the file. Serving it through the API keeps it behind the same sign-in as everything else. The pack is committed and fictional, so reading it straight from the repo is the simplest source locally.
+
+**Revisit when** the app is deployed (#30): the pack is already in blob storage (ING-6), so the deployed API should read it from there with its managed identity.
+
+## DOC-2 A document is found by looking its name up in the folder's listing, never by joining it onto a path (#22)
+
+**Decision.** The requested name must exactly match (same case) one of the file names in the pack folder, leaving out hidden files and the folder's README. Only then is the file read.
+
+**Why.** A name from the URL joined onto a folder path is the classic way to read files outside it ("../.env"). Matching against the listing makes that impossible, not just unlikely: anything not in the list is a 404. Tests cover `..%2F` to a file next to the pack folder, the README, a hidden file, and a wrong-case name.
+
+## DOC-3 Files are sent as attachments; the web app fetches them with the token and shows them itself (#22)
+
+**Decision.** The file is returned with its content type, its name as an attachment, and range support. The web app fetches it with the bearer token, turns it into a local object URL, and draws it: PDFs with pdf.js, photos as images, Word and Excel offered as a download (WEB-5).
+
+**Why.** A plain link or `<iframe src>` can't carry the bearer token, so the browser couldn't open the file directly from the API. Fetching it first keeps sign-in on everything. Drawing PDFs with pdf.js, rather than the browser's own PDF viewer, is what makes opening at a page and highlighting the cited words possible.

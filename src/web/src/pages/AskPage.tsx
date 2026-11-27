@@ -1,5 +1,6 @@
 import { type FormEvent, useState } from "react";
 import { ApiError, apiFetch } from "../api";
+import { DocumentViewer, type ViewerTarget } from "../viewer/DocumentViewer";
 
 /** One citation in an /ask answer (src/api/README.md, POST /ask). */
 export interface Citation {
@@ -63,6 +64,7 @@ export function AskPage() {
   const [result, setResult] = useState<AskResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [viewing, setViewing] = useState<ViewerTarget | null>(null);
 
   async function ask(text: string) {
     const q = text.trim();
@@ -153,12 +155,19 @@ export function AskPage() {
           {error}
         </p>
       )}
-      {result && <Answer result={result} />}
+      {result && <Answer result={result} onOpen={setViewing} />}
+      {viewing && <DocumentViewer target={viewing} onClose={() => setViewing(null)} />}
     </section>
   );
 }
 
-function Answer({ result }: { result: AskResponse }) {
+/** What the viewer needs to open a group of citations: the document, the place, and every quote from it there. */
+export function viewerTarget(group: CitationGroup): ViewerTarget {
+  const c = group.first;
+  return { file: c.file, page: c.page, sheet: c.sheet, section: c.section, quotes: group.citations.map((x) => x.quote) };
+}
+
+function Answer({ result, onOpen }: { result: AskResponse; onOpen: (t: ViewerTarget) => void }) {
   if (!result.found) {
     return (
       <div className="answer not-found" role="status">
@@ -176,7 +185,7 @@ function Answer({ result }: { result: AskResponse }) {
       {result.citations.length > 0 && (
         <ul className="citations" aria-label="Citations">
           {groupCitations(result.citations).map((g) => (
-            <CitationChip key={g.key} group={g} />
+            <CitationChip key={g.key} group={g} onOpen={() => onOpen(viewerTarget(g))} />
           ))}
         </ul>
       )}
@@ -188,7 +197,7 @@ function Answer({ result }: { result: AskResponse }) {
   );
 }
 
-function CitationChip({ group }: { group: CitationGroup }) {
+function CitationChip({ group, onOpen }: { group: CitationGroup; onOpen: () => void }) {
   const [open, setOpen] = useState(false);
   const c = group.first;
   const place = citationPlace(c);
@@ -200,7 +209,6 @@ function CitationChip({ group }: { group: CitationGroup }) {
         className={`chip${c.superseded ? " superseded" : ""}`}
         aria-expanded={open}
         onClick={() => setOpen(!open)}
-        title={c.title ?? c.file}
       >
         {c.file}
         {place && <span className="chip-place"> · {place}</span>}
@@ -223,6 +231,9 @@ function CitationChip({ group }: { group: CitationGroup }) {
           {unverified && (
             <p className="error small">A quote marked in red wasn't found in the passage word for word: check the document.</p>
           )}
+          <button type="button" className="link" onClick={onOpen}>
+            Open the document{c.page != null ? ` at page ${c.page}` : ""}
+          </button>
         </div>
       )}
     </li>

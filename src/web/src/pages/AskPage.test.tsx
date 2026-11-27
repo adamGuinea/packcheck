@@ -1,9 +1,14 @@
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { ApiError } from "../api";
-import { AskPage, type AskResponse, citationPlace, groupCitations } from "./AskPage";
+import { AskPage, type AskResponse, citationPlace, groupCitations, viewerTarget } from "./AskPage";
 
 const apiFetch = vi.fn();
+vi.mock("../viewer/DocumentViewer", () => ({
+  DocumentViewer: ({ target }: { target: { file: string; page: number | null } }) => (
+    <div role="dialog">viewing {target.file} at {target.page}</div>
+  ),
+}));
 vi.mock("../api", async (original) => ({ ...(await original<typeof import("../api")>()), apiFetch: (...a: unknown[]) => apiFetch(...a) }));
 
 afterEach(() => {
@@ -75,6 +80,14 @@ describe("AskPage", () => {
     expect(screen.getByText("SAMPLE-PL-2026-00417 · Certificate of Currency")).toBeTruthy();
   });
 
+  it("opens the cited document at its page from the chip", async () => {
+    apiFetch.mockResolvedValue(FOUND);
+    askWith("q");
+    fireEvent.click(await screen.findByRole("button", { name: /COC Public Liability/ }));
+    fireEvent.click(screen.getByRole("button", { name: "Open the document at page 1" }));
+    expect(screen.getByRole("dialog").textContent).toBe("viewing COC Public Liability 26-27.pdf at 1");
+  });
+
   it("shows 'not found' plainly, with no citations", async () => {
     apiFetch.mockResolvedValue({ ...FOUND, found: false, answer: "Not found in this pack.", citations: [] });
     askWith("What is the CEO's shoe size?");
@@ -103,6 +116,14 @@ describe("groupCitations", () => {
       ["COC Public Liability 26-27.pdf", 2],
       ["Safety Management Plan 2024.docx", 1],
     ]);
+  });
+});
+
+describe("viewerTarget", () => {
+  it("opens at the group's place with all its quotes", () => {
+    const [a] = FOUND.citations;
+    const [group] = groupCitations([a, { ...a, quote: "second" }]);
+    expect(viewerTarget(group)).toEqual({ file: a.file, page: 1, sheet: null, section: null, quotes: [a.quote, "second"] });
   });
 });
 

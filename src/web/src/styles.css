@@ -245,3 +245,118 @@ button.link {
 .quote blockquote.unverified {
   border-left-color: var(--error);
 }
+
+/* --- Document viewer (#22) --- */
+
+.viewer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgb(20 30 45 / 0.35);
+  display: flex;
+  justify-content: flex-end;
+  z-index: 10;
+}
+
+.viewer {
+  background: var(--panel);
+  width: min(56rem, 100%);
+  height: 100%;
+  overflow: auto;
+  padding: 1rem 1.25rem;
+  box-sizing: border-box;
+  box-shadow: -4px 0 16px rgb(0 0 0 / 0.15);
+}
+
+.viewer-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.viewer-actions {
+  display: flex;
+  gap: 0.5rem;
+  white-space: nowrap;
+}
+
+.button-link {
+  padding: 0.35rem 0.9rem;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.viewer-pages {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.viewer-image {
+  max-width: 100%;
+  border: 1px solid var(--line);
+}
+
+.viewer-quotes {
+  margin-top: 1rem;
+}
+
+.viewer-quotes blockquote {
+  margin: 0.4rem 0;
+  padding-left: 0.75rem;
+  border-left: 3px solid var(--accent);
+}
+
+.pdf-page {
+  position: relative;
+  border: 1px solid var(--line);
+  width: 100%;
+  line-height: 1;
+}
+
+.pdf-page canvas {
+  display: block;
+}
+
+/* pdf.js's text layer: invisible text laid over the page, so words can be found and highlighted. A trimmed copy of
+   the rules in pdfjs-dist/web/pdf_viewer.css. */
+.textLayer {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  line-height: 1;
+  transform-origin: 0 0;
+  --min-font-size: 1;
+  --text-scale-factor: calc(var(--total-scale-factor) * var(--min-font-size));
+  --min-font-size-inv: calc(1 / var(--min-font-size));
+}
+
+.textLayer :is(span, br) {
+  color: transparent;
+  position: absolute;
+  white-space: pre;
+  transform-origin: 0% 0%;
+}
+
+.textLayer > :not(.markedContent),
+.textLayer .markedContent span:not(.markedContent) {
+  --font-height: 0;
+  font-size: calc(var(--text-scale-factor) * var(--font-height));
+  --scale-x: 1;
+  --rotate: 0deg;
+  transform: rotate(var(--rotate)) scaleX(var(--scale-x)) scale(var(--min-font-size-inv));
+}
+
+.textLayer .markedContent {
+  display: contents;
+}
+
+.textLayer .hit {
+  background: rgb(255 214 0 / 0.45);
+  border-radius: 2px;
+}

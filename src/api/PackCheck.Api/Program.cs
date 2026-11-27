@@ -1,6 +1,7 @@
 using PackCheck.Api;
 using PackCheck.Api.Ask;
 using PackCheck.Api.Auth;
+using PackCheck.Api.Documents;
 using PackCheck.Api.Expiries;
 using PackCheck.Api.Gaps;
 using PackCheck.Api.Models;
@@ -19,6 +20,7 @@ builder.Services.AddPackCheckModels(builder.Configuration);
 builder.Services.AddPackCheckAsk(builder.Configuration);
 builder.Services.AddPackCheckGaps(builder.Configuration, builder.Environment.ContentRootPath);
 builder.Services.AddPackCheckExpiries(builder.Configuration, builder.Environment.ContentRootPath);
+builder.Services.AddPackCheckDocuments(builder.Configuration, builder.Environment.ContentRootPath);
 
 var app = builder.Build();
 
@@ -43,6 +45,9 @@ app.MapGaps();
 
 // Every expiry and due date in the pack, at the check date (#19).
 app.MapExpiries();
+
+// The pack's files, so a citation can open its document at the cited page (#22).
+app.MapDocuments();
 
 // Requirement extraction (#16) and building the expiry register (#19) are Python steps (REQ-1, EXP-1).
 

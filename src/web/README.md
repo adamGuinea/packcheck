@@ -5,7 +5,9 @@ The React front end (#20): sign in with Entra ID, then the screens for the pack,
 - **Pack:** the expiry summary from the API.
 - **Ask (#21):** a question box; the answer; one citation chip per document and page (or sheet or section), which opens to show the quotes and flags any not found word for word; and a plain "Not found in this pack." state.
 
-The other screens arrive with their issues: Gap matrix (#23), Expiries (#37) and Results (#29). Clicking a citation to open the document at the cited page is #22.
+- **Document viewer (#22):** an open citation chip has "Open the document at page N", which slides in the viewer. PDFs open at the cited page with the cited words highlighted (pdf.js); photos show as images; Word and Excel name the cited section or sheet and offer a download (WEB-5). Escape, Close or a click outside closes it.
+
+The other screens arrive with their issues: Gap matrix (#23), Expiries (#37) and Results (#29).
 
 Why it's built this way: [DECISIONS.md](DECISIONS.md). Sign-in on the API side: [src/api/DECISIONS.md](../api/DECISIONS.md) (AUTH-1 to AUTH-3).
 
@@ -71,6 +73,7 @@ The web app uses MSAL (Microsoft's sign-in library). It sends you to Microsoft's
 | `src/auth.ts` | MSAL setup, and getting an API token |
 | `src/api.ts` | `apiFetch`: calls the API with the token and turns error replies into `ApiError` |
 | `src/App.tsx`, `src/Layout.tsx` | Routes, navigation, and the sign-in gate |
+| `src/viewer/` | The document viewer (#22): `DocumentViewer.tsx`, `PdfPage.tsx` (pdf.js, loaded only when a PDF opens) and `quoteMatch.ts` (finding the cited words in a page's text) |
 | `src/pages/` | One file per screen. `AskPage.tsx` also has `citationPlace` (page, sheet or section, as /ask cites them: ASK-5) and `groupCitations` (one chip per document and place) |
 
 ## Packages
