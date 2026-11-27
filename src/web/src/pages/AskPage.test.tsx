@@ -1,7 +1,8 @@
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { ApiError } from "../api";
-import { AskPage, type AskResponse, citationPlace, groupCitations, viewerTarget } from "./AskPage";
+import { citationPlace, groupCitations, viewerTarget } from "../citations";
+import { AskPage, type AskResponse } from "./AskPage";
 
 const apiFetch = vi.fn();
 vi.mock("../viewer/DocumentViewer", () => ({

@@ -90,7 +90,8 @@ public sealed record GapReport(
     DateOnly CheckDate,
     GapSummary Summary,
     IReadOnlyList<GapItem> Items,
-    IReadOnlyList<PackFindingUse> PackFindings);
+    IReadOnlyList<PackFindingUse> PackFindings,
+    DateTimeOffset? CheckedAt = null);
 
 /// <summary>
 /// Gap check settings. Passages: how many search results the model reads per requirement (GAP-2). Concurrency: how

@@ -35,6 +35,7 @@ PACKCHECK_LIVE_MODELS=1 dotnet test --filter "FullyQualifiedName~LiveModelTests"
 | `GET /health` | #35 | Liveness check. **Done.** |
 | `POST /ask` | #14 | Search the index, ask the model, return the answer with citations (file, page or section, quote), or "Not found in this pack." **Done.** |
 | requirement extraction | #16 | Not an endpoint for now: a Python step in [requirements/](../../requirements/README.md) writes the list, and the gap checker reads it (REQ-1). |
+| `GET /principals`, `GET /gaps/reports/{document}`, `POST /gaps/runs`, `GET /gaps/runs/{id}` | #23 | The extracted principals with their latest check; the latest saved report; a check run in the background, and its progress (GAP-11, GAP-12). **Done.** |
 | `POST /gaps` | #18 | Met / Partial / Missing / Expired for each of a principal document's requirements, with whether it applies, a reason and citations. **Done.** |
 | `GET /documents`, `GET /documents/{name}` | #22 | The pack's document names, and one document's file (for the viewer). Only names in the pack are served (DOC-2). **Done.** |
 | `GET /expiries` | #19 | Every expiry and due date in the pack, expired / expiring / current at the check date, with its source and quote. **Done.** |

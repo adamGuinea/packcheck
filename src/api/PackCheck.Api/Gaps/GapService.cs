@@ -14,10 +14,24 @@ public sealed class UnknownDocumentException(string message) : Exception(message
 public interface IRequirementStore
 {
     Task<RequirementSet> LoadAsync(string document, CancellationToken cancellationToken = default);
+
+    /// <summary>The ids of the principal documents whose requirements have been extracted.</summary>
+    IReadOnlyList<string> Documents();
 }
 
 public sealed partial class FileRequirementStore(GapOptions options) : IRequirementStore
 {
+    /// <summary>The ids of the principal documents whose requirements have been extracted.</summary>
+    public IReadOnlyList<string> Documents() =>
+        Directory.Exists(options.RequirementsDirectory)
+            ? Directory.EnumerateFiles(options.RequirementsDirectory, "*.json")
+                .Select(Path.GetFileNameWithoutExtension)
+                .OfType<string>()
+                .Where(n => DocumentId().IsMatch(n))
+                .Order(StringComparer.Ordinal)
+                .ToList()
+            : [];
+
     private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
 
     public async Task<RequirementSet> LoadAsync(string document, CancellationToken cancellationToken = default)
@@ -62,7 +76,7 @@ public sealed partial class GapService(IRequirementStore store, IPackSearch sear
     public const int SupersededAllowance = 5;
 
     public async Task<GapReport> CheckAsync(string document, IReadOnlyCollection<string>? ids = null,
-        CancellationToken cancellationToken = default)
+        Action<int, int>? onProgress = null, CancellationToken cancellationToken = default)
     {
         var started = Stopwatch.GetTimestamp();
         var set = await store.LoadAsync(document, cancellationToken).ConfigureAwait(false);
@@ -78,10 +92,16 @@ public sealed partial class GapService(IRequirementStore store, IPackSearch sear
         var principal = $"{set.Source.Title} ({set.Source.Publisher})";
         var known = await packFindings.LoadAsync(cancellationToken).ConfigureAwait(false);
         var items = new GapItem[requirements.Count];
+        var done = 0;
+        onProgress?.Invoke(0, requirements.Count);
         await Parallel.ForEachAsync(
             Enumerable.Range(0, requirements.Count),
             new ParallelOptions { MaxDegreeOfParallelism = options.Concurrency, CancellationToken = cancellationToken },
-            async (i, ct) => items[i] = await CheckOneSafelyAsync(requirements[i], principal, known, ct).ConfigureAwait(false)).ConfigureAwait(false);
+            async (i, ct) =>
+            {
+                items[i] = await CheckOneSafelyAsync(requirements[i], principal, known, ct).ConfigureAwait(false);
+                onProgress?.Invoke(Interlocked.Increment(ref done), requirements.Count);
+            }).ConfigureAwait(false);
 
         // Each pack finding with the requirements that took it into account; the rest are outside the principal's
         // requirements (GAP-9).
@@ -103,7 +123,7 @@ public sealed partial class GapService(IRequirementStore store, IPackSearch sear
             items.Sum(x => x.Usage.OutputTokens),
             (long)Stopwatch.GetElapsedTime(started).TotalMilliseconds);
         return new GapReport(document, set.Source.Title, set.Source.Publisher, set.Model, set.PromptVersion, options.Supplier,
-            options.CheckDate, summary, items, uses);
+            options.CheckDate, summary, items, uses, DateTimeOffset.UtcNow);
     }
 
     private async Task<GapItem> CheckOneSafelyAsync(Requirement requirement, string principal, IReadOnlyList<PackFinding> known,

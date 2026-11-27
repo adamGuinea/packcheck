@@ -22,6 +22,8 @@ internal sealed class FakeStore(params Requirement[] requirements) : IRequiremen
         document == "qh"
             ? Task.FromResult(new RequirementSet(new RequirementSource("qh", "Prequalification", "A principal"), "grok-4.7", 4, requirements))
             : throw new UnknownDocumentException($"No extracted requirements for '{document}'.");
+
+    public IReadOnlyList<string> Documents() => ["qh"];
 }
 
 /// <summary>Replies per call, in order, and records the most calls in flight at once.</summary>

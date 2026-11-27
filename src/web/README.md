@@ -7,7 +7,9 @@ The React front end (#20): sign in with Entra ID, then the screens for the pack,
 
 - **Document viewer (#22):** an open citation chip has "Open the document at page N", which slides in the viewer. PDFs open at the cited page with the cited words highlighted (pdf.js); photos show as images; Word and Excel name the cited section or sheet and offer a download (WEB-5). Escape, Close or a click outside closes it.
 
-The other screens arrive with their issues: Gap matrix (#23), Expiries (#37) and Results (#29).
+- **Gap matrix (#23):** choose a principal (Queensland Hydro or MinRes); the screen opens on its latest saved check. A status filter narrows the rows, gaps come first, and each row shows the requirement, status, reason, the pack problems it used, and the evidence chips. Problems no requirement covers are listed separately. "Run a new check" runs one in the background with live progress (WEB-6).
+
+The other screens arrive with their issues: Expiries (#37) and Results (#29).
 
 Why it's built this way: [DECISIONS.md](DECISIONS.md). Sign-in on the API side: [src/api/DECISIONS.md](../api/DECISIONS.md) (AUTH-1 to AUTH-3).
 
@@ -74,7 +76,8 @@ The web app uses MSAL (Microsoft's sign-in library). It sends you to Microsoft's
 | `src/api.ts` | `apiFetch`: calls the API with the token and turns error replies into `ApiError` |
 | `src/App.tsx`, `src/Layout.tsx` | Routes, navigation, and the sign-in gate |
 | `src/viewer/` | The document viewer (#22): `DocumentViewer.tsx`, `PdfPage.tsx` (pdf.js, loaded only when a PDF opens) and `quoteMatch.ts` (finding the cited words in a page's text) |
-| `src/pages/` | One file per screen. `AskPage.tsx` also has `citationPlace` (page, sheet or section, as /ask cites them: ASK-5) and `groupCitations` (one chip per document and place) |
+| `src/citations.tsx` | Citation types, grouping and the chip, shared by Ask and the gap matrix |
+| `src/pages/` | One file per screen. |
 
 ## Packages
 

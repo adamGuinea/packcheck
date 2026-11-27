@@ -240,3 +240,25 @@ Against the real registration: the Azure CLI's token is accepted, and a token fo
 **Decision.** The file is returned with its content type, its name as an attachment, and range support. The web app fetches it with the bearer token, turns it into a local object URL, and draws it: PDFs with pdf.js, photos as images, Word and Excel offered as a download (WEB-5).
 
 **Why.** A plain link or `<iframe src>` can't carry the bearer token, so the browser couldn't open the file directly from the API. Fetching it first keeps sign-in on everything. Drawing PDFs with pdf.js, rather than the browser's own PDF viewer, is what makes opening at a page and highlighting the cited words possible.
+
+## GAP-11 Gap checks run in the background; the screen polls for progress (#23)
+
+**Decision.**
+- **Starting and following a run:** `POST /gaps/runs {document}` starts a check and returns 202 straight away with a run (id, status, done, total). `GET /gaps/runs/{id}` reports how far it has got: done and total requirements, then finished or failed with the error.
+- **One at a time:** only one run per document, and starting another joins the running one.
+- **On finishing:** the report is saved as that document's latest (GAP-12).
+- **Kept as before:** `POST /gaps`, which waits for the whole report, stays for the eval scripts.
+
+**Why.** A whole document takes 8 to 20 minutes, longer than a web request should wait. GAP-1 left this for #23, which knows what the screen needs: progress, and freedom to leave the page and come back. Joining a running check stops two clicks paying twice.
+
+**Trade-off.** Runs are held in memory, so restarting the API forgets one in flight, though finished reports stay on disk. A queue or durable job store is for when the API runs in Azure (#30).
+
+## GAP-12 The latest report per principal is saved; the screen opens on it (#23)
+
+**Decision.**
+- **Saving:** a finished background check is written to `data/cache/gaps/<document>.json` (`PACKCHECK_GAP_REPORTS_DIR`), first to a temporary file and then moved into place, so there's never a half-written report.
+- **Reading:** `GET /gaps/reports/{document}` returns it.
+- **The list of principals:** `GET /principals` lists the extracted principal documents, each with its requirement count and its latest check's time and summary.
+- **Timestamp:** reports now record `checkedAt`. Ones saved before this have none, and ones saved before the audit have no pack findings; both still load.
+
+**Why.** A check costs USD 1 to 2.50, so opening the screen mustn't run one. Showing the last saved check is free, and running a new one is a deliberate click, which asks first. Listing the extracted principals is how the screen offers a choice: the user chose picking an extracted principal over uploading one for #23. Uploading a new principal's PDF would need extraction in the API (REQ-1's "revisit").

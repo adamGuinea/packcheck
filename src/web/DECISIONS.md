@@ -58,3 +58,17 @@ Why the web app works the way it does. Each entry says what was decided, why, wh
 **Checked in the browser.** The public liability certificate opened at page 1 with the four cited rows highlighted, and the phone photo of it opened as an image.
 
 **Revisit if** Word and Excel citations need showing in place: they'd have to be converted to PDF at ingestion, or their cited passage shown as text.
+
+## WEB-6 The gap matrix opens on the saved check, sorts gaps first, and becomes cards on narrow screens (#23)
+
+**Decision.**
+- **Which principal:** the screen lists the extracted principals by title, so Queensland Hydro, the main one, comes first. The chosen principal goes in the address (`/gaps?principal=...`), so it can be linked.
+- **Opening and running:** it opens on that principal's latest saved check (GAP-12). "Run a new check" says roughly what it costs and how long it takes before starting, then shows progress from the API every 3 seconds (GAP-11).
+- **The rows:** Missing, then Expired, Partial and Met, keeping the principal's order within each. A status filter narrows them. Each row has the requirement and any condition, the status (with "may not apply" when applicability is unclear), the reason, the pack problems it used (each opening its document), and the evidence chips, shared with the Ask screen.
+- **The rest:** problems no requirement used are listed under "Outside the principal's requirements".
+- **Narrow screens:** below 720 px, each row becomes a card.
+
+**Why.**
+- **Gaps first:** a reviewer is looking for what needs fixing.
+- **The conditions:** "may not apply" keeps the heavy vehicle items honest without hiding them (GAP-3).
+- **Cards:** a four-column table of long sentences isn't readable on a phone or in a narrow window.
