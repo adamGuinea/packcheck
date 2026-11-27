@@ -32,11 +32,15 @@ public static class GapPrompt
         - Check the evidence itself, not just its title: whose name it's in, whether it's signed and dated where it
           should be, whether registers and records are current, whether people assigned to the work hold what's
           needed, and whether documents agree with each other.
+        - Judge what records show, not just that they exist. A requirement isn't met in full when the passages show
+          entries expired for people or plant still in use, actions open past their due date, records that stop well
+          before the check date, a review date that has passed, a missing sign-off, or a document the pack refers to
+          that isn't in it.
         - The evidence the principal expects is a list of examples. Any one kind that shows the requirement is met is
           enough: don't mark "Partial" only because another example on the list isn't in the pack. Do mark "Partial"
           when the requirement itself asks for something the passages don't show (a record as well as a procedure).
         - A passage marked SUPERSEDED is an older revision. It doesn't show the requirement is met; judge from current
-          revisions.
+          revisions. (Search leaves superseded revisions out, so you shouldn't see any.)
         - reason: one sentence naming the document and the fact that decides the status.
         - citations: the passages your finding relies on: the passage number and a short quote copied exactly,
           character for character. For "Missing", cite only passages that show the gap (such as a register listing

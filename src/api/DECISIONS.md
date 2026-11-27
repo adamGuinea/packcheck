@@ -151,3 +151,23 @@ The supplier's legal name comes from `PACKCHECK_SUPPLIER`.
 **Why.** grok-4.7's deployment allows 50,000 tokens a minute. Each check uses about 5,000 (3,000 in, 2,000 out, mostly reasoning), so four at a time runs at about 33,000 a minute (Queensland Hydro: 52 requirements in about 8 minutes). More would hit the limit. A whole matrix shouldn't be lost because one requirement out of 91 hit a rate limit.
 
 **Cost.** About 2 US cents a requirement: about USD 1 for Queensland Hydro, and about USD 2.40 for MinRes's 91 (19 minutes). MinRes costs more per requirement because the model reasons longer over procedure detail: about 3,400 output tokens each, against 2,100.
+
+## GAP-7 Superseded revisions are left out of the gap check's search (#25)
+
+**Decision.** The gap checker asks search for 15 passages, drops any marked superseded, and gives the model the first 10 that are left. /ask still sees superseded passages, marked as such (ASK-1).
+
+**Why.** In Gate 2's first run, a finding cited the superseded 2024 Safety Management Plan (the D18 decoy), despite the prompt saying superseded passages aren't evidence. An old revision can never show a requirement is met today, so the model shouldn't see it at all. /ask is different, because a question can be about the old revision. After the change, D18 was left alone.
+
+## GAP-8 Judge what records show, not just that they exist (#25)
+
+**Decision.** The prompt says a requirement isn't met in full when the passages show:
+- entries expired for people or plant still in use
+- actions open past their due date
+- records that stop well before the check date
+- a review date that has passed
+- a missing sign-off
+- a document the pack refers to that isn't in it
+
+**Why.** In Gate 2's first run, "keep records of training" was Met because the training matrix exists, although it shows two assigned workers with expired competencies. With this rule, the next run caught three more defects: D06 and D16 (the expired competencies) and D10 (pre-starts stopping three months early). The number of findings that aren't Met stayed at 38.
+
+**Caution.** The rule was written knowing the planted defects. It's ordinary compliance practice, but the clean-pack run (docs/gate2.md, Phase 3 point 4) is the honest check that it doesn't invent problems.

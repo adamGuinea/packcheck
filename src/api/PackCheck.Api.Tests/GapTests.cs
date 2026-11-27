@@ -89,7 +89,7 @@ public class GapServiceTests
         Assert.Equal(("QH-002", "Met", "yes", 1), (item.Id, item.Status, item.Applies, item.PrincipalPage));
         var citation = Assert.Single(item.Citations);
         Assert.Equal(("WorkCover COC.pdf", 1, true), (citation.File, citation.Page, citation.QuoteVerified));
-        Assert.Equal(GapOptions.DefaultPassages, search.Top);
+        Assert.Equal(GapOptions.DefaultPassages + GapService.SupersededAllowance, search.Top);
         Assert.Equal(1, report.Summary.ByStatus["Met"]);
         Assert.Equal(("qh", "grok-4.7", 4), (report.Document, report.ExtractionModel, report.ExtractionPromptVersion));
     }
@@ -108,7 +108,22 @@ public class GapServiceTests
         Assert.Contains("Requirement QH-002 from Prequalification (A principal)", user, StringComparison.Ordinal);
         Assert.Contains("Condition: none", user, StringComparison.Ordinal);
         Assert.Contains("Evidence the principal expects: WorkCover certificate of currency", user, StringComparison.Ordinal);
-        Assert.Contains("SUPERSEDED", user, StringComparison.Ordinal);
+        Assert.DoesNotContain("SUPERSEDED", user, StringComparison.Ordinal);
+        Assert.DoesNotContain("Safety Management Plan 2024.docx", user, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task SupersededPassagesAreLeftOutButTheModelStillReadsTheFullNumber()
+    {
+        using var chat = new SequenceChat(MetReply);
+        var current = Enumerable.Range(0, 20).Select(i => Pack.WorkCover with { Id = $"c-{i}" });
+        var search = new FakeSearch([Pack.SmpRevA, .. current]);
+
+        var item = Assert.Single((await Service(chat, search, Workcover).CheckAsync("qh")).Items);
+
+        Assert.Equal(GapOptions.DefaultPassages + GapService.SupersededAllowance, search.Top);
+        Assert.Equal(GapOptions.DefaultPassages, item.Retrieved.Count);
+        Assert.DoesNotContain(item.Retrieved, p => p.Superseded);
     }
 
     [Fact]

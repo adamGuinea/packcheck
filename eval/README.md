@@ -145,5 +145,17 @@ For each page of the hand-made list, a judge model (the configured chat model, o
 
 Results go to `results/<date>-<commit>-extraction-<document>-<extraction model>.json`. Scoring both documents costs about USD 0.65 with grok-4.7 judging.
 
+## gate2.py
+
+Gate 2 (#25): does the gap checker flag every planted defect, and nothing it shouldn't? Start the API first.
+
+```bash
+uv run python eval/gate2.py                                          # gap check Queensland Hydro (about 8 min, USD 1), then score
+uv run python eval/gate2.py --document minres-isolation
+uv run python eval/gate2.py --report data/cache/gaps/qh-hs-gui-001.json --no-save   # score a saved gap report
+```
+
+One judge call per row of `defects.csv` decides whether any requirement covers it (in scope) and whether a finding identifies it (EV-18). Defects come out caught, missed or out of scope. Decoy, extraction and expiring rows come out as a false positive or correctly left. It passes with no misses and no false positives (exit code 0). Findings that aren't Met and match no defect are listed for a person to review. Results go to `results/<date>-<commit>-gate2-<document>.json`, without the requirement text (REQ-4). Scoring costs about USD 0.40. Results and what to tune: [docs/gate2.md](../docs/gate2.md).
+
 ## Still to come
 - The full harness (#26): every question, trends over time, model comparison (#27)

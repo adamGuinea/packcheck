@@ -57,6 +57,9 @@ public sealed partial class GapService(IRequirementStore store, IPackSearch sear
 {
     private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
 
+    /// <summary>Extra results asked of search, so dropping superseded passages still leaves enough.</summary>
+    public const int SupersededAllowance = 5;
+
     public async Task<GapReport> CheckAsync(string document, IReadOnlyCollection<string>? ids = null,
         CancellationToken cancellationToken = default)
     {
@@ -109,7 +112,11 @@ public sealed partial class GapService(IRequirementStore store, IPackSearch sear
     {
         ArgumentNullException.ThrowIfNull(requirement);
         var started = Stopwatch.GetTimestamp();
-        var passages = await search.SearchAsync(GapPrompt.Query(requirement), options.Passages, cancellationToken).ConfigureAwait(false);
+        // Superseded revisions are never evidence that a requirement is met (GAP-7), so leave them out, keeping
+        // the number of passages the model reads the same.
+        var found = await search.SearchAsync(GapPrompt.Query(requirement), options.Passages + SupersededAllowance, cancellationToken)
+            .ConfigureAwait(false);
+        var passages = found.Where(p => !p.Superseded).Take(options.Passages).ToList();
         var searchMs = (long)Stopwatch.GetElapsedTime(started).TotalMilliseconds;
         var retrieved = passages
             .Select((p, i) => new RetrievedPassage(i + 1, p.File, AskService.PageFor(p), p.Sheet, p.Section, p.Superseded, p.Score))

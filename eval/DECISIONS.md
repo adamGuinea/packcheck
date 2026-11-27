@@ -129,3 +129,21 @@ Why the test data and scoring work the way they do. Add a new entry rather than 
 - Unmatched is still an upper bound: some unmatched MinRes items plainly belong to a hand-made item (the high voltage and radiation ones).
 - When grok-4.7 judges grok-4.7's extraction, it's marking its own work (as EV-12). `--judge` picks another model.
 - Recall doesn't penalise repeated items: grok-4-20's 64 Queensland Hydro items, some of them duplicates, still found 43 of 50.
+
+## EV-18 Gate 2 judges each planted defect against every finding, and separates "out of scope" (#25)
+
+**Decision.** `eval/gate2.py` makes one judge call per row of `defects.csv`. Each call sees the planted problem (kind, document, what's wrong, expected status) and every finding in the gap report (requirement, status, applies, reason, cited files). The judge says:
+- whether any requirement covers what the problem affects (in scope)
+- whether a finding identifies it (flagged), and which findings
+
+A defect is then caught, missed or out of scope. A decoy, extraction or expiring row is either a false positive or correctly left. The gate passes with no misses and no false positives. Findings that aren't Met and match no defect are listed for a person to sort into real gaps and mistakes.
+
+**Why.**
+- **Meaning, not words.** Whether a finding "identifies" a defect is a question of meaning ("the certificate expired" against D01), and the same document is often cited for something else, so matching files or words isn't enough.
+- **Out of scope is a fact about the principal, not the checker.** A requirements-based checker can only flag what the principal asks about, and Queensland Hydro's guide asks nothing about emergency procedures (D14). Counting that as a miss would blame the checker for the principal's questionnaire.
+- **Unmatched findings need a person.** They aren't automatically false positives: on Queensland Hydro, 29 of 32 were real gaps the synthetic pack has, because it wasn't written to answer that questionnaire.
+
+**Limits.**
+- The in-scope call is the judge's and moved between runs (D15, D17).
+- grok-4.7 judges grok-4.7's findings (EV-12).
+- The clean pack (`build.py --clean`), indexed separately, would give a proper false-positive baseline. Not built yet.

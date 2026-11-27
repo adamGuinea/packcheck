@@ -125,7 +125,7 @@ The report also has the document's title and publisher, the extraction model and
 
 How it works, for each requirement:
 
-1. **Search:** the requirement's text plus the evidence it expects, hybrid search, top 10 passages (GAP-2).
+1. **Search:** the requirement's text plus the evidence it expects, hybrid search, top 10 passages after dropping superseded revisions (GAP-2, GAP-7).
 2. **Finding:** the chat model reads the requirement, its condition, the expected evidence and the numbered passages, and replies in a strict schema: `applies` (yes / no / unclear), `status` (Met / Partial / Missing / Expired), `reason` and `citations` (GAP-3, GAP-4).
 3. **Check:** citations are mapped to file and page and quotes verified, the same as /ask.
 
