@@ -28,7 +28,10 @@ public sealed record ExpirySource(string File, int? Page, string? Sheet);
 
 public sealed record StoredRegister(string CheckDate, string? Model, string? BuiltAt, IReadOnlyList<StoredExpiry> Items);
 
-/// <summary>A dated item with its status at the check date: "expired", "expiring" (within the window) or "current".</summary>
+/// <summary>
+/// A dated item with its status at the check date: "expired", "expiring" (within the window) or "current", and the days
+/// from the check date to the due date (negative once it has passed).
+/// </summary>
 public sealed record ExpiryItem(
     string What,
     string Holder,
@@ -39,6 +42,7 @@ public sealed record ExpiryItem(
     bool Derived,
     string? Rule,
     string Status,
+    int DaysLeft,
     string? ReplacedBy,
     string Quote,
     string? Column,
@@ -113,19 +117,21 @@ public sealed class ExpiryService(IExpiryStore store, ExpiryOptions options)
     public static string StatusFor(DateOnly due, DateOnly checkDate, int days) =>
         due < checkDate ? Expired : due.DayNumber - checkDate.DayNumber <= days ? Expiring : Current;
 
-    public async Task<ExpiryRegister> GetAsync(int? days = null, string? status = null, CancellationToken cancellationToken = default)
+    public async Task<ExpiryRegister> GetAsync(int? days = null, string? status = null, DateOnly? checkDate = null,
+        CancellationToken cancellationToken = default)
     {
         var window = days ?? options.DefaultDays;
+        var asAt = checkDate ?? options.CheckDate;
         var stored = await store.LoadAsync(cancellationToken).ConfigureAwait(false);
         var items = stored.Items.Select(i =>
         {
             var due = DateOnly.ParseExact(i.Due, "yyyy-MM-dd", CultureInfo.InvariantCulture);
             // A replacement only counts if it's still in date at this check date.
-            var replaced = i.ReplacedBy is { } r && DateOnly.ParseExact(r, "yyyy-MM-dd", CultureInfo.InvariantCulture) >= options.CheckDate
+            var replaced = i.ReplacedBy is { } r && DateOnly.ParseExact(r, "yyyy-MM-dd", CultureInfo.InvariantCulture) >= asAt
                 ? r
                 : null;
-            var s = StatusFor(due, options.CheckDate, window);
-            return new ExpiryItem(i.What, i.Holder, i.Kind, i.DateType, i.Date, i.Due, i.Derived, i.Rule, s,
+            var s = StatusFor(due, asAt, window);
+            return new ExpiryItem(i.What, i.Holder, i.Kind, i.DateType, i.Date, i.Due, i.Derived, i.Rule, s, due.DayNumber - asAt.DayNumber,
                 s == Expired ? replaced : null, i.Quote, i.Column, i.Sources, i.File, i.DocumentNumber, i.Page, i.Sheet, i.Section);
         }).ToList();
 
@@ -137,13 +143,17 @@ public sealed class ExpiryService(IExpiryStore store, ExpiryOptions options)
             items.Count(i => i.Status == Expired && i.ReplacedBy is null),
             items.Count(i => i.Derived));
         var shown = string.IsNullOrWhiteSpace(status) ? items : items.Where(i => i.Status == status).ToList();
-        return new ExpiryRegister(options.CheckDate, window, stored.Model, stored.BuiltAt, summary, shown);
+        return new ExpiryRegister(asAt, window, stored.Model, stored.BuiltAt, summary, shown);
     }
 }
 
 public static class ExpiryEndpoints
 {
     public const int MaxDays = 365;
+
+    /// <summary>The check dates the API accepts: wide enough for any pack, narrow enough to catch a mistyped year.</summary>
+    public static readonly DateOnly EarliestCheckDate = new(2000, 1, 1);
+    public static readonly DateOnly LatestCheckDate = new(2100, 12, 31);
 
     public static IServiceCollection AddPackCheckExpiries(this IServiceCollection services, IConfiguration configuration, string contentRoot)
     {
@@ -155,8 +165,24 @@ public static class ExpiryEndpoints
 
     public static IEndpointRouteBuilder MapExpiries(this IEndpointRouteBuilder app)
     {
-        app.MapGet("/expiries", async (int? days, string? status, ExpiryService expiries, CancellationToken cancellationToken) =>
+        app.MapGet("/expiries", async (int? days, string? status, string? checkDate, ExpiryService expiries,
+            CancellationToken cancellationToken) =>
         {
+            DateOnly? asAt = null;
+            if (!string.IsNullOrWhiteSpace(checkDate))
+            {
+                if (!DateOnly.TryParseExact(checkDate, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var d)
+                    || d < EarliestCheckDate || d > LatestCheckDate)
+                {
+                    return Results.ValidationProblem(new Dictionary<string, string[]>
+                    {
+                        ["checkDate"] = [$"Use a date written yyyy-MM-dd, from {EarliestCheckDate:yyyy-MM-dd} to {LatestCheckDate:yyyy-MM-dd}."],
+                    });
+                }
+
+                asAt = d;
+            }
+
             if (days is < 0 or > MaxDays)
             {
                 return Results.ValidationProblem(new Dictionary<string, string[]> { ["days"] = [$"Use 0 to {MaxDays} days."] });
@@ -172,7 +198,7 @@ public static class ExpiryEndpoints
 
             try
             {
-                return Results.Ok(await expiries.GetAsync(days, status, cancellationToken).ConfigureAwait(false));
+                return Results.Ok(await expiries.GetAsync(days, status, asAt, cancellationToken).ConfigureAwait(false));
             }
             catch (RegisterNotBuiltException e)
             {
@@ -182,7 +208,7 @@ public static class ExpiryEndpoints
         .RequireAuthorization(Auth.AuthSetup.Policy)
         .WithName("Expiries")
         .WithSummary("Every expiry and due date in the pack, with its status at the check date")
-        .WithDescription("Built offline by `uv run python -m expiries`. Status: expired, expiring (within `days`, default 60) or current. Soonest first.");
+        .WithDescription("Built offline by `uv run python -m expiries`. Status: expired, expiring (within `days`, default 60) or current, as at `checkDate` (yyyy-MM-dd, default the configured check date). Soonest first.");
         return app;
     }
 }

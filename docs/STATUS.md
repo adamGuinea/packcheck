@@ -2,7 +2,7 @@
 
 Where PackCheck is up to, what's blocked, and what comes next. **Read this first when picking the project up.** Update it whenever an issue closes or something gets blocked or unblocked.
 
-Last updated: 2026-11-28, #24 closed (gap matrix export to CSV and a branded PDF).
+Last updated: 2026-11-28, #37 closed (expiries screen: table, filters, check date picker).
 
 ## Where we are
 
@@ -30,7 +30,8 @@ Phase 1 (corpus and ingestion) of three is done, apart from #39 (OpenAI deployme
 | #22 | Document viewer (`src/web/src/viewer/`, `GET /documents/{name}`) | Done: PDFs open at the cited page with the cited words highlighted (pdf.js), photos as images, Word and Excel as a download. The API serves only names in the pack (DOC-2) |
 | #23 | Gap matrix screen (`src/web/src/pages/GapsPage.tsx`; `/principals`, `/gaps/reports`, `/gaps/runs`) | Done: pick an extracted principal (the user's choice over uploading), opens on the latest saved check, runs a new one in the background with progress, status filter, evidence and pack problems, outside-the-requirements list |
 | #24 | Export the gap matrix (`GET /gaps/reports/{document}/export.csv`, `.pdf`; download buttons) | **Done**: CSV safe for spreadsheets, A4 landscape branded PDF with summary, matrix and outside-the-requirements list. PDFsharp pinned at 6.2.4, the last MIT release (PDF-1) |
-| #37, #38 | Phase 2: expiries screen, human review of the pack | Not started |
+| #37 | Expiries screen (`/expiries`; `GET /expiries?checkDate=`) | **Done**, checked in the browser: the register as a table with days left and source chips, filters for expired and within 30, 60 or 90 days, and a check date picker (EXP-6, WEB-7) |
+| #38 | Phase 2: human review of the pack | Not started |
 | #41, #42 | Beyond the demo: upload a principal's document (#41); more than one supplier pack (#42) | Not started; no milestone yet. Today both are developer-only: a new principal goes through `sources.yaml` and `python -m requirements`, and only the one synthetic pack is supported |
 | #26–#34 | Phase 3: full eval harness, model comparison, deploy, demo | Not started |
 
@@ -65,7 +66,7 @@ Vector search fixed most of the wording misses ("forklift" against "LF", "mobile
 
 ## What's next
 
-1. **The rest of Phase 2** (Gate 2 passed; #20 to #25 and #40 closed): expiries (#37), with #38 (human review of the pack) any time. To rerun Gate 2: build the audit (`uv run python -m audit`, after `uv run python -m expiries`), start the API, then `uv run python eval/gate2.py` (about USD 3 in all). Gap reports from `POST /gaps` go to `data/cache/gaps/` when saved by hand (not committed: they quote the requirements). The checker reads the extracted requirements in `data/cache/requirements/` (grok-4.7, prompt v4), rebuilt with `uv run python -m requirements` if missing (about USD 2 for both documents). It isn't committed (REQ-4), and extraction is a Python step for now (REQ-1). Gate 2 should check whether it catches what /ask missed: a blank signature (Q066, caught as D13), a SWMS that's listed but missing (Q061), an inspection with no certificate (Q051), and a plan that contradicts itself (Q060).
+1. **The rest of Phase 2** (Gate 2 passed; #20 to #25, #37 and #40 closed): #38 (human review of the pack). To rerun Gate 2: build the audit (`uv run python -m audit`, after `uv run python -m expiries`), start the API, then `uv run python eval/gate2.py` (about USD 3 in all). Gap reports from `POST /gaps` go to `data/cache/gaps/` when saved by hand (not committed: they quote the requirements). The checker reads the extracted requirements in `data/cache/requirements/` (grok-4.7, prompt v4), rebuilt with `uv run python -m requirements` if missing (about USD 2 for both documents). It isn't committed (REQ-4), and extraction is a Python step for now (REQ-1). Gate 2 should check whether it catches what /ask missed: a blank signature (Q066, caught as D13), a SWMS that's listed but missing (Q061), an inspection with no certificate (Q051), and a plan that contradicts itself (Q060).
 
 **Latest scores** (2026-11-26, Grok 4.7 answering and judging; only the last Gate 1 figure is a saved run):
 

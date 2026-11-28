@@ -72,3 +72,21 @@ Why the web app works the way it does. Each entry says what was decided, why, wh
 - **Gaps first:** a reviewer is looking for what needs fixing.
 - **The conditions:** "may not apply" keeps the heavy vehicle items honest without hiding them (GAP-3).
 - **Cards:** a four-column table of long sentences isn't readable on a phone or in a narrow window.
+
+## WEB-7 The expiries screen filters by days left in the browser; the check date is in the address (#37)
+
+**Decision.**
+- **Loading:** the screen loads the whole register once for a check date (100 items).
+- **Filtering:** in the browser, by each item's `daysLeft`: Expired (below 0), and within 30, 60 or 90 days (0 to N, so today counts and expired items don't). Each filter shows its count.
+- **The check date:** a date picker asks the API for the register at another date (EXP-6). The chosen date goes in the address (`?date=`), and "Back to the pack's check date" clears it.
+- **The badge:** each row's badge is the API's status (Expired, Due soon within 60 days, Current), and the days left are written out ("19 days", "81 days ago").
+- **Sources:** the source is the same evidence chip as on the other screens, with the quote the date was read from. Word and Excel are placed by sheet or section, not by a page number they don't have. Other documents recording the same date (EXP-5), such as a photo of the crane certificate, are listed as "Also in" links that open the document without a quote, because the quote was read from the main source.
+
+**Why.**
+- **Filtering locally:** switching filters is instant, and the counts come from the same list.
+- **The date in the address:** a view such as "what lapses by 1 June 2027" can be shared.
+- **No quote on the other sources:** putting the main source's quote under a photo would claim it was read there.
+
+**Checked in the browser.** Signed in, with the real register: 6 expired and 3, 11 and 20 within 30, 60 and 90 days at 1 February 2027, and 31 expired at 1 June 2027. The crane certificate opened at page 1 with the due date highlighted, and a training matrix row opened at its sheet.
+
+**Revisit if** a pack's register grows into thousands of items: filter in the API with `status` and `days` instead.

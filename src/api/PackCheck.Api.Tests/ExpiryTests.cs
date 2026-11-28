@@ -65,6 +65,23 @@ public class ExpiryServiceTests
         Assert.Null(register.Items.Single(i => i.What == "Heights").ReplacedBy);
         Assert.Equal(1, register.Summary.ExpiredNotReplaced);
     }
+
+    [Fact]
+    public async Task AnotherCheckDateChangesTheStatusesAndDaysLeft()
+    {
+        var service = Service(Item("First aid", "2026-11-12", replacedBy: "2027-03-01"), Item("Heights", "2027-03-01"));
+
+        var now = await service.GetAsync();
+        var later = await service.GetAsync(checkDate: new DateOnly(2027, 3, 2));
+
+        Assert.Equal([-81, 28], now.Items.Select(i => i.DaysLeft));
+        Assert.Equal("2027-03-01", now.Items[0].ReplacedBy);
+        Assert.Equal(new DateOnly(2027, 3, 2), later.CheckDate);
+        Assert.Equal([-110, -1], later.Items.Select(i => i.DaysLeft));
+        Assert.Equal(["expired", "expired"], later.Items.Select(i => i.Status));
+        Assert.Null(later.Items[0].ReplacedBy); // the renewal has run out by then too
+        Assert.Equal(2, later.Summary.ExpiredNotReplaced);
+    }
 }
 
 public sealed class FileExpiryStoreTests : IDisposable
@@ -121,10 +138,22 @@ public class ExpiryEndpointTests(WebApplicationFactory<Program> factory) : IClas
         Assert.Equal("expired", Assert.Single(register!.Items).Status);
     }
 
+    [Fact]
+    public async Task TakesACheckDate()
+    {
+        using var client = Client(new FakeExpiryStore(ExpiryServiceTests.Item("Heights", "2027-03-01")));
+        var register = await client.GetFromJsonAsync<ExpiryRegister>("/expiries?checkDate=2027-02-27");
+        Assert.Equal(new DateOnly(2027, 2, 27), register!.CheckDate);
+        Assert.Equal(2, Assert.Single(register.Items).DaysLeft);
+    }
+
     [Theory]
     [InlineData("/expiries?days=-1")]
     [InlineData("/expiries?days=400")]
     [InlineData("/expiries?status=overdue")]
+    [InlineData("/expiries?checkDate=01/02/2027")]
+    [InlineData("/expiries?checkDate=2027-02-30")]
+    [InlineData("/expiries?checkDate=1027-02-01")]
     public async Task BadParametersAreBadRequests(string url)
     {
         using var client = Client(new FakeExpiryStore());

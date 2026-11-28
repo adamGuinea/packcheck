@@ -185,9 +185,10 @@ The expiry register: every expiry and due date in the pack, built offline by `uv
 curl -s localhost:5080/expiries
 curl -s 'localhost:5080/expiries?status=expired'
 curl -s 'localhost:5080/expiries?days=30'
+curl -s 'localhost:5080/expiries?checkDate=2027-06-01'
 ```
 
-`days` is the "expiring" window (0 to 365, default 60). `status` filters to expired, expiring or current. The summary always counts the whole register. Items are soonest first, each with `what`, `holder`, `kind`, the printed `date`, the `due` date, `derived` (a worked-out SDS review date), `status`, `replacedBy`, the `quote` and `column` it comes from, and its `sources`. Field meanings: [expiries/README.md](../../expiries/README.md).
+`checkDate` (yyyy-MM-dd, 2000 to 2100) works the statuses out as at another date, without rebuilding the register (EXP-6). It defaults to the configured check date. `days` is the "expiring" window (0 to 365, default 60). `status` filters to expired, expiring or current. The summary always counts the whole register. Items are soonest first, each with `what`, `holder`, `kind`, the printed `date`, the `due` date, `derived` (a worked-out SDS review date), `status`, `daysLeft` (from the check date to the due date; negative once it has passed), `replacedBy`, the `quote` and `column` it comes from, and its `sources`. Field meanings: [expiries/README.md](../../expiries/README.md).
 
 | Setting | Default | Meaning |
 | --- | --- | --- |

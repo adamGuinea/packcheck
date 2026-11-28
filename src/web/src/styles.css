@@ -564,3 +564,26 @@ button.secondary {
   background: var(--panel);
   color: var(--accent);
 }
+
+/* --- Expiries (#37): the register reuses the gap matrix's table and cards. --- */
+
+.gaps-controls input[type="date"] {
+  font: inherit;
+  padding: 0.3rem 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.register td:first-child {
+  width: 24%;
+}
+
+.register td:nth-child(2) {
+  white-space: normal;
+  width: 26%;
+}
+
+.register td:nth-child(3),
+.register td:nth-child(4) {
+  white-space: nowrap;
+}

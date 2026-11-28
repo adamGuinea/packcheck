@@ -9,7 +9,9 @@ The React front end (#20): sign in with Entra ID, then the screens for the pack,
 
 - **Gap matrix (#23):** choose a principal (Queensland Hydro or MinRes); the screen opens on its latest saved check. A status filter narrows the rows, gaps come first, and each row shows the requirement, status, reason, the pack problems it used, and the evidence chips. Problems no requirement covers are listed separately. "Run a new check" runs one in the background with live progress (WEB-6). **Download CSV** and **Download PDF** export the shown report (#24): the app fetches the file with the token and hands it to the browser as a download.
 
-The other screens arrive with their issues: Expiries (#37) and Results (#29).
+- **Expiries (#37):** the expiry register (#19) as a table: item, holder (the company, a worker or a piece of plant), expiry or due date, days left, and the source as an evidence chip that opens the document at the page or sheet. Filters show what has expired and what falls due within 30, 60 or 90 days. A date picker changes the check date, and the date goes in the address (`/expiries?date=2027-06-01`) so the view can be linked (WEB-7).
+
+The other screen arrives with its issue: Results (#29).
 
 Why it's built this way: [DECISIONS.md](DECISIONS.md). Sign-in on the API side: [src/api/DECISIONS.md](../api/DECISIONS.md) (AUTH-1 to AUTH-3).
 
@@ -76,7 +78,7 @@ The web app uses MSAL (Microsoft's sign-in library). It sends you to Microsoft's
 | `src/api.ts` | `apiFetch`: calls the API with the token and turns error replies into `ApiError` |
 | `src/App.tsx`, `src/Layout.tsx` | Routes, navigation, and the sign-in gate |
 | `src/viewer/` | The document viewer (#22): `DocumentViewer.tsx`, `PdfPage.tsx` (pdf.js, loaded only when a PDF opens) and `quoteMatch.ts` (finding the cited words in a page's text) |
-| `src/citations.tsx` | Citation types, grouping and the chip, shared by Ask and the gap matrix |
+| `src/citations.tsx` | Citation types, grouping and the chip, shared by Ask, the gap matrix and Expiries |
 | `src/pages/` | One file per screen. |
 
 ## Packages

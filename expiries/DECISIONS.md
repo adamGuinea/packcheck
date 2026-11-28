@@ -51,3 +51,14 @@ Items that fail are dropped and listed, never kept. `eval/expiry_register.py` ch
 **Seen.** 114 items became 100: twelve SDS printed-and-derived pairs, the crane certificate and its photo, and Dan Esposito's licence card and matrix row. Each merge was checked by hand.
 
 **Trade-off.** Two different people with the same name and the same date in two documents would merge. That's unlikely in a supplier's pack, and both sources would still be listed.
+
+## EXP-6 The check date can be chosen for each request (#37)
+
+**Decision.** `GET /expiries` takes an optional `checkDate` (yyyy-MM-dd, 2000 to 2100) and gives each item `daysLeft`: the days from the check date to the due date, negative once it has passed. Without it, the configured check date is used, as before.
+
+**Why.**
+- **The register doesn't depend on the date.** Statuses were always worked out by the API (EXP-1), so "what will have lapsed by the tender closing date?" costs nothing and needs no rebuild.
+- **Renewals follow the date too.** A renewal only counts if it's still in date at the chosen check date.
+- **`daysLeft` from the API:** the web app can filter by 30, 60 or 90 days without doing date arithmetic in the browser's time zone.
+
+**Note.** The gap checker and /ask still use the configured check date. Only the expiries screen lets it be changed.
