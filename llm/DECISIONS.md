@@ -55,3 +55,13 @@ Why model calls work the way they do, in Python and .NET. Add a new entry rather
 **Extraction too (#17).** `grok-4-1-fast-reasoning` came close to grok-4.7 on the Queensland Hydro guide (94% recall against 98%) for about a twentieth of the cost. On the MinRes procedure it found 66% against 85%, so extraction stays on grok-4.7 as well.
 
 **Revisit** in #27 with other providers (Claude through Foundry, GPT once #39 is fixed), and if a cheaper model is tuned with its own prompt.
+
+## LLM-9 Wait and ask again when a reply comes back empty (#38)
+
+**Decision.** If a chat reply has no choices, the Python client waits 10, 30 and then 60 seconds and asks again, and raises `ModelError` after the fourth empty reply. A reply that has an answer but no token counts is logged as zero tokens and used if it passes the usual checks (LLM-4).
+
+**Why.** On 30 November and 1 December 2026, Azure sent grok-4.7 replies with no choices and no usage, in bursts, with a normal 200 status. Small test calls were fine, and the deployment's limit hadn't changed (50 requests and 50,000 tokens a minute). Two document audit runs crashed on one empty reply each, about USD 1.30 between them. With the waits, the next audit hit 16 empty replies and finished. Asking again straight away wasn't enough: one call got three empty replies in a row.
+
+**Alternatives.** Retrying inside each caller (the audit, the evals) would repeat the same code everywhere. Making the audit save its progress would avoid paying twice, but it doesn't fix the cause.
+
+**Revisit** if empty replies keep happening (raise it with Azure support), and in #43, which adds the same retry to the .NET client. The API's gap check got two empty replies in the same Gate 2 run, and those requirements came back as errors.

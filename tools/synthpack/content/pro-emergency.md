@@ -11,7 +11,7 @@
 
 # 1 Purpose and scope
 
-This procedure covers emergencies in the Moranbah workshop and while travelling. **On client mine sites, IVH workers follow the site's emergency response plan,** report to the site's emergency number, and take part in its drills. IVH supervisors make sure every worker knows the site's emergency number and muster points at induction.
+This procedure covers emergencies in the Moranbah workshop and while travelling. **On client mine sites, IVH workers follow the site's emergency response plan,** report to the site's emergency number, and take part in its drills. Supervisors make sure every worker knows the sites emergency number and muster points from their induction.
 
 # 2 Emergency contacts
 
@@ -29,7 +29,7 @@ This procedure covers emergencies in the Moranbah workshop and while travelling.
 | Emergency | Response |
 | --- | --- |
 | Fire | Raise the alarm. Use an extinguisher only if trained and the fire is small. Otherwise evacuate to the assembly point at the front gate. Call 000. |
-| Serious injury | Make the area safe. Call 000. First aider gives first aid. The workshop manager meets the ambulance at the gate. |
+| Serious injury | Make the area safe. Call 000. First aider gives first aid. Workshop manager (or whoever is most senior) meets the ambulance at the gate. |
 | Chemical or oil spill | Stop the source if safe. Contain with the workshop spill kit. Keep oil out of stormwater drains. Report to the workshop manager. |
 | Gas leak (LPG or acetylene) | Close the valve if safe. Ventilate. No ignition sources. Evacuate and call 000 if it cannot be stopped. |
 
@@ -40,7 +40,7 @@ The workshop manager keeps a sign-in register so everyone can be accounted for a
 1. Stop the vehicle safely off the road, hazard lights on.
 2. Check for injuries. Call 000 for anything serious.
 3. Call the office or the journey plan contact. If there is no mobile coverage, use the satellite messenger.
-4. Stay with the vehicle unless it is unsafe to do so.
+4. Stay with the vehicle unless it is unsafe. Do NOT walk for help in the heat.
 5. Report the event as an incident under IVH-HSE-PRO-005.
 
 # 5 First aid

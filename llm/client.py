@@ -37,12 +37,13 @@ from ingestion.config import ROOT, ChatSettings, EmbeddingSettings, credential
 LOG_PATH = ROOT / "data" / "cache" / "model-calls.jsonl"
 SCOPE = "https://cognitiveservices.azure.com/.default"
 EMBED_BATCH = 96  # Cohere's limit per request
+EMPTY_REPLY_WAITS = (10, 30, 60)  # seconds before each retry of an empty reply; they come in bursts
 log = logging.getLogger("llm")
 _log_lock = threading.Lock()  # calls can run in parallel (eval/run_qa.py); keep log lines whole
 
 
 class ModelError(RuntimeError):
-    """The model's reply can't be used: cut off, or not the JSON that was asked for."""
+    """The model's reply can't be used: empty, cut off, or not the JSON that was asked for."""
 
 
 @dataclass(frozen=True)
@@ -122,20 +123,36 @@ class AzureChat:
             }
         if max_tokens:
             extra["max_completion_tokens"] = max_tokens
-        start = time.perf_counter()
-        r = self.client.chat.completions.create(model=self.settings.deployment, messages=messages, **extra)
-        latency = round((time.perf_counter() - start) * 1000)
+        # Grok on Azure sometimes sends back an empty reply: no choices and no usage (#38). They come in bursts, so wait
+        # and ask again rather than lose a long run (an audit, an eval) to one call.
+        for attempt, wait in enumerate((*EMPTY_REPLY_WAITS, None)):
+            start = time.perf_counter()
+            r = self.client.chat.completions.create(model=self.settings.deployment, messages=messages, **extra)
+            latency = round((time.perf_counter() - start) * 1000)
+            if r.choices:
+                break
+            if wait is None:
+                raise ModelError(f"{self.settings.deployment} sent an empty reply {attempt + 1} times")
+            log.warning(
+                "%s sent an empty reply after %d ms; asking again in %d s", self.settings.deployment, latency, wait
+            )
+            time.sleep(wait)
 
+        # A reply can also come without usage. Log it as zero tokens; the checks below decide if the reply is usable.
         u = r.usage
         details = getattr(u, "completion_tokens_details", None)
         reasoning = (getattr(details, "reasoning_tokens", None) or 0) if details else 0
+        prompt_tokens = getattr(u, "prompt_tokens", None) or 0
+        total_tokens = getattr(u, "total_tokens", None)
         usage = Usage(
             kind="chat",
             provider=self.settings.provider,
             deployment=self.settings.deployment,
             model=r.model,
-            input_tokens=u.prompt_tokens,
-            output_tokens=(u.total_tokens - u.prompt_tokens) if u.total_tokens else u.completion_tokens,
+            input_tokens=prompt_tokens,
+            output_tokens=(total_tokens - prompt_tokens)
+            if total_tokens
+            else (getattr(u, "completion_tokens", None) or 0),
             reasoning_tokens=reasoning,
             latency_ms=latency,
             at=now(),

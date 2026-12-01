@@ -11,7 +11,7 @@
 
 # 1 Purpose
 
-Fatigue slows reactions and impairs judgement. IVH crews work long shifts on rosters and drive long distances between sites. This procedure sets the limits and checks IVH uses to stop fatigue causing harm.
+Fatigue kills. It slows your reactions and affects your judgement, and IVH crews work long shifts on rosters and drive long distances between sites. This procedure sets the limits and checks IVH uses to stop fatigue causing harm.
 
 # 2 Scope
 
@@ -35,14 +35,14 @@ All IVH workers, on client sites, in the workshop and when driving for work. Whe
 
 # 5 Recognising fatigue
 
-Every worker is responsible for arriving fit for work. Signs of fatigue include yawning, heavy eyelids, slow reactions, missed radio calls, micro-sleeps and poor concentration. A worker who feels fatigued must tell their supervisor. The supervisor will reassign them to lower-risk work, give them a rest break, or stand them down, without penalty.
+Every worker is responsible for arriving fit for work. Signs of fatigue include yawning, heavy eyelids, slow reactions, missed radio calls, micro sleeps, poor concentration etc. A worker who feels fatigued must tell their supervisor. The supervisor will reassign them to lower-risk work, give them a rest break, or stand them down, without penalty.
 
-# 6 Supervisor responsibilities
+# 6 Supervisors
 
 - Plan rosters and overtime within the limits in section 3.
 - Check for signs of fatigue at the pre-start and during the shift.
 - Record any extension of hours and the reason.
-- Report fatigue-related incidents and near misses in the Incident and Hazard Register.
+- Report fatigue related incidents and near misses in the Incident & Hazard Register
 
 # 7 Revision history
 

@@ -16,7 +16,7 @@
 
 ## Task description
 
-Replacing failed or damaged hydraulic hoses on mobile plant in the field, including making up hose assemblies on the hose truck, removing the old hose, fitting the new assembly, and testing for leaks.
+Changing out failed/damaged hydraulic hoses on mobile plant in the field. Includes making up the hose assembly on the truck, removing old hose, fitting the new one and leak testing.
 
 ## Competencies, permits and equipment
 
@@ -35,13 +35,13 @@ Replacing failed or damaged hydraulic hoses on mobile plant in the field, includ
 | 2. Isolate and depressurise | Stored hydraulic pressure; implements dropping | E | Isolate and release stored energy per IVH-HSE-SWMS-002; lower or block implements; confirm zero on the gauge | L | Hose technician |
 | 3. Remove the old hose | Hot oil burns; oil spray in eyes; spills | H | Allow to cool; loosen fittings slowly to release trapped pressure; face shield; drip trays and caps fitted straight away | L | Hose technician |
 | 4. Make up the new assembly | Cuts from saw; incorrect crimp leading to failure in service | H | Saw guard and extraction; crimp to manufacturer's specification and record crimp diameter; clean hose with projectiles | L | Hose technician |
-| 5. Fit the new hose | Hose rubbing or twisted, failing early | M | Route as per original; check clearance and clamp position; torque fittings to specification | L | Hose technician |
+| 5. Fit the new hose | Hose rubbing or twisted, failing early | M | Route as per original, check clearance + clamp position, torque fittings to spec | L | Hose technician |
 | 6. Test | Burst or fitting blow-off during test | H | Fit whip restraints on high-pressure hoses; clear people from the area; bring up pressure gradually and check for leaks visually | L | Hose technician |
 | 7. Clean up | Environmental harm from spilled oil | M | Contain and clean up spills with the spill kit; report spills over 20 L to the client; bag oily waste for disposal | L | Hose technician |
 
 ## How controls are monitored and reviewed
 
-- Crimp records are kept on each job card and checked monthly by the field supervisor.
+- Crimp records go on the job card, checked monthly by field supervisor.
 - Fluid injection near misses are reported and reviewed at the next toolbox talk.
 - This SWMS is reviewed by the review date above, after any fluid injection or hose failure incident, or when hose suppliers change.
 

@@ -15,8 +15,9 @@ Setup for every run below: hybrid search, 8 passages, Grok 4.7 answering and jud
 | 3 | + conditions, every value, registers, what's missing, "no extra details" | 19 | 44 | 63 |
 | 4 | Run 3 without "no extra details" | **20** | **48** | **68** |
 | 5 | Run 4's prompt, committed (`6c07315`), **official saved run** | **19** | not run | not run |
+| 6 | Same prompt, after the #38 roughening pass (pack re-parsed and re-indexed) | 19 | 50 | 69 |
 
-Runs 1 and 2 used the same prompt and scored 11 and 13 on Gate 1; runs 4 and 5 used the same prompt and scored 20 and 19. **Expect about ±2 between runs** (EV-10): Grok and the judge aren't deterministic, and borderline answers flip (Q035 passed in one run and was partial in another).
+Runs 1 and 2 used the same prompt and scored 11 and 13 on Gate 1; runs 4 and 5 used the same prompt and scored 20 and 19. Run 6 checked that roughening the pack's wording (#38) didn't break anything: the one Gate 1 miss was Q002 (insurance, a document that wasn't edited), and the full set scored one more than run 4. The only failure not seen before was Q055, a partial: the right date and citation, but without "about three months before the check date" or "required daily". The pre-start procedure was roughened, but its "Daily pre-start" heading wasn't touched, so this looks like run-to-run spread. Results: `eval/results/2026-11-30-f908817-dirty-all.json`. **Expect about ±2 between runs** (EV-10): Grok and the judge aren't deterministic, and borderline answers flip (Q035 passed in one run and was partial in another).
 
 **Checking for teaching to the test.** The prompt was changed while looking at Gate 1 failures, so the other 59 questions are the honest check (EV-15). Run 3 fixed 6 Gate 1 questions but didn't help the rest (44 against 46). Its "no extra details" rule cost Q008 the issue date it needed. With that rule removed (run 4), the other 59 went to 48, so the remaining changes help in general, if only a little.
 

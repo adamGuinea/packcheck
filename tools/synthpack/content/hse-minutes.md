@@ -26,11 +26,11 @@ The three minor findings from the August internal audit (IVH-HSE-RPT-001) were r
 | F2 Out-of-date SDS | Current SDS obtained for degreaser and thread locker; register updated | Closed 11/09/2026 |
 | F3 Workshop toolbox attendees | Sign-on sheets used for every talk since September | Closed 28/09/2026 |
 
-Opportunities O1 and O2 are on hold until after the Christmas shutdown.
+O1 and O2 parked until after the Xmas shutdown.
 
 # 3 Incidents since the last meeting
 
-The committee reviewed IR-26-008 (untagged sling), IR-26-009 (fatigue near miss, high potential) and IR-26-010 (spatter burn). All corrective actions are closed. Sophie Lindqvist said the B crew supports the no-driving-after-12-hours rule but asked that camp rooms be booked earlier. Priya Raman agreed supervisors will book by 2 pm when a shift is likely to run over.
+The committee reviewed IR-26-008 (untagged sling), IR-26-009 (fatigue near miss, high potential) and IR-26-010 (spatter burn). All corrective actions are closed. Sophie L said B crew are on board with the no driving after 12 hrs rule, but camp rooms need booking earlier as twice there were none left. Priya agreed supervisors will book by 2pm if a shift looks like running over.
 
 # 4 Queensland Hydro prequalification
 
@@ -39,7 +39,8 @@ Darren Kowalczyk reported that IVH will apply to prequalify as a supplier to Que
 # 5 General business
 
 - Christmas shutdown: workshop closed 19/12/2026 to 04/01/2027. On-call roster for field breakdowns issued by Priya Raman.
-- Matt O'Halloran asked for a second set of hose whip restraints for hose truck 2. Approved, and Priya Raman ordered them during the meeting.
+- Matt O'H asked for a 2nd set of whip checks for hose truck 2. Approved, Priya ordered them in the meeting.
+- Darren thanked everyone for a good year, no LTIs this year.
 
 # 6 New actions
 

@@ -41,3 +41,24 @@ Why the test pack is built the way it is. Add a new entry rather than rewriting 
 **Decision.** `docs/supplier-profile.md` (people, tickets, sites, numbering) is in `docs/`, not `data/synthetic/`.
 
 **Why.** It's the answer key for consistency, not a document the supplier would hand over. If it were in the pack, ingestion would index it and answer questions from it.
+
+## SP-7 A hand-edit pass to make the pack read like a small business wrote it (#38)
+
+**Decision.** Ten of the pack's source documents were roughened by hand:
+- the HSE policy
+- the fatigue, journey, drug and alcohol, pre-start and emergency procedures
+- the EMP, the hose SWMS, the HSE committee minutes and the toolbox talk records
+
+The edits add an uneven tone, blunt site phrasing ("Fatigue kills", "Do NOT walk for help in the heat"), shorthand in the minutes, a few typos, and two template leftovers: "[insert client D&A policy]" and a trade waste approval marked "TBC". The certificates, insurer documents, spreadsheets, the safety management plans and the org chart were left alone. Real ones are typeset by someone else, or nearly all their text is pinned by Q&A answers or defects.
+
+**Why.** The LLM-drafted pack read too clean to be convincing (the scope doc's risk). Every planted defect's evidence and every Q&A answer's evidence was kept word for word, and the validators prove it: the defect ground truth and `eval/qa.jsonl` came out unchanged.
+
+**The template leftovers are real problems that weren't planted.** The audit found the D&A placeholder (P-010 in the Gate 2 rerun). It shows as a finding no defect explains, which is what a reviewer would want to see. They're kept rather than added to `defects.csv`, because they're there for realism, not to test the checker.
+
+**Effect on the scores.**
+- Retrieval: unchanged (hybrid recall@5 0.90, hit@5 0.96).
+- Gate 1: 19 / 20.
+- All 79 questions: 69, against 68 before.
+- Gate 2: missed D12 for a reason unrelated to the edits (#43).
+
+**Revisit** with the HSE reviewer's feedback (#38). A real phone photo could also replace a simulated one (`mess.yaml`).

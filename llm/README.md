@@ -43,7 +43,7 @@ Switching model means changing a deployment name. Nothing in the code names a mo
 ## What it does on every call
 
 - **Signs in with Entra ID** (your `az login`), never a key.
-- **Strict JSON when asked:** pass a JSON Schema as `schema` and the reply must match it. It's parsed into `result.data`. Invalid JSON or a reply cut off by the token limit raises `ModelError` instead of returning half an answer.
+- **Strict JSON when asked:** pass a JSON Schema as `schema` and the reply must match it. It's parsed into `result.data`. Invalid JSON or a reply cut off by the token limit raises `ModelError` instead of returning half an answer. An empty reply (Azure sometimes sends these in bursts) is asked again after 10, 30 and 60 seconds before it raises (LLM-9).
 - **Logs usage:** deployment, model, input tokens, output tokens, reasoning tokens and latency. It goes to the `llm` logger and one line per call in `data/cache/model-calls.jsonl` (gitignored). #36 and #27 use this for cost.
 
 **Output tokens are counted as total minus input.** Reasoning models like Grok 4.7 "think" before answering, and that thinking is billed as output. Grok leaves it out of `completion_tokens`: a reply of 15 visible tokens came with 132 reasoning tokens. Counting total minus input gets the billed figure for every provider.

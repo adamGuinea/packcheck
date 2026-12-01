@@ -8,6 +8,8 @@
 
 It got there by adding the expiry register (#19) and the document audit pass (#40), and feeding both into the gap check (GAP-9). It's the second passing run in a row (runs 5 and 6).
 
+**Rerun after the #38 roughening pass (2026-12-01): not passed, 14 of 15.** Run 7 missed **D12** (the crane inspection) and flagged no decoys ([eval/results/2026-12-01-f908817-dirty-gate2-qh-hs-gui-001.json](../eval/results/2026-12-01-f908817-dirty-gate2-qh-hs-gui-001.json)). The roughening didn't cause it: the certificate and the plant register weren't edited. The rebuilt expiry register treated the plant register's "next due 20/05/2027" as a renewal of the expired certificate, because this time Grok worded the two rows alike. The audit leaves renewed items out (AUD-5), so nothing named D12. That's the trap D12 plants (a register claiming an inspection with no certificate), and it was hidden in runs 5 and 6 only because the wording differed. Fixing the renewal rule is #43. Run 6 is still the official passing run.
+
 Before the audit, the best run caught 6 of the 14 defects the guide asks about. The history is below, because it shows why the audit was needed.
 
 Setup for every run: Queensland Hydro HS-GUI-0001, 52 requirements extracted by grok-4.7 (prompt v4), grok-4.7 checking the gaps and judging, hybrid search, check date 1 February 2027.
@@ -27,11 +29,13 @@ From run 3, the gap check also sees the problems found in the pack: the document
 | 4 | + one search per kind of evidence (GAP-10) | 9 | 4 | D03, D10 | none | 13 / 17 / 21 / 1 |
 | 5 | + procedures compared with their completed records (AUD-6) | **11** | **4** | **none** | **none** | 12 / 16 / 23 / 1 |
 | 6 | Same, **official saved run** on `7f71889` | **13** | **2** | **none** | **none** | 11 / 18 / 22 / 1 |
+| 7 | Same code, after the #38 roughening; expiry register and audit rebuilt | 11 | 3 | D12 | none | 9 / 20 / 20 / 1, 2 errors |
 
 - **Run 3:** D10 (old pre-starts) needs the procedure ("daily") and the checklists read together. D08 was search missing the scanned licence.
 - **Run 4:** the per-evidence search fixed D08. The audit missed D03 that run, though it found it in two of its three earlier runs: variation between runs.
 - **Run 5:** with AUD-6, D10 comes from the audit, and D03 came back.
 - **Run 6, official:** the same code and audit. This time QH-014 (safe operating procedures) also picked up D04, D05 and D07 from the audit's problems, so they count as caught through a requirement, not outside.
+- **Run 7, after #38:** D12 missed, as above (#43). Two requirements (QH-007, QH-020) came back as errors: Azure was sending empty Grok replies in bursts that day, and the API doesn't retry them yet (#43). The Python side now does (LLM-9), and the audit needed 16 retries to finish. The audit also found one new problem from the roughening: P-010, the drug and alcohol procedure's unfilled "[insert client D&A policy]" placeholder. It's real, kept on purpose, and listed with the findings no defect explains.
 
 Each run took about 10 minutes for the gap check and cost about USD 1.90 (gap check and scoring), plus about USD 1.10 each time the audit was rebuilt.
 

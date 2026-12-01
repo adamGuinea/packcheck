@@ -2,7 +2,7 @@
 
 Where PackCheck is up to, what's blocked, and what comes next. **Read this first when picking the project up.** Update it whenever an issue closes or something gets blocked or unblocked.
 
-Last updated: 2026-11-28, #37 closed (expiries screen: table, filters, check date picker).
+Last updated: 2026-12-01, #38 hand-edit pass done (HSE review still to come); Gate 2 rerun missed D12, follow-up #43.
 
 ## Where we are
 
@@ -22,7 +22,7 @@ Phase 1 (corpus and ingestion) of three is done, apart from #39 (OpenAI deployme
 | #16 | Requirement extraction (`requirements/`) | Done: Queensland Hydro 52 items, MinRes isolation 91 (REQ-9: about a third still step-level). Recall is #17 |
 | #17 | Hand-check extracted requirements | Done: hand-made lists (QH 50, MinRes 41) in `eval/requirements/`, scorer `eval/extraction.py`. grok-4.7 recall: QH 98%, MinRes 85% (100% with partial) |
 | #18 | Gap checker (`POST /gaps`) | Done: QH 14 Met / 17 Partial / 20 Missing / 1 Expired; MinRes 5 / 46 / 40 / 0. Catches D01, D02, D13, D06, D07 by name. Full defect scoring is Gate 2 (#25) |
-| #25 | Gate 2: every planted defect caught | Passed, official saved run on `7f71889`: all 15 defects (13 through a requirement, 2 outside the requirements), none of the 4 decoy, extraction and expiring rows flagged ([gate2.md](gate2.md)) |
+| #25 | Gate 2: every planted defect caught | Passed, official saved run on `7f71889`: all 15 defects (13 through a requirement, 2 outside the requirements), none of the 4 decoy, extraction and expiring rows flagged ([gate2.md](gate2.md)). **The rerun after #38 caught 14 of 15**: D12 was missed because the register took the plant register's unsupported "next due" as a renewal (#43) |
 | #40 | Document audit pass (`audit/`) | Done (`7f71889`): 23 problems from 39 documents and 8 comparisons, fed into `POST /gaps` (GAP-9) |
 | #19 | Expiry register (`expiries/`, `GET /expiries`) | Done: 100 dates from 14 documents (6 expired, 11 expiring, 83 current), every date checked against its document; D01, D06, D08, D11, D12, D15, D16, D17 all right |
 | #20 | React app with Entra ID sign-in (`src/web/`) | Done: Vite, React, TypeScript; MSAL sign-in; API requires tokens (AUTH-1 to AUTH-3). Checked end to end: the user signed in, and the Pack screen loaded the expiry summary from the API with the token |
@@ -31,7 +31,8 @@ Phase 1 (corpus and ingestion) of three is done, apart from #39 (OpenAI deployme
 | #23 | Gap matrix screen (`src/web/src/pages/GapsPage.tsx`; `/principals`, `/gaps/reports`, `/gaps/runs`) | Done: pick an extracted principal (the user's choice over uploading), opens on the latest saved check, runs a new one in the background with progress, status filter, evidence and pack problems, outside-the-requirements list |
 | #24 | Export the gap matrix (`GET /gaps/reports/{document}/export.csv`, `.pdf`; download buttons) | **Done**: CSV safe for spreadsheets, A4 landscape branded PDF with summary, matrix and outside-the-requirements list. PDFsharp pinned at 6.2.4, the last MIT release (PDF-1) |
 | #37 | Expiries screen (`/expiries`; `GET /expiries?checkDate=`) | **Done**, checked in the browser: the register as a table with days left and source chips, filters for expired and within 30, 60 or 90 days, and a check date picker (EXP-6, WEB-7) |
-| #38 | Phase 2: human review of the pack | Not started |
+| #38 | Phase 2: human review of the pack | **Hand-edit pass done** (SP-7): 10 source documents roughened, defect and Q&A evidence unchanged. Pack re-parsed and re-indexed; retrieval unchanged, Gate 1 19/20, all 79 at 69. Still to do: the HSE person's review (the user arranges it) and their feedback |
+| #43 | Gate 2 reliability: register renewals (D12); .NET retry of empty Grok replies | Not started. About USD 4 to prove (rebuild register and audit, rerun Gate 2) |
 | #41, #42 | Beyond the demo: upload a principal's document (#41); more than one supplier pack (#42) | Not started; no milestone yet. Today both are developer-only: a new principal goes through `sources.yaml` and `python -m requirements`, and only the one synthetic pack is supported |
 | #26–#34 | Phase 3: full eval harness, model comparison, deploy, demo | Not started |
 
@@ -66,7 +67,7 @@ Vector search fixed most of the wording misses ("forklift" against "LF", "mobile
 
 ## What's next
 
-1. **The rest of Phase 2** (Gate 2 passed; #20 to #25, #37 and #40 closed): #38 (human review of the pack). To rerun Gate 2: build the audit (`uv run python -m audit`, after `uv run python -m expiries`), start the API, then `uv run python eval/gate2.py` (about USD 3 in all). Gap reports from `POST /gaps` go to `data/cache/gaps/` when saved by hand (not committed: they quote the requirements). The checker reads the extracted requirements in `data/cache/requirements/` (grok-4.7, prompt v4), rebuilt with `uv run python -m requirements` if missing (about USD 2 for both documents). It isn't committed (REQ-4), and extraction is a Python step for now (REQ-1). Gate 2 should check whether it catches what /ask missed: a blank signature (Q066, caught as D13), a SWMS that's listed but missing (Q061), an inspection with no certificate (Q051), and a plan that contradicts itself (Q060).
+1. **The rest of Phase 2** (Gate 2 passed; #20 to #25, #37 and #40 closed): #38 (the HSE person's review of the pack; the hand-edit pass is done) and #43 (D12 depends on how Grok words two rows; .NET doesn't retry empty replies). To rerun Gate 2: build the audit (`uv run python -m audit`, after `uv run python -m expiries`), start the API, then `uv run python eval/gate2.py` (about USD 3 in all; Azure sent empty Grok replies in bursts on 30 Nov and 1 Dec 2026, and the Python client now waits and retries them, LLM-9). Gap reports from `POST /gaps` go to `data/cache/gaps/` when saved by hand (not committed: they quote the requirements). The checker reads the extracted requirements in `data/cache/requirements/` (grok-4.7, prompt v4), rebuilt with `uv run python -m requirements` if missing (about USD 2 for both documents). It isn't committed (REQ-4), and extraction is a Python step for now (REQ-1). Gate 2 should check whether it catches what /ask missed: a blank signature (Q066, caught as D13), a SWMS that's listed but missing (Q061), an inspection with no certificate (Q051), and a plan that contradicts itself (Q060).
 
 **Latest scores** (2026-11-26, Grok 4.7 answering and judging; only the last Gate 1 figure is a saved run):
 
@@ -76,9 +77,11 @@ Vector search fixed most of the wording misses ("forklift" against "LF", "mobile
 | Prompt with ASK-9 | **20** | **48** | **68** |
 | Prompt with ASK-9, official saved run (`6c07315`) | **19** | not run | not run |
 
+After the #38 roughening (2026-11-30, same prompt, not a saved official run): Gate 1 19, other 59 50, all 79 69.
+
 Expect about ±2 between runs. All unanswerable questions were declined in every run.
 
-Also open, any time: **#38** (human review of the pack, no Azure needed), and the user's **Billing support request for #39** (still worth sending, so the planned GPT models can be compared in #27).
+Also open, any time: **#38**'s HSE review (no Azure needed), and the user's **Billing support request for #39** (still worth sending, so the planned GPT models can be compared in #27).
 
 ## Open questions
 

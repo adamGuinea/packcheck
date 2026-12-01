@@ -27,7 +27,8 @@ Form IVH-HSE-FRM-003. Compiled by {{owner}}, HSE Coordinator, {{issued}}.
 | --- | --- |
 | Crew | Mount Varro A |
 | Presented by | Ryan Teague |
-| Topics | Incident IR-26-010 (spatter burn through a worn jacket sleeve). Inspecting welding jackets and gloves at the hot work pre-start. Fire watch for 30 minutes after hot work (IVH-HSE-SWMS-004). |
+| Topics | Incident IR-26-010 (spatter burn through a worn jacket sleeve). Check welding jackets + gloves at the hot work prestart, replace if worn. Fire watch for 30 minutes after hot work (IVH-HSE-SWMS-004). |
+| Questions raised | Nil |
 | Attendees | L. Brennan (W01), B. Sorensen (W04), A. Rahman (W05), R. Teague (W08), K. Barnes (W13) |
 
 ## 04/11/2026 – Revised crane lifting SWMS
@@ -54,7 +55,7 @@ Form IVH-HSE-FRM-003. Compiled by {{owner}}, HSE Coordinator, {{issued}}.
 | --- | --- |
 | Crew | Moranbah workshop |
 | Presented by | Tomasz Nowak |
-| Topics | Signs of heat stress. Water and electrolytes, extra breaks when the workshop is over 35 °C, and starting at 6 am in summer. Buddy checks. |
+| Topics | Signs of heat stress, water + electrolytes, extra breaks when workshop is over 35 deg, 6am starts over summer. Buddy checks. |
 | Attendees | T. Nowak (W14), L. Fraser (W15) and 9 other workshop staff (sign-on sheet attached to original) |
 
 ## 08/12/2026 – Christmas shutdown and isolation reminders

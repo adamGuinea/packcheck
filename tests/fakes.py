@@ -17,13 +17,16 @@ class FakeEmbeddings:
 class FakeCompletions:
     """Replies with `reply`. Usage mimics a reasoning model that leaves its thinking out of completion_tokens."""
 
-    def __init__(self, reply="ok", finish_reason="stop", prompt=100, completion=10, reasoning=40):
-        self.reply, self.finish_reason = reply, finish_reason
+    def __init__(self, reply="ok", finish_reason="stop", prompt=100, completion=10, reasoning=40, usage=True, empty=0):
+        self.reply, self.finish_reason, self.with_usage = reply, finish_reason, usage
+        self.empty = empty  # how many empty replies (no choices, no usage) to send first
         self.prompt, self.completion, self.reasoning = prompt, completion, reasoning
         self.calls = []
 
     def create(self, model, messages, **kwargs):
         self.calls.append({"model": model, "messages": messages, **kwargs})
+        if len(self.calls) <= self.empty:
+            return SimpleNamespace(choices=[], usage=None, model="fake-chat")
         usage = SimpleNamespace(
             prompt_tokens=self.prompt,
             completion_tokens=self.completion,
@@ -32,7 +35,7 @@ class FakeCompletions:
         )
         message = SimpleNamespace(content=self.reply)
         choice = SimpleNamespace(message=message, finish_reason=self.finish_reason)
-        return SimpleNamespace(choices=[choice], usage=usage, model="fake-chat")
+        return SimpleNamespace(choices=[choice], usage=usage if self.with_usage else None, model="fake-chat")
 
 
 class FakeOpenAI:

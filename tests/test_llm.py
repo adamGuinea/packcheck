@@ -40,6 +40,29 @@ def test_schema_is_strict_and_parsed():
     assert call["max_completion_tokens"] == 500
 
 
+def test_a_reply_without_usage_is_logged_as_zero_tokens(tmp_path):
+    fake = FakeOpenAI(reply='{"answer": "yes"}', usage=False)
+    log = tmp_path / "calls.jsonl"
+    result = llm.AzureChat(SETTINGS, client=fake, log_path=log).complete(
+        [{"role": "user", "content": "q"}], schema=SCHEMA
+    )
+    assert result.data == {"answer": "yes"}
+    assert (result.usage.input_tokens, result.usage.output_tokens, result.usage.reasoning_tokens) == (0, 0, 0)
+    assert json.loads(log.read_text())["input_tokens"] == 0
+
+
+def test_empty_replies_are_asked_again_after_a_wait_then_raise(monkeypatch):
+    waits = []
+    monkeypatch.setattr(llm.client.time, "sleep", waits.append)
+    fake = FakeOpenAI(reply='{"answer": "yes"}', empty=2)
+    chat = llm.AzureChat(SETTINGS, client=fake, log_path=None)
+    assert chat.complete([{"role": "user", "content": "q"}], schema=SCHEMA).data == {"answer": "yes"}
+    assert len(fake.chat.completions.calls) == 3 and waits == [10, 30]
+    chat = llm.AzureChat(SETTINGS, client=FakeOpenAI(empty=4), log_path=None)
+    with pytest.raises(llm.ModelError, match="empty reply 4 times"):
+        chat.complete([{"role": "user", "content": "q"}])
+
+
 def test_bad_json_and_cut_off_replies_raise():
     chat = llm.AzureChat(SETTINGS, client=FakeOpenAI(reply="not json"), log_path=None)
     with pytest.raises(llm.ModelError, match="valid JSON"):
