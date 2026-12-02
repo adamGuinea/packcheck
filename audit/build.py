@@ -1,6 +1,7 @@
 """The document audit pass (#40): problems inside the pack's documents, whatever a principal asks.
 
     uv run python -m audit          # build data/cache/audit/findings.json (run uv run python -m expiries first)
+    uv run python -m audit --refresh-expiries   # redo only the expired-item findings from the register (no model calls)
 
 Five sources of findings, one list (AUD-1):
 
@@ -30,6 +31,7 @@ import json
 import re
 import sys
 from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 
 from expiries.build import OUT as EXPIRY_REGISTER
 from expiries.build import check_date
@@ -353,6 +355,13 @@ def expiry_findings(register: dict) -> list[dict]:
             f"The safety data sheet review for {i['what']}" if i["kind"] == "sds" else f"{i['what']} for {i['holder']}"
         )
         derived = f" ({i['rule']})" if i.get("derived") else ""
+        claim = i.get("claimed_by")
+        claimed = (
+            f" {claim['file']} gives a later date ({dt.date.fromisoformat(claim['due']):%d/%m/%Y}), but no newer "
+            "certificate, licence or report in the pack backs it up."
+            if claim
+            else ""
+        )
         out.append(
             {
                 "source": "expiry",
@@ -360,7 +369,7 @@ def expiry_findings(register: dict) -> list[dict]:
                 "category": expiry_category(i),
                 "status": "Expired",
                 "reason": f"{subject} {verb} {dt.date.fromisoformat(i['due']):%d/%m/%Y}, "
-                f"before the check date, with no current replacement in the pack{derived}.",
+                f"before the check date, with no current replacement in the pack{derived}.{claimed}",
                 "file": i["file"],
                 "document_number": i.get("document_number"),
                 "page": i.get("page"),
@@ -379,9 +388,37 @@ def number(findings: list[dict]) -> list[dict]:
     return [{"id": f"P-{i:03d}", **f} for i, f in enumerate(ordered, 1)]
 
 
+def refresh_expiries(path: Path = OUT, register_path: Path = EXPIRY_REGISTER) -> dict:
+    """Redo only the expired-item findings from the current expiry register, keeping every other finding, without new
+    model calls (#43). For when the register's rules change but the documents haven't."""
+    saved = json.loads(path.read_text())
+    register = json.loads(register_path.read_text())
+    kept = [{k: v for k, v in f.items() if k != "id"} for f in saved["findings"] if f["source"] != "expiry"]
+    findings = number(expiry_findings(register) + kept)
+    saved["findings"] = findings
+    saved["summary"] = {
+        "findings": len(findings),
+        "by_source": {s: sum(1 for f in findings if f["source"] == s) for s in SOURCES},
+        "unverified_quotes": sum(1 for f in findings if not f["quote_verified"]),
+    }
+    saved["expiries_refreshed_at"] = dt.datetime.now(dt.UTC).isoformat(timespec="seconds")
+    path.write_text(json.dumps(saved, indent=2, ensure_ascii=False) + "\n")
+    return saved
+
+
 def main(argv: list[str]) -> int:
     import llm
 
+    if "--refresh-expiries" in argv:
+        if not OUT.exists() or not EXPIRY_REGISTER.exists():
+            print("Build the expiry register and the audit first: uv run python -m expiries && uv run python -m audit")
+            return 1
+        out = refresh_expiries()
+        for f in out["findings"]:
+            if f["source"] == "expiry":
+                print(f"  {f['id']} {f['status']:<8} {f['file'][:32]:<32} {f['reason'][:90]}")
+        print(f"{out['summary']['findings']} findings -> {OUT.relative_to(ROOT)} (expiries redone, no model calls)")
+        return 0
     try:
         chat = llm.chat_model()
     except SettingsError as e:

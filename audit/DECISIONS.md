@@ -61,6 +61,8 @@ Each finding needs a quote. A quote that isn't found is kept but flagged (`quote
 
 **Decision.** Every expiry register item that's expired at the check date, with no current replacement, becomes a finding with status Expired and a category from its kind (insurance, licence, training, first aid, inspection, calibration, SDS). Expiring items (still current) don't.
 
+**#43:** an item that only a register claims was renewed stays expired, and the finding says which register claims it (EXP-7).
+
 **Why.** The register already checks each date against its document (EXP-3), so the gap checker can rely on it. One list keeps the gap check's prompt to one section. Expiring items aren't gaps at the check date: D11 (insurance expiring in 59 days) must not make a requirement fail.
 
 ## AUD-6 Compare each procedure with the completed records it requires (#40)

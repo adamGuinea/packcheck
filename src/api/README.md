@@ -88,7 +88,7 @@ Endpoints get models by dependency injection, through Microsoft.Extensions.AI's 
 - `IChatClient`: the chat model, `AZURE_OPENAI_CHAT_DEPLOYMENT` (`grok-4.7` today)
 - `IEmbeddingGenerator<string, Embedding<float>>`: the embedding model, `AZURE_OPENAI_EMBEDDING_DEPLOYMENT` (`embed-v-4-0`)
 
-Both call Azure's OpenAI-compatible v1 endpoint with an Entra token, and are wrapped so every call logs its deployment, tokens (reasoning counted as output) and latency. Nothing connects until a model is first used, so the app starts without model settings. A missing setting fails then, naming the setting. Code in `PackCheck.Api/Models/`; reasoning in [llm/DECISIONS.md](../../llm/DECISIONS.md) (shared with the Python client in `llm/`).
+Both call Azure's OpenAI-compatible v1 endpoint with an Entra token, and are wrapped so every call logs its deployment, tokens (reasoning counted as output) and latency. Nothing connects until a model is first used, so the app starts without model settings. A missing setting fails then, naming the setting. Empty replies from Azure are retried after 10, 30 and 60 seconds, and each try may take 5 minutes (LLM-9). Code in `PackCheck.Api/Models/`; reasoning in [llm/DECISIONS.md](../../llm/DECISIONS.md) (shared with the Python client in `llm/`).
 
 ## Layout
 

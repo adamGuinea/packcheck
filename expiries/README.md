@@ -16,6 +16,12 @@ uv run python -m expiries
 uv run python -m expiries --days 30
 ```
 
+To apply the renewal rules again to the saved register without new model calls (after the rules change, EXP-7):
+
+```bash
+uv run python -m expiries --relink
+```
+
 ```bash
 uv run python eval/expiry_register.py
 ```

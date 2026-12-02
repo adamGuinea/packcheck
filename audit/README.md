@@ -22,6 +22,12 @@ uv run python -m audit
 
 That writes `data/cache/audit/findings.json`. `POST /gaps` reads it the next time it runs. No API restart is needed: the file is read for each gap check.
 
+If only the expiry register changed (for example after `python -m expiries --relink`), redo just the expired-item findings. It makes no model calls and keeps every other finding as it was:
+
+```bash
+uv run python -m audit --refresh-expiries
+```
+
 **Cost and time:** about USD 1 and 8 to 10 minutes for the pack's 39 current documents and 7 comparisons with grok-4.7. Rebuild it when the pack or the check date changes.
 
 ## The five checks

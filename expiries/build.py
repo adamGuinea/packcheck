@@ -3,6 +3,7 @@ registers.
 
     uv run python -m expiries                 # build data/cache/expiries/register.json
     uv run python -m expiries --days 30       # "expiring" means within 30 days of the check date (default 60)
+    uv run python -m expiries --relink        # apply the renewal rules again to the saved register (no model calls)
 
 Reads the pack's chunks (data/cache/chunks.jsonl, from ingestion), one document at a
 time, for the document types that carry expiries (EXP-2). The chat model lists
@@ -44,6 +45,9 @@ DOC_TYPES = {"insurance certificate", "training certificate", "licence", "regist
 KINDS = ["insurance", "licence", "training", "certificate", "inspection", "calibration", "sds", "other"]
 DATE_TYPES = ["expires", "due", "issued"]
 SDS_REVIEW_YEARS = 5
+# A register or matrix only states a date. It can't renew something a certificate, licence or report shows as expired
+# without a newer document behind it (#43): that's how the plant register hides the overdue crane inspection (D12).
+REGISTERS = {"register"}
 PHOTOS = {".jpg", ".jpeg", ".png", ".heic"}
 SDS_RULE = "A safety data sheet must be reviewed at least once every 5 years (WHS Regulation 2011 (Qld) s 330(3)(a))."
 
@@ -198,9 +202,10 @@ def same_thing(a: dict, b: dict) -> bool:
     return bool(ids(a["holder"]) & ids(b["holder"])) or name(a["holder"]) == name(b["holder"])
 
 
-def finish(items: list[dict], check_date: dt.date, days: int) -> list[dict]:
+def finish(items: list[dict], check_date: dt.date, days: int, doc_types: dict[str, str] | None = None) -> list[dict]:
     """Add each item's due date and status, merge repeats (preferring a printed date to a derived one), and mark an
-    expired item replaced if a later, current one exists for the same thing and holder (EXP-5). Soonest first."""
+    expired item replaced if a later, current one exists for the same thing and holder (EXP-5), unless only a register
+    says so (EXP-7). `doc_types` maps each file to its document type from ingestion. Soonest first."""
     dated = []
     for it in items:
         due, derived = due_date(it)
@@ -216,19 +221,35 @@ def finish(items: list[dict], check_date: dt.date, days: int) -> list[dict]:
             continue
         merged.append(it | {"status": status(it["due"], check_date, days), "sources": [source]})
 
-    def renews(later: dict, it: dict) -> bool:
+    mark_renewals(merged, doc_types or {})
+    return sorted(merged, key=lambda i: (i["due"], i["file"], i["holder"]))
+
+
+def only_registers(item: dict, doc_types: dict[str, str]) -> bool:
+    """Every source of the date is a register or matrix, with no certificate, licence or report behind it."""
+    return all(doc_types.get(s["file"]) in REGISTERS for s in item["sources"])
+
+
+def mark_renewals(items: list[dict], doc_types: dict[str, str]) -> None:
+    """Give each expired item `replaced_by` when a later, current item exists for the same thing and holder (EXP-5),
+    and `claimed_by` when only a register says so against a document that shows it expired (EXP-7)."""
+
+    def later_for(o: dict, it: dict) -> bool:
         return (
-            later["kind"] == it["kind"]
-            and flat(later["what"]) == flat(it["what"])
-            and (bool(ids(later["holder"]) & ids(it["holder"])) or name(later["holder"]) == name(it["holder"]))
-            and later["due"] > it["due"]
-            and later["status"] != EXPIRED
+            o is not it
+            and o["kind"] == it["kind"]
+            and flat(o["what"]) == flat(it["what"])
+            and (bool(ids(o["holder"]) & ids(it["holder"])) or name(o["holder"]) == name(it["holder"]))
+            and o["due"] > it["due"]
+            and o["status"] != EXPIRED
         )
 
-    for it in merged:
-        later = [o for o in merged if o is not it and renews(o, it)] if it["status"] == EXPIRED else []
-        it["replaced_by"] = later[0]["due"] if later else None
-    return sorted(merged, key=lambda i: (i["due"], i["file"], i["holder"]))
+    for it in items:
+        later = [o for o in items if later_for(o, it)] if it["status"] == EXPIRED else []
+        backed = [o for o in later if only_registers(it, doc_types) or not only_registers(o, doc_types)]
+        claims = [o for o in later if o not in backed]
+        it["replaced_by"] = backed[0]["due"] if backed else None
+        it["claimed_by"] = {"due": claims[0]["due"], "file": claims[0]["file"]} if claims and not backed else None
 
 
 def extract(chat, docs: dict[str, list[dict]]) -> tuple[list[dict], list[dict], list]:
@@ -271,9 +292,28 @@ def check_date() -> dt.date:
     return dt.date.fromisoformat(value) if re.fullmatch(r"\d{4}-\d{2}-\d{2}", value) else dt.date.today()
 
 
+def relink(path: Path = OUT, chunks: Path = CHUNKS_PATH) -> dict:
+    """Apply the renewal rules again to a saved register, without new model calls (EXP-7)."""
+    register = json.loads(path.read_text())
+    doc_types = {f: c[0].get("doc_type", "") for f, c in load_documents(chunks).items()}
+    mark_renewals(register["items"], doc_types)
+    register["summary"] = summarise(register["items"], register.get("dropped", []))
+    register["relinked_at"] = dt.datetime.now(dt.UTC).isoformat(timespec="seconds")
+    path.write_text(json.dumps(register, indent=2, ensure_ascii=False) + "\n")
+    return register
+
+
 def main(argv: list[str]) -> int:
     import llm
 
+    if "--relink" in argv:
+        if not OUT.exists():
+            print("No register yet. Run: uv run python -m expiries")
+            return 1
+        register = relink()
+        print_items(register["items"])
+        print(f"  -> {OUT.relative_to(ROOT)} (renewals marked again, no model calls)")
+        return 0
     days = int(argv[argv.index("--days") + 1]) if "--days" in argv else DEFAULT_DAYS
     try:
         chat = llm.chat_model()
@@ -286,8 +326,9 @@ def main(argv: list[str]) -> int:
 
     when = check_date()
     docs = load_documents()
+    doc_types = {f: chunks[0].get("doc_type", "") for f, chunks in docs.items()}
     items, dropped, usages = extract(chat, docs)
-    items = finish(items, when, days)
+    items = finish(items, when, days, doc_types)
     summary = summarise(items, dropped)
     register = {
         "check_date": when.isoformat(),
@@ -314,17 +355,23 @@ def main(argv: list[str]) -> int:
         f"days, {summary['current']} current; {summary['dropped']} dropped by the checks. "
         f"{register['usage']['input_tokens']} in, {register['usage']['output_tokens']} out"
     )
-    for i in items:
-        if i["status"] != "current":
-            note = f" (replaced, now {i['replaced_by']})" if i["replaced_by"] else ""
-            note += " [derived]" if i["derived"] else ""
-            line = f"  {i['status'].upper():<9} {i['due']}  {i['holder'][:28]:<28} "
-            line += f"{i['what'][:40]:<40} {i['file'][:30]}"
-            print(line + note)
+    print_items(items)
     for d in dropped:
         print(f"  DROPPED   {d['date']}  {d['holder'][:28]:<28} {d['what'][:40]:<40} ({d['dropped']})")
     print(f"  -> {OUT.relative_to(ROOT)}")
     return 0
+
+
+def print_items(items: list[dict]) -> None:
+    for i in items:
+        if i["status"] != "current":
+            note = f" (replaced, now {i['replaced_by']})" if i["replaced_by"] else ""
+            if i.get("claimed_by"):
+                note += f" (only {i['claimed_by']['file']} says {i['claimed_by']['due']})"
+            note += " [derived]" if i["derived"] else ""
+            line = f"  {i['status'].upper():<9} {i['due']}  {i['holder'][:28]:<28} "
+            line += f"{i['what'][:40]:<40} {i['file'][:30]}"
+            print(line + note)
 
 
 if __name__ == "__main__":

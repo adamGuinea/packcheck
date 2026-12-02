@@ -10,6 +10,8 @@ It got there by adding the expiry register (#19) and the document audit pass (#4
 
 **Rerun after the #38 roughening pass (2026-12-01): not passed, 14 of 15.** Run 7 missed **D12** (the crane inspection) and flagged no decoys ([eval/results/2026-12-01-f908817-dirty-gate2-qh-hs-gui-001.json](../eval/results/2026-12-01-f908817-dirty-gate2-qh-hs-gui-001.json)). The roughening didn't cause it: the certificate and the plant register weren't edited. The rebuilt expiry register treated the plant register's "next due 20/05/2027" as a renewal of the expired certificate, because this time Grok worded the two rows alike. The audit leaves renewed items out (AUD-5), so nothing named D12. That's the trap D12 plants (a register claiming an inspection with no certificate), and it was hidden in runs 5 and 6 only because the wording differed. Fixing the renewal rule is #43. Run 6 is still the official passing run.
 
+**After the #43 fix (2026-12-02): D12 caught, but not a clean run.** Run 8 caught D12 through the crane certificate's audit finding (P-005), but Azure's Grok was overloaded that day: 19 of 52 requirements failed (13 timed out at the SDK's 100-second limit, 6 got "429 pd_decode_pushback"), and D02 was missed because its requirement (QH-002) was one of them ([eval/results/2026-12-02-06cedd8-dirty-gate2-qh-hs-gui-001.json](../eval/results/2026-12-02-06cedd8-dirty-gate2-qh-hs-gui-001.json)). The timeout is now 5 minutes (LLM-9). A clean rerun is needed to close #43.
+
 Before the audit, the best run caught 6 of the 14 defects the guide asks about. The history is below, because it shows why the audit was needed.
 
 Setup for every run: Queensland Hydro HS-GUI-0001, 52 requirements extracted by grok-4.7 (prompt v4), grok-4.7 checking the gaps and judging, hybrid search, check date 1 February 2027.
@@ -30,12 +32,14 @@ From run 3, the gap check also sees the problems found in the pack: the document
 | 5 | + procedures compared with their completed records (AUD-6) | **11** | **4** | **none** | **none** | 12 / 16 / 23 / 1 |
 | 6 | Same, **official saved run** on `7f71889` | **13** | **2** | **none** | **none** | 11 / 18 / 22 / 1 |
 | 7 | Same code, after the #38 roughening; expiry register and audit rebuilt | 11 | 3 | D12 | none | 9 / 20 / 20 / 1, 2 errors |
+| 8 | + register renewals need a document behind them (EXP-7), .NET retries empty replies; Azure overloaded | 7 | 7 | D02 (its requirement errored) | none | 6 / 11 / 15 / 1, 19 errors |
 
 - **Run 3:** D10 (old pre-starts) needs the procedure ("daily") and the checklists read together. D08 was search missing the scanned licence.
 - **Run 4:** the per-evidence search fixed D08. The audit missed D03 that run, though it found it in two of its three earlier runs: variation between runs.
 - **Run 5:** with AUD-6, D10 comes from the audit, and D03 came back.
 - **Run 6, official:** the same code and audit. This time QH-014 (safe operating procedures) also picked up D04, D05 and D07 from the audit's problems, so they count as caught through a requirement, not outside.
 - **Run 7, after #38:** D12 missed, as above (#43). Two requirements (QH-007, QH-020) came back as errors: Azure was sending empty Grok replies in bursts that day, and the API doesn't retry them yet (#43). The Python side now does (LLM-9), and the audit needed 16 retries to finish. The audit also found one new problem from the roughening: P-010, the drug and alcohol procedure's unfilled "[insert client D&A policy]" placeholder. It's real, kept on purpose, and listed with the findings no defect explains.
+- **Run 8, after #43:** the register and audit were not rebuilt. The new rule was applied to run 7's saved register (`--relink`) and audit (`--refresh-expiries`), so the only change was the crane coming back as an expired item. D12 was caught. The 19 errors were Azure's: timeouts and over-capacity 429s. That's why so much was "caught outside" this time: the requirements that would have used the audit's problems never got checked. Cost about USD 1.05.
 
 Each run took about 10 minutes for the gap check and cost about USD 1.90 (gap check and scoring), plus about USD 1.10 each time the audit was rebuilt.
 

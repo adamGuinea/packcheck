@@ -92,12 +92,63 @@ def test_two_tickets_with_the_same_date_for_one_person_stay_separate():
     assert len(build.finish([a, b], CHECK, 60)) == 2
 
 
+TYPES = {
+    "Training Matrix 2026 (current).xlsx": "register",
+    "plant register.xlsx": "register",
+    "First aid certs.pdf": "training certificate",
+    "First aid certs 2026.pdf": "training certificate",
+    "crane.pdf": "inspection report",
+}
+
+
 def test_an_expired_ticket_with_a_later_current_one_is_replaced():
     old = item(date="2026-11-12", file="First aid certs.pdf")
-    new = item(date="2029-11-12")
-    out = build.finish([old, new], CHECK, 60)
+    new = item(date="2029-11-12", file="First aid certs 2026.pdf")
+    out = build.finish([old, new], CHECK, 60, TYPES)
     assert next(i for i in out if i["due"] == "2026-11-12")["replaced_by"] == "2029-11-12"
     assert build.summarise(out, [])["expired_not_replaced"] == 0
+
+
+def test_a_register_entry_renews_another_register_entry():
+    old = item(date="2026-11-12")
+    new = item(date="2029-11-12", quote="W03 | Josh Albrecht | 12/11/2029")
+    out = build.finish([old, new], CHECK, 60, TYPES)
+    assert next(i for i in out if i["due"] == "2026-11-12")["replaced_by"] == "2029-11-12"
+
+
+def test_a_register_alone_cant_renew_an_expired_certificate():
+    """D12: the certificate's next inspection was due 20/05/2026; the plant register claims one was done (#43)."""
+    cert = item(kind="inspection", what="Annual inspection", holder="Vehicle loading crane SAMPLE-VLC-0091",
+                date_type="due", date="2026-05-20", file="crane.pdf")  # fmt: skip
+    claim = cert | {"holder": "PL-11 vehicle loading crane (SAMPLE-VLC-0091)", "date": "2027-05-20",
+                    "file": "plant register.xlsx"}  # fmt: skip
+    out = build.finish([cert, claim], CHECK, 60, TYPES)
+    expired = next(i for i in out if i["due"] == "2026-05-20")
+    assert expired["replaced_by"] is None
+    assert expired["claimed_by"] == {"due": "2027-05-20", "file": "plant register.xlsx"}
+    assert build.summarise(out, [])["expired_not_replaced"] == 1
+    newer = cert | {"date": "2027-05-20", "file": "crane 2026.pdf"}  # a newer certificate does renew it
+    out = build.finish([cert, claim, newer], CHECK, 60, TYPES | {"crane 2026.pdf": "inspection report"})
+    expired = next(i for i in out if i["due"] == "2026-05-20")
+    assert expired["replaced_by"] == "2027-05-20" and expired["claimed_by"] is None
+
+
+def test_relink_applies_the_rules_to_a_saved_register_without_model_calls(tmp_path):
+    cert = item(kind="inspection", what="Annual inspection", holder="Crane SAMPLE-VLC-0091", date_type="due",
+                date="2026-05-20", file="crane.pdf")  # fmt: skip
+    claim = cert | {"holder": "PL-11 crane (SAMPLE-VLC-0091)", "date": "2027-05-20", "file": "plant register.xlsx"}
+    items = build.finish([cert, claim], CHECK, 60)  # no document types: as an older register was built
+    assert next(i for i in items if i["due"] == "2026-05-20")["replaced_by"] == "2027-05-20"
+    saved = tmp_path / "register.json"
+    saved.write_text(json.dumps({"items": items, "dropped": [], "summary": {}}))
+    chunks = tmp_path / "chunks.jsonl"
+    chunks.write_text("\n".join(json.dumps({"file": f, "doc_type": t, "superseded": False, "text": "x"})
+                                for f, t in TYPES.items()))  # fmt: skip
+    register = build.relink(saved, chunks)
+    expired = next(i for i in register["items"] if i["due"] == "2026-05-20")
+    assert expired["replaced_by"] is None and expired["claimed_by"]["file"] == "plant register.xlsx"
+    assert register["summary"]["expired_not_replaced"] == 1
+    assert json.loads(saved.read_text())["relinked_at"]
 
 
 def test_extract_keeps_checked_items_and_lists_dropped_ones():
@@ -133,3 +184,14 @@ def test_the_eval_rechecks_every_date_against_the_pack():
     )
     assert expiry_register.date_in_document(good | {"due": "2027-01-01"}, texts).startswith("due date differs")
     assert expiry_register.matches(good, "m.xlsx", "Albrecht", "first aid")
+
+
+def test_the_eval_fails_a_planted_expiry_that_the_register_marks_renewed():
+    crane = item(kind="inspection", what="Annual inspection", holder="Vehicle loading crane", due="2026-05-20",
+                 status="expired", replaced_by=None, file="crane truck annual inspection 2026.pdf")  # fmt: skip
+    row = next(r for r in expiry_register.check_defects([crane]) if r["defect"] == "D12")
+    assert row["ok"]
+    row = next(
+        r for r in expiry_register.check_defects([crane | {"replaced_by": "2027-05-20"}]) if r["defect"] == "D12"
+    )
+    assert not row["ok"] and row["statuses"] == ["expired, renewed"]

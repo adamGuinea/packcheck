@@ -101,8 +101,10 @@ uv run python -m llm                       # check the configured chat and embed
 uv run python eval/run_qa.py --gate1       # score POST /ask on the Gate 1 questions (start the API first)
 uv run python -m requirements             # extract both principal documents' requirements: data/cache/requirements/
 uv run python -m expiries                 # build the expiry register: data/cache/expiries/register.json
+uv run python -m expiries --relink        # apply the renewal rules again to the saved register (no model calls)
 uv run python eval/expiry_register.py     # check every register date is in its document, and the dated defects
 uv run python -m audit                    # audit the pack's documents: data/cache/audit/findings.json (after expiries)
+uv run python -m audit --refresh-expiries # redo only the expired-item findings from the register (no model calls)
 uv run python eval/gate2.py               # Gate 2: gap check Queensland Hydro, score against every planted defect
 ```
 

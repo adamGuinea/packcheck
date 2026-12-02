@@ -2,7 +2,7 @@
 
 Where PackCheck is up to, what's blocked, and what comes next. **Read this first when picking the project up.** Update it whenever an issue closes or something gets blocked or unblocked.
 
-Last updated: 2026-12-01, #38 hand-edit pass done (HSE review still to come); Gate 2 rerun missed D12, follow-up #43.
+Last updated: 2026-12-02, #43 code done, waiting on a clean Gate 2 rerun (Azure's Grok was overloaded); #38 waiting on the HSE review.
 
 ## Where we are
 
@@ -32,7 +32,7 @@ Phase 1 (corpus and ingestion) of three is done, apart from #39 (OpenAI deployme
 | #24 | Export the gap matrix (`GET /gaps/reports/{document}/export.csv`, `.pdf`; download buttons) | **Done**: CSV safe for spreadsheets, A4 landscape branded PDF with summary, matrix and outside-the-requirements list. PDFsharp pinned at 6.2.4, the last MIT release (PDF-1) |
 | #37 | Expiries screen (`/expiries`; `GET /expiries?checkDate=`) | **Done**, checked in the browser: the register as a table with days left and source chips, filters for expired and within 30, 60 or 90 days, and a check date picker (EXP-6, WEB-7) |
 | #38 | Phase 2: human review of the pack | **Hand-edit pass done** (SP-7): 10 source documents roughened, defect and Q&A evidence unchanged. Pack re-parsed and re-indexed; retrieval unchanged, Gate 1 19/20, all 79 at 69. Still to do: the HSE person's review (the user arranges it) and their feedback |
-| #43 | Gate 2 reliability: register renewals (D12); .NET retry of empty Grok replies | Not started. About USD 4 to prove (rebuild register and audit, rerun Gate 2) |
+| #43 | Gate 2 reliability: register renewals (D12); .NET retry of empty Grok replies | **Code, tests and docs done** (EXP-7, LLM-9), and the fix is applied to the saved register and audit (`--relink`, `--refresh-expiries`). Gate 2 run 8 caught D12, but Azure's Grok was overloaded (19 requirements errored, D02 missed). **Next:** the user says when Azure has settled; rerun Gate 2 (about USD 2), record it, commit with `Closes #43` |
 | #41, #42 | Beyond the demo: upload a principal's document (#41); more than one supplier pack (#42) | Not started; no milestone yet. Today both are developer-only: a new principal goes through `sources.yaml` and `python -m requirements`, and only the one synthetic pack is supported |
 | #26–#34 | Phase 3: full eval harness, model comparison, deploy, demo | Not started |
 
@@ -67,7 +67,7 @@ Vector search fixed most of the wording misses ("forklift" against "LF", "mobile
 
 ## What's next
 
-1. **The rest of Phase 2** (Gate 2 passed; #20 to #25, #37 and #40 closed): #38 (the HSE person's review of the pack; the hand-edit pass is done) and #43 (D12 depends on how Grok words two rows; .NET doesn't retry empty replies). To rerun Gate 2: build the audit (`uv run python -m audit`, after `uv run python -m expiries`), start the API, then `uv run python eval/gate2.py` (about USD 3 in all; Azure sent empty Grok replies in bursts on 30 Nov and 1 Dec 2026, and the Python client now waits and retries them, LLM-9). Gap reports from `POST /gaps` go to `data/cache/gaps/` when saved by hand (not committed: they quote the requirements). The checker reads the extracted requirements in `data/cache/requirements/` (grok-4.7, prompt v4), rebuilt with `uv run python -m requirements` if missing (about USD 2 for both documents). It isn't committed (REQ-4), and extraction is a Python step for now (REQ-1). Gate 2 should check whether it catches what /ask missed: a blank signature (Q066, caught as D13), a SWMS that's listed but missing (Q061), an inspection with no certificate (Q051), and a plan that contradicts itself (Q060).
+1. **The rest of Phase 2** (Gate 2 passed; #20 to #25, #37 and #40 closed): #38 (the HSE person's review of the pack; the hand-edit pass is done) and #43 (fixed and documented; needs a clean Gate 2 rerun, see below). **To finish #43:** the register and audit in `data/cache/` already have the fix, so don't rebuild them. Start the API from the current code (an API started before 2 December lacks the retry and the 5-minute timeout; `--api http://localhost:<port>` points Gate 2 at another port), then run `uv run python eval/gate2.py` (about USD 2). If it passes, add it to [gate2.md](gate2.md) as run 9 and close #43. To rerun Gate 2 from scratch: build the audit (`uv run python -m audit`, after `uv run python -m expiries`), start the API, then `uv run python eval/gate2.py` (about USD 3 in all; Azure sent empty Grok replies in bursts on 30 Nov and 1 Dec 2026, and the Python client now waits and retries them, LLM-9). Gap reports from `POST /gaps` go to `data/cache/gaps/` when saved by hand (not committed: they quote the requirements). The checker reads the extracted requirements in `data/cache/requirements/` (grok-4.7, prompt v4), rebuilt with `uv run python -m requirements` if missing (about USD 2 for both documents). It isn't committed (REQ-4), and extraction is a Python step for now (REQ-1). Gate 2 should check whether it catches what /ask missed: a blank signature (Q066, caught as D13), a SWMS that's listed but missing (Q061), an inspection with no certificate (Q051), and a plan that contradicts itself (Q060).
 
 **Latest scores** (2026-11-26, Grok 4.7 answering and judging; only the last Gate 1 figure is a saved run):
 

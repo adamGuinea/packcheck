@@ -73,15 +73,25 @@ def test_only_expired_unreplaced_items_become_findings_with_a_category():
             item(what="Working at heights", replaced_by="2029-01-01"),
             item(what="Motor Vehicle Insurance", kind="insurance", status="expiring"),
             item(what="Solvent", kind="sds", date_type="due", holder="IVH"),
+            item(
+                what="Annual inspection",
+                kind="inspection",
+                date_type="due",
+                due="2026-05-20",
+                holder="Crane",
+                claimed_by={"due": "2027-05-20", "file": "plant register.xlsx"},
+            ),
         ]
     }
     findings = build.expiry_findings(register)
     assert [(f["category"], f["status"]) for f in findings] == [
         ("First aid", "Expired"),
         ("Hazardous chemicals", "Expired"),
+        (build.expiry_category({"kind": "inspection", "what": "Annual inspection"}), "Expired"),
     ]
     assert "expired on 12/11/2026" in findings[0]["reason"]
     assert findings[1]["reason"].startswith("The safety data sheet review for Solvent was due on")
+    assert "plant register.xlsx gives a later date (20/05/2027), but no newer certificate" in findings[2]["reason"]
 
 
 def test_insurance_categories_follow_the_policy():
@@ -115,3 +125,27 @@ def test_numbering_puts_expiries_and_references_first():
         ("P-003", "comparison"),
         ("P-004", "document"),
     ]
+
+
+def test_refresh_expiries_redoes_only_the_expiry_findings(tmp_path):
+    def finding(source, file, reason="x"):
+        return {"source": source, "check": source, "file": file, "page": 1, "reason": reason, "quote_verified": True}
+
+    saved = tmp_path / "findings.json"
+    old = build.number([finding("expiry", "old.pdf"), finding("document", "a.docx"), finding("comparison", "b.docx")])
+    saved.write_text(json.dumps({"findings": old, "summary": {}}))
+    register = tmp_path / "register.json"
+    crane = {
+        "what": "Annual inspection", "holder": "Crane", "kind": "inspection", "date_type": "due", "due": "2026-05-20",
+        "status": "expired", "replaced_by": None, "quote": "q", "file": "crane.pdf", "derived": False, "rule": None,
+        "claimed_by": {"due": "2027-05-20", "file": "plant register.xlsx"},
+    }  # fmt: skip
+    register.write_text(json.dumps({"items": [crane]}))
+    out = build.refresh_expiries(saved, register)
+    assert [(f["id"], f["source"], f["file"]) for f in out["findings"]] == [
+        ("P-001", "expiry", "crane.pdf"),
+        ("P-002", "comparison", "b.docx"),
+        ("P-003", "document", "a.docx"),
+    ]
+    assert out["summary"]["by_source"]["expiry"] == 1
+    assert json.loads(saved.read_text())["expiries_refreshed_at"]

@@ -64,4 +64,10 @@ Why model calls work the way they do, in Python and .NET. Add a new entry rather
 
 **Alternatives.** Retrying inside each caller (the audit, the evals) would repeat the same code everywhere. Making the audit save its progress would avoid paying twice, but it doesn't fix the cause.
 
-**Revisit** if empty replies keep happening (raise it with Azure support), and in #43, which adds the same retry to the .NET client. The API's gap check got two empty replies in the same Gate 2 run, and those requirements came back as errors.
+**.NET (#43).** The same retry is a pipeline policy on the OpenAI SDK (`Models/EmptyReplyRetryPolicy.cs`). It has to work at the HTTP level, because the SDK fails with "Index was out of range" while reading an empty reply, before any wrapper around the chat client sees it. Each try may now take 5 minutes, up from the SDK's default 100 seconds, because a slow grok-4.7 reasoning reply has taken 198 seconds. Python's client allows 10 minutes.
+
+**Not handled: Azure over capacity.** On 2 December, Grok was slow and overloaded: requests timed out at 100 seconds, and some got "429 Too Many Requests: pd_decode_pushback" (the model over capacity, not our limit). The SDK already retries 429s, but they kept coming. The fix is to wait for Azure to recover and run again.
+
+**Billing.** It's not known whether Azure bills an empty reply. The cost API refused queries (429), and its daily totals can't be matched call by call anyway.
+
+**Revisit** if empty replies or pushback keep happening: raise it with Azure support, or lower the gap check's concurrency.

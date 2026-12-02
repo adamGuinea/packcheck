@@ -26,7 +26,8 @@ from ingestion.parse import flat
 
 REGISTER = ROOT / "data" / "cache" / "expiries" / "register.json"
 
-# Which register item each dated defect is about, and the status it must have at the check date.
+# Which register item each dated defect is about, and the status it must have at the check date. "expired" means
+# expired and not marked renewed: D12's plant register claims an inspection that no certificate backs up.
 EXPECTED = [
     ("D01", "COC Public Liability 26-27.pdf", "", "insurance", "expired"),
     ("D06", "Training Matrix 2026 (current).xlsx", "Mulholland", "isolation", "expired"),
@@ -69,7 +70,8 @@ def check_defects(items: list[dict]) -> list[dict]:
     rows = []
     for defect, file, holder, what, expected in EXPECTED:
         found = [i for i in items if matches(i, file, holder, what)]
-        statuses = sorted({i["status"] for i in found})
+        # An expired item marked renewed isn't a gap any more, so it doesn't count as "expired" here (#43).
+        statuses = sorted({f"{i['status']}, renewed" if i.get("replaced_by") else i["status"] for i in found})
         rows.append(
             {
                 "defect": defect,

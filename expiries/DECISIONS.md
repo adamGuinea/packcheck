@@ -62,3 +62,23 @@ Items that fail are dropped and listed, never kept. `eval/expiry_register.py` ch
 - **`daysLeft` from the API:** the web app can filter by 30, 60 or 90 days without doing date arithmetic in the browser's time zone.
 
 **Note.** The gap checker and /ask still use the configured check date. Only the expiries screen lets it be changed.
+
+## EXP-7 A register's date alone doesn't renew an expired certificate (#43)
+
+**Decision.**
+- **The rule.** An expired item only counts as renewed (`replaced_by`) if the later date comes from a document at least as strong as the one that shows it expired. A register or matrix (`doc_type` "register") can renew another register entry. It can't renew something a certificate, licence or report shows as expired.
+- **What happens instead.** When only a register gives the later date, the item stays expired, and `claimed_by` records the register and its date. The audit's finding names it: "plant register.xlsx gives a later date (20/05/2027), but no newer certificate, licence or report in the pack backs it up."
+- **No-cost reruns.** `python -m expiries --relink` applies the rule again to the saved register without model calls, and `python -m audit --refresh-expiries` redoes only the audit's expired-item findings.
+
+**Why.**
+- **What a register is.** It's the supplier's own record of what it believes, not evidence. D12 plants exactly this: the plant register says the crane was inspected on 20/05/2026, and no certificate backs it up.
+- **The old rule depended on wording.** It hid D12 whenever Grok worded the certificate's row and the register's row alike. That happened in the Gate 2 rerun after #38, but not in runs 5 and 6, so the weakness went unnoticed.
+- **The check now catches it.** `eval/expiry_register.py` fails a planted expiry that's marked renewed. Run on that register, it flags D12.
+
+**The trade-off.** A training ticket renewed on the matrix but missing its new certificate now shows as expired, with the claim noted. A principal would ask for the certificate anyway. The original EXP-5 test (an expired certificate renewed by the matrix) was changed to use a newer certificate.
+
+**Alternatives.**
+- Comparing the register's "last done" date with the certificates would be closer to how a person checks, but it needs more extraction.
+- Trusting registers and flagging the gap elsewhere is how D12 was missed.
+
+**Revisit** if a pack's registers are themselves the evidence (some principals accept a signed training matrix), or if the API should show `claimed_by` on the expiries screen (today it shows only as Expired).
