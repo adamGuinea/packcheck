@@ -1,37 +1,68 @@
 # PackCheck
 
-**AI prequalification gap checker for mining-services suppliers.** *Work in progress.*
+**AI prequalification gap checker for mining-services suppliers.** *Working locally; not deployed yet.*
 
-Suppliers to Queensland miners re-prove their compliance by hand for every principal contractor and every tender: matching the principal's prequalification requirements against a scattered pack of safety plans, SWMS, licences, insurance certificates and training records. PackCheck reads the principal's requirements, checks the supplier's document pack against them, and returns a gap matrix (Met / Partial / Missing / Expired) where every finding cites the exact document and page. It also answers questions about the pack and flags upcoming expiries.
+Suppliers to Queensland miners prove their compliance by hand for every principal contractor and every tender, matching the principal's requirements against a scattered pack of safety plans, SWMS, licences, insurance certificates and training records. PackCheck reads the requirements, checks the supplier's pack against them, and returns a gap matrix (Met / Partial / Missing / Expired) that cites the evidence it used, down to the page, sheet or section. It also answers questions about the pack and flags upcoming expiries.
 
 PackCheck prepares and checks the evidence. A person still signs it off.
 
+![An answer saying the public liability insurance has expired, with the insurance certificate open beside it and the quoted lines highlighted](docs/images/document-viewer.png)
+
+*Asking whether the insurance is current, then opening the cited page. The answer is a saved one from the Gate 1 test run below, and the certificate belongs to a fictional company.*
+
+## What it does
+
+- **Ask:** answers questions using only the pack, with quotes checked word for word against the source. It says so when the pack doesn't hold the answer.
+- **Gap matrix:** checks every requirement in a principal's document against the pack, and exports the result to CSV or PDF.
+- **Expiries:** lists every expiry and due date in the pack, with filters and a check date you can change.
+- **Document viewer:** opens PDFs at the cited page with the quoted words highlighted.
+
+## How it works
+
+```mermaid
+flowchart LR
+    A[Supplier pack<br/>PDF, Word, Excel,<br/>scans, photos] -->|parse, chunk, embed| B[Azure AI Search<br/>keyword + vector]
+    R[Principal's document] -->|extract| C[Requirements]
+    A -->|check dates and documents| D[Expiry register<br/>and document audit]
+    B --> E[.NET API]
+    C --> E
+    D --> E
+    E <--> M[Language model]
+    E --> W[React app<br/>answers, gap matrix, expiries]
+```
+
+| Part | Built with |
+| --- | --- |
+| Ingestion, requirement extraction, audit and evaluation | Python, Azure AI Document Intelligence, Azure AI Search |
+| API | .NET, ASP.NET Core |
+| Web app | React, TypeScript |
+| Models | Grok for chat and Cohere for embeddings, through Microsoft Foundry. They sit behind one interface, so they can be swapped and compared |
+| Infrastructure and sign-in | Bicep, Entra ID |
+
+[How it works](docs/how-it-works.md) explains the pipeline in plain English, with a glossary.
+
+## Results
+
+Changes are scored against a fixed test set: 79 questions, and a pack with 15 planted defects.
+
+| Test | Official saved run | Since then |
+| --- | --- | --- |
+| [Gate 1](docs/gate1.md): 20 questions, answered correctly with the right citation | 19 of 20 | 19 of 20 |
+| [Gate 2](docs/gate2.md): planted defects found by a full gap check | 15 of 15, no false alarms on the 4 decoys | 14 of 15 in each of two reruns. The first miss led to a fix. In the second, the model service was overloaded and 19 of 52 requirements failed. A clean rerun is still to come |
+
+On all 79 questions, the latest run passed 69. Scores move by about 2 between runs, because the models don't give the same answer every time.
+
+Three cheaper Grok models passed 44 to 53 of the 79, against 68 for the one in use, so the dearer one stayed. See the [model comparison](docs/model-comparison.md).
+
 ## Status
 
-Being built in three two-week phases, tracked in [Issues](../../issues) and [Milestones](../../milestones):
+| Phase | State |
+| --- | --- |
+| 1. Reading and searching the pack, Q&A with citations | Done, apart from OpenAI models, which Azure blocks on this subscription ([#39](../../issues/39)) |
+| 2. Gap checking, expiry register, web app | Built. A clean Gate 2 rerun ([#43](../../issues/43)) and a safety professional's review of the pack ([#38](../../issues/38)) are left |
+| 3. Fuller evaluation, deployment, demo video | Next |
 
-1. **Corpus and ingestion:** synthetic supplier pack, seeded defects, test set, parsing and indexing, Q&A with citations
-2. **Gap checking:** requirement extraction, gap matrix, expiry register, web app
-3. **Prove and ship:** evaluation harness, model comparison, deployment, demo video
-
-## Documentation
-
-- [How it works](docs/how-it-works.md): the pipeline in plain English, and a glossary
-- [Status and handover](docs/STATUS.md): what's done, what's blocked, what's next
-- [Gate 1](docs/gate1.md): Q&A results, what failed and why
-- [Gate 2](docs/gate2.md): gap checker against the planted defects, false positives, what to tune
-- [Model comparison](docs/model-comparison.md): cheaper Grok models against grok-4.7 (first pass)
-- Each area has a README (what it does, how to run it) and a DECISIONS file (why it's built that way): [ingestion](ingestion/README.md), [model client](llm/README.md), [requirement extraction](requirements/README.md), [expiry register](expiries/README.md), [document audit](audit/README.md), [evaluation](eval/README.md), [infrastructure](infra/README.md), [synthetic pack](tools/synthpack/README.md), [API and /ask](src/api/README.md), [web app](src/web/README.md)
-
-## Planned architecture
-
-- **Ingestion (Python):** Azure AI Document Intelligence → chunks with document, page and date metadata → embeddings → Azure AI Search (hybrid keyword + vector)
-- **Requirement extraction (Python, for now):** a principal's document → a checklist of requirements, each with its page (REQ-1)
-- **API (.NET / ASP.NET Core):** Q&A with citations, gap checking, expiry register
-- **Web (React):** Q&A, gap matrix, expiries; citations open the PDF at the cited page
-- **Models:** behind one interface, so models can be swapped and compared on the same test set (OpenAI, Grok, Cohere and Claude models, all through Microsoft Foundry)
-- **Evaluation (Python):** versioned test set and seeded defects; every change is scored
-- **Infrastructure:** Bicep, Entra ID, App Insights
+Work is tracked in [Issues](../../issues) and [Milestones](../../milestones), and [Status and handover](docs/STATUS.md) has the detail.
 
 ## Repository layout
 
@@ -51,6 +82,8 @@ Being built in three two-week phases, tracked in [Issues](../../issues) and [Mil
 | `data/public/` | Third-party public documents, downloaded by script (not committed) |
 | `docs/` | Notes, diagrams, write-ups |
 | `tools/synthpack/` | Generator for the synthetic pack: document register, Markdown/YAML sources, build script |
+
+Each area has a README (what it does, how to run it) and a DECISIONS file (why it's built that way): [ingestion](ingestion/README.md), [model client](llm/README.md), [requirement extraction](requirements/README.md), [expiry register](expiries/README.md), [document audit](audit/README.md), [evaluation](eval/README.md), [infrastructure](infra/README.md), [synthetic pack](tools/synthpack/README.md), [API and /ask](src/api/README.md), [web app](src/web/README.md)
 
 ## Running locally
 
