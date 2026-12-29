@@ -11,6 +11,9 @@
     <PackageReference Include="Azure.Search.Documents" Version="12.1.0" />
     <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="11.0.0" />
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="11.0.0" />
+    <!-- JwtBearer 11.0.0 brings in 10.0.2 (through Microsoft.IdentityModel.Tokens), which has a high-severity advisory
+         (GHSA-jhxf-6qff-p2jg). Pinned to a patched version; remove once JwtBearer brings one in (AUTH-4). -->
+    <PackageReference Include="Microsoft.Bcl.Cryptography" Version="11.0.1" />
     <PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="11.0.1" />
     <!-- 6.2.4 is the last MIT release: PDFsharp 6.5.0 and later are AGPL-3.0 (PDF-1 in DECISIONS.md). Don't upgrade. -->
     <PackageReference Include="PDFsharp-MigraDoc" Version="6.2.4" />
