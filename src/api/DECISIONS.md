@@ -221,6 +221,14 @@ Against the real registration: the Azure CLI's token is accepted, and a token fo
 
 **Why.** The evaluation scripts call the API, and they must keep working once it requires sign-in. Everything else local already runs on `az login` (INF-2), so no new secret or service account is needed. The scripts call the `az` command directly, because azure-identity's `AzureCliCredential` turns a named scope into `.../.default`, which this API doesn't expose.
 
+## AUTH-4 Microsoft.Bcl.Cryptography pinned to a patched version
+
+**Decision.** The API references `Microsoft.Bcl.Cryptography` 11.0.1 directly, although no code here uses it.
+
+**Why.** `JwtBearer` 11.0.0 brings in 10.0.2 through `Microsoft.IdentityModel.Tokens`, and that version has a high-severity advisory (GHSA-jhxf-6qff-p2jg). NuGet's audit reports it as a warning and the build treats warnings as errors, so every restore failed once the advisory was published. The pin fixes the package and keeps the audit on. The test project gets the pin through its reference to the API. `dotnet list package --vulnerable --include-transitive` reports nothing in either project.
+
+**When to revisit.** Remove the pin once `JwtBearer` brings in a patched version itself.
+
 ## DOC-1 The API serves the pack's own files, from data/synthetic locally (#22)
 
 **Decision.** `GET /documents` lists the pack's document names, and `GET /documents/{name}` returns one file, for the web app's document viewer. Locally the files come from `data/synthetic/` (`PACKCHECK_PACK_DIR` to change it). Both need sign-in.
